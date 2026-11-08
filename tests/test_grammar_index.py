@@ -33,3 +33,21 @@ def test_corrections():
     from ct_morph.translator import ru_lemma_set
     hits = gi.pick_corrections(ru_lemmas=ru_lemma_set("Идёт дождь"))
     assert any("ягъмур ягъа" in h for h in hits)
+
+
+def test_nonstandard():
+    from ct_morph.translator import check_kt, nonstandard
+    bad = check_kt("Эгер ярын хава яхшы болса, биз денъизге барабыз. Ягъмур кете.")
+    text = " ".join(bad)
+    assert "болса" in text and "олса" in text
+    assert "хава" in text and "барабыз" in text and "ягъмур кете" in text
+    # нормальный текст — без замечаний
+    assert nonstandard("Эгер ярын ава яхшы олса, биз денъизге бараджакъмыз. Бизге къобыз чалдылар.") == []
+    assert check_kt("Анамнынъ пиширген ашы пек лезетли эди.") == []
+
+
+def test_dict_order():
+    from ct_morph.translator import _dict
+    d = _dict()["kt2ru"]
+    assert d["бала"][0] == "ребёнок" and d["ана"][0] == "мать" and d["эгер"][0] == "если"
+    assert d["болмакъ"][0].startswith("= олмакъ")

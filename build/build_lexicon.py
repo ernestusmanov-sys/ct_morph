@@ -90,12 +90,9 @@ def main(raw: Path, ortho_dir: Path, out: Path):
     for r in copy_rows(raw / "word_frequency.sql"):
         freq[r[0].lower()] = int(r[3])
 
-    # --- толкования (первое значение)
-    gloss: dict[str, str] = {}
-    for r in copy_rows(raw / "senses.sql"):
-        lex, order, g = r[1], int(r[2] or 0), r[3]
-        if g and (lex not in gloss or order == 1):
-            gloss[lex] = g
+    # --- толкование для показа: первые переводы в правильном порядке (build/qt_dict.py)
+    from build.qt_dict import ordered_translations
+    lemma_gloss = {k: "; ".join(v[:3]) for k, v in ordered_translations(raw).items()}
 
     # --- леммы
     entries: dict[tuple[str, str], dict] = {}
@@ -119,8 +116,8 @@ def main(raw: Path, ortho_dir: Path, out: Path):
             e = entries[key] = {"lemma": lemma, "root": key[0], "cat": cat, "freq": 0, "back": back,
                                 "alt": o.get("alt"), "gloss": None, "src": []}
         e["freq"] = max(e["freq"], freq.get(lemma, 0))
-        if lex_id and not e["gloss"]:
-            e["gloss"] = gloss.get(lex_id)
+        if not e["gloss"]:
+            e["gloss"] = lemma_gloss.get(lemma)
         if src not in e["src"]:
             e["src"].append(src)
 

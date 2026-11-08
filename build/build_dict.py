@@ -50,24 +50,8 @@ def clean_ru(t: str) -> str:
 
 def main(phrase_dir: Path):
     raw = ROOT / "data" / "raw"
-    lemma_of = {r[0]: r[2] for r in copy_rows(raw / "lexemes.sql") if r[1] == "kt"}
-    sense_lex, sense_gloss = {}, {}
-    for r in copy_rows(raw / "senses.sql"):
-        sense_lex[r[0]] = r[1]
-        if r[3]:
-            sense_gloss[r[0]] = r[3]
-
-    kt2ru: dict[str, list[tuple[int, str]]] = defaultdict(list)
-    for r in copy_rows(raw / "translations.sql"):
-        if r[2] != "ru" or r[1] not in sense_lex:
-            continue
-        lemma = lemma_of.get(sense_lex[r[1]])
-        if lemma:
-            kt2ru[lemma].append((0 if r[4] == "primary" else 1, clean_ru(r[3])))
-    for sid, g in sense_gloss.items():
-        lemma = lemma_of.get(sense_lex.get(sid, ""))
-        if lemma and not kt2ru.get(lemma):
-            kt2ru[lemma].append((2, clean_ru(g)))
+    from build.qt_dict import ordered_translations
+    kt2ru = ordered_translations(raw)          # порядок значений из базы, пометки, ручные правки
 
     kt2ru_out, ru2kt = {}, defaultdict(dict)
     freq = {}
@@ -75,18 +59,15 @@ def main(phrase_dir: Path):
     for es in an.lex.values():
         for e in es:
             freq[e["lemma"]] = max(freq.get(e["lemma"], 0), e["freq"])
-    for lemma, items in kt2ru.items():
-        seen, out = set(), []
-        for _, t in sorted(items):
-            if t and t not in seen:
-                seen.add(t)
-                out.append(t)
+    for lemma, out in kt2ru.items():
         kt2ru_out[lemma] = out[:8]
         for rank, t in enumerate(out[:8]):
             ls = ru_lemmas(re.sub(r"\([^)]*\)", " ", t))
             if 1 <= len(ls) <= 3:
                 key = " ".join(ls)
-                score = freq.get(lemma, 0) / (1 + rank)
+                score = (freq.get(lemma, 0) + 1) / (1 + rank)
+                if re.search(r"\((диал|устар|редк|прост)\.\)", t) or re.search(r"\((диал|устар)\.\)", out[0]):
+                    score *= 0.2      # для РУ→КТ литературное слово выше диалектного и устаревшего
                 ru2kt[key][lemma] = max(ru2kt[key].get(lemma, 0), score)
                 if len(ls) > 1:  # и по главному слову
                     ru2kt[ls[0]].setdefault(lemma, score * 0.3)

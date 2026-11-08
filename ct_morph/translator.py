@@ -160,10 +160,36 @@ def materials(text: str, direction: str) -> tuple[str, list[str]]:
     return out, [s["key"] for s in secs]
 
 
+@lru_cache(maxsize=1)
+def _nonstandard() -> list[tuple[re.Pattern, str, str]]:
+    """data/nonstandard.tsv: образец<TAB>как правильно<TAB>пояснение."""
+    out = []
+    for line in (DATA / "nonstandard.tsv").read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            pat, right, note = (line.split("\t") + ["", ""])[:3]
+            out.append((re.compile(rf"(?<![а-яёъь]){pat}(?![а-яёъь])"), right, note))
+    return out
+
+
+def nonstandard(text: str) -> list[tuple[str, str, str]]:
+    """Ненормативные формы в тексте: (найдено, как правильно, пояснение)."""
+    low, hits = text.lower(), []
+    for rx, right, note in _nonstandard():
+        for m in rx.finditer(low):
+            hits.append((m.group(0), right, note))
+    return list(dict.fromkeys(hits))
+
+
 def check_kt(text: str) -> list[str]:
-    """Слова крымскотатарского текста, которые анализатор не узнал или разобрал с нарушением."""
-    an, bad = default(), []
+    """Слова крымскотатарского текста: ненормативные формы (data/nonstandard.tsv), слова, которые анализатор
+    не узнал или разобрал с нарушением."""
+    an = default()
+    hits = nonstandard(text)
+    bad = [f"{w} — ненормативно, правильно: {right} ({note})" for w, right, note in hits]
+    flagged = {x for w, _, _ in hits for x in w.split()}
     for w in dict.fromkeys(kt_words(text)):
+        if w.lower() in flagged:
+            continue
         res = an.analyze(w, 1)
         if not res or res[0].lemma is None:
             bad.append(f"{w} — корня нет в словаре")
