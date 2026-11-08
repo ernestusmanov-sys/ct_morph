@@ -181,6 +181,8 @@ class Translator:
         user = f"{task}\n\n<справка>\n{ctx}\n</справка>\n\n<текст>\n{text}\n</текст>"
         messages = [{"role": "user", "content": user}]
         out, usage = self._ask(messages)
+        if not out:
+            raise RuntimeError("Модель вернула пустой ответ")
         result = Translation(text, direction, out, ctx, usage=usage)
         if direction == "ru-kt":
             bad = check_kt(out.split("Примечание:")[0])
@@ -193,7 +195,8 @@ class Translator:
                               "слово верное (имя, редкое слово, нет в словаре) — оставь. Ответь снова только "
                               "полным переводом (и «Примечание:», если нужно)."}]
                 out2, usage2 = self._ask(messages)
-                result.text, result.revised = out2, True
+                if out2:  # пустой ответ на перепроверке — остаётся первый вариант
+                    result.text, result.revised = out2, True
                 result.usage = {k: usage[k] + usage2[k] for k in usage}
         return result
 
