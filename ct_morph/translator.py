@@ -207,12 +207,10 @@ def main():
     text = " ".join(args) or sys.stdin.read()
     r = Translator().translate(text, direction)
     if "-v" in sys.argv:
-        print(r.context, "
-")
+        print(r.context, end="\n\n")
     print(r.text)
     if r.checked:
-        print(f"
-[анализатор не узнал: {'; '.join(r.checked)}" + ("; перевод перепроверен]" if r.revised else "]"))
+        print(f"\n[анализатор не узнал: {'; '.join(r.checked)}" + ("; перевод перепроверен]" if r.revised else "]"))
     u = r.usage
     print(f"[токены: вход {u['input']}, из кэша {u['cache_read']}, выход {u['output']}]")
 
