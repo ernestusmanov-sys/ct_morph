@@ -168,7 +168,31 @@ def materials(text: str, direction: str) -> tuple[str, list[str]]:
         out += f"<грамматика>\n{gi.format_sections(secs)}\n</грамматика>\n\n"
     if corr:
         out += "<типичные ошибки>\n" + "\n".join(corr) + "\n</типичные ошибки>\n\n"
+    ex = phrase_examples(text, direction)
+    if ex:
+        out += "<примеры из разговорника>\n" + "\n".join(ex) + "\n</примеры из разговорника>\n\n"
     return out, [s["key"] for s in secs]
+
+
+@lru_cache(maxsize=1)
+def _phrasebook() -> list[dict]:
+    p = DATA / "phrasebook.json"
+    return [x for x in json.load(open(p, encoding="utf-8")) if x.get("checked")] if p.exists() else []
+
+
+def phrase_examples(text: str, direction: str, limit: int = 6) -> list[str]:
+    """Фразы разговорника Меметова (data/phrasebook.json, подтверждённые словарём) с общими словами:
+    не меньше двух общих лемм или вся фраза-образец из одного слова совпала."""
+    if direction == "ru-kt":
+        key, lemmas = "ru_lemmas", ru_lemma_set(text)
+    else:
+        key, lemmas = "kt_lemmas", kt_lemma_set(text)
+    scored = []
+    for p in _phrasebook():
+        common = lemmas & set(p[key])
+        if len(common) >= 2 or (common and len(p[key]) == 1 and len(p["ru"].split()) > 1):
+            scored.append((-len(common), len(p["ru"]), f"{p['ru']} — {p['kt']}"))
+    return [s for *_, s in sorted(scored)[:limit]]
 
 
 @lru_cache(maxsize=1)

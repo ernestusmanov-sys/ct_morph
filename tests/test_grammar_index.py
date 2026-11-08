@@ -51,3 +51,10 @@ def test_dict_order():
     d = _dict()["kt2ru"]
     assert d["бала"][0] == "ребёнок" and d["ана"][0] == "мать" and d["эгер"][0] == "если"
     assert d["болмакъ"][0].startswith("= олмакъ")
+
+
+def test_phrasebook_examples():
+    from ct_morph.translator import _phrasebook, phrase_examples
+    assert len(_phrasebook()) > 1000
+    ex = phrase_examples("Сколько стоит билет?", "ru-kt")
+    assert ex and any("къадар" in e for e in ex)
