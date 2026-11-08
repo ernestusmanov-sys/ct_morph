@@ -8,8 +8,9 @@
 Готовый перевод проверяется анализатором: слово без корня в словаре или с нарушением гармонии отправляется
 Claude на перепроверку (один круг).
 
-Справочник грамматики (data/grammar_ref.md) входит в системную подсказку и кэшируется — его можно пополнять
-материалами учебников.
+Ядро грамматики (data/grammar_ref.md) входит в системную подсказку и кэшируется. К каждому запросу добавляются
+параграфы методического пособия по признакам текста и строки разбора ошибок из уроков Сейрана оджи
+(ct_morph/grammar_index.py, данные — build/build_grammar.py).
 
 Ключ: переменная ANTHROPIC_API_KEY или файл .env в корне проекта (в git не попадает).
 """
@@ -23,6 +24,7 @@ from functools import lru_cache
 
 import anthropic
 
+from . import grammar_index as gi
 from .analyzer import DATA, default
 from .orth import words as kt_words
 
@@ -31,7 +33,9 @@ MODEL = "claude-opus-5-5"
 
 INSTRUCTIONS = """Ты — переводчик с крымскотатарского на русский и с русского на крымскотатарский (кириллица,
 современная литературная норма). Тебе дают текст и справку к нему: морфологический разбор каждого слова,
-переводы из словаря Qırım Tilim и фразеологизмы.
+переводы из словаря Qırım Tilim и фразеологизмы, параграфы учебной грамматики, относящиеся к этому тексту
+(<грамматика>, примеры в них латиницей), и разбор типичных ошибок из уроков (<типичные ошибки>: «неверно —
+верно», неверный вариант часто в скобках или с пометкой «дегиль», «янълыш»).
 
 Как работать:
 - Справка надёжнее твоей памяти о крымскотатарском: опирайся на разбор и словарные переводы. Если в справке
@@ -40,8 +44,10 @@ INSTRUCTIONS = """Ты — переводчик с крымскотатарск�
   (имена — в русской записи).
 - Перевод на русский — естественный русский текст, а не подстрочник: переставь слова, передай причастные и
   деепричастные обороты придаточными, если так звучит лучше.
-- Перевод на крымскотатарский — по грамматике из справочника: порядок SOV, гармония гласных, правильные
-  аффиксы. Слова бери из словарных кандидатов; если подходящего нет — бери известное тебе слово и отметь это.
+- Перевод на крымскотатарский — по грамматике из справочника и параграфов: порядок SOV, гармония гласных,
+  правильные аффиксы, литературная норма (не турецкие и не казанско-татарские формы). Слова бери из словарных
+  кандидатов; если подходящего нет — бери известное тебе слово и отметь это. Не повторяй ошибок из
+  <типичные ошибки>.
 - Ответ: только перевод, без пояснений. Если что-то в оригинале непонятно или спорно, после перевода добавь
   строку «Примечание: …» (коротко)."""
 
@@ -77,6 +83,7 @@ class Translation:
     direction: str
     text: str
     context: str
+    sections: list[str] = field(default_factory=list)   # параграфы пособия, поданные в запрос
     checked: list[str] = field(default_factory=list)   # слова перевода, которые анализатор не узнал (РУ→КТ)
     revised: bool = False
     usage: dict = field(default_factory=dict)
@@ -125,6 +132,32 @@ def ru_context(text: str) -> str:
     if phrases:
         out += "\n\nФразеологизмы из словаря:\n" + "\n".join(f"{p['ru']} — {p['kt']}" for p in phrases)
     return out
+
+
+def ru_lemma_set(text: str) -> set[str]:
+    m = _morph()
+    return {m.parse(w)[0].normal_form for w in re.findall(r"[а-яё]+(?:-[а-яё]+)?", text.lower()) if len(w) > 2}
+
+
+def kt_lemma_set(text: str) -> set[str]:
+    an = default()
+    return {a[0].lemma for w in kt_words(text) if (a := an.analyze(w, 1)) and a[0].lemma and len(a[0].lemma) > 2}
+
+
+def materials(text: str, direction: str) -> tuple[str, list[str]]:
+    """Блоки <грамматика> и <типичные ошибки> к тексту; второе значение — ключи параграфов."""
+    if direction == "kt-ru":
+        secs = gi.pick_sections(gi.kt_features(text), direction)
+        corr = gi.pick_corrections(kt_lemmas=kt_lemma_set(text), limit=5)
+    else:
+        secs = gi.pick_sections(gi.ru_features(text), direction)
+        corr = gi.pick_corrections(ru_lemmas=ru_lemma_set(text))
+    out = ""
+    if secs:
+        out += f"<грамматика>\n{gi.format_sections(secs)}\n</грамматика>\n\n"
+    if corr:
+        out += "<типичные ошибки>\n" + "\n".join(corr) + "\n</типичные ошибки>\n\n"
+    return out, [s["key"] for s in secs]
 
 
 def check_kt(text: str) -> list[str]:
@@ -178,19 +211,23 @@ class Translator:
         ctx = kt_context(text) if direction == "kt-ru" else ru_context(text)
         task = "Переведи с крымскотатарского на русский." if direction == "kt-ru" else \
             "Переведи с русского на крымскотатарский."
-        user = f"{task}\n\n<справка>\n{ctx}\n</справка>\n\n<текст>\n{text}\n</текст>"
+        mat, keys = materials(text, direction)
+        user = f"{task}\n\n<справка>\n{ctx}\n</справка>\n\n{mat}<текст>\n{text}\n</текст>"
         messages = [{"role": "user", "content": user}]
         out, usage = self._ask(messages)
         if not out:
             raise RuntimeError("Модель вернула пустой ответ")
-        result = Translation(text, direction, out, ctx, usage=usage)
+        result = Translation(text, direction, out, ctx, sections=keys, usage=usage)
         if direction == "ru-kt":
             bad = check_kt(out.split("Примечание:")[0])
             result.checked = bad
             if bad:
+                draft_corr = [c for c in gi.pick_corrections(kt_lemmas=kt_lemma_set(out), limit=8) if c not in mat]
+                extra = ("\n\nРазбор ошибок из уроков, где встречаются слова твоего перевода:\n" +
+                         "\n".join(draft_corr)) if draft_corr else ""
                 messages += [{"role": "assistant", "content": out},
                              {"role": "user", "content":
-                              "Морфологический анализатор не узнал эти слова перевода:\n" + "\n".join(bad) +
+                              "Морфологический анализатор не узнал эти слова перевода:\n" + "\n".join(bad) + extra +
                               "\n\nПроверь их: если это ошибка (форма, гармония, неверное слово) — исправь; если "
                               "слово верное (имя, редкое слово, нет в словаре) — оставь. Ответь снова только "
                               "полным переводом (и «Примечание:», если нужно)."}]
@@ -211,6 +248,7 @@ def main():
     r = Translator().translate(text, direction)
     if "-v" in sys.argv:
         print(r.context, end="\n\n")
+        print("[параграфы пособия: " + (", ".join(r.sections) or "—") + "]", end="\n\n")
     print(r.text)
     if r.checked:
         print(f"\n[анализатор не узнал: {'; '.join(r.checked)}" + ("; перевод перепроверен]" if r.revised else "]"))
