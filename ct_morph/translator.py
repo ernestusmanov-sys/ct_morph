@@ -205,12 +205,12 @@ class Translator:
                  "cache_write": getattr(u, "cache_creation_input_tokens", 0) or 0}
         return text, usage
 
-    def translate(self, text: str, direction: str = "kt-ru") -> Translation:
+    def translate(self, text: str, direction: str = "kt-ru", task: str = "") -> Translation:
         if direction not in ("kt-ru", "ru-kt"):
             raise ValueError("direction: kt-ru или ru-kt")
         ctx = kt_context(text) if direction == "kt-ru" else ru_context(text)
-        task = "Переведи с крымскотатарского на русский." if direction == "kt-ru" else \
-            "Переведи с русского на крымскотатарский."
+        task = ("Переведи с крымскотатарского на русский." if direction == "kt-ru" else
+                "Переведи с русского на крымскотатарский.") + (f"\n\n{task}" if task else "")
         mat, keys = materials(text, direction)
         user = f"{task}\n\n<справка>\n{ctx}\n</справка>\n\n{mat}<текст>\n{text}\n</текст>"
         messages = [{"role": "user", "content": user}]
@@ -230,12 +230,56 @@ class Translator:
                               "Морфологический анализатор не узнал эти слова перевода:\n" + "\n".join(bad) + extra +
                               "\n\nПроверь их: если это ошибка (форма, гармония, неверное слово) — исправь; если "
                               "слово верное (имя, редкое слово, нет в словаре) — оставь. Ответь снова только "
-                              "полным переводом (и «Примечание:», если нужно)."}]
+                              "полным переводом в том же виде, что и раньше (и «Примечание:», если нужно)."}]
                 out2, usage2 = self._ask(messages)
                 if out2:  # пустой ответ на перепроверке — остаётся первый вариант
                     result.text, result.revised = out2, True
                 result.usage = {k: usage[k] + usage2[k] for k in usage}
         return result
+
+
+SUB_LINE = re.compile(r"^\s*([\d.]+\s*-->\s*[\d.]+)\s*\|\s*(.*)$")
+
+
+def translate_subtitles(src, dst, direction: str = "ru-kt", chunk: int = 30, note: str = "", log=print):
+    """Файл «начало --> конец | реплика» → тот же формат с переводом. Пишет dst по мере работы и продолжает
+    с места остановки, если dst уже частично готов. Реплики, целиком набранные заглавными (ПЕСНЯ, МУЗЫКА), —
+    ремарки: переводятся, но остаются заглавными."""
+    from pathlib import Path
+    rows = [m.groups() for line in Path(src).read_text(encoding="utf-8").splitlines() if (m := SUB_LINE.match(line))]
+    done = []
+    if Path(dst).exists():
+        done = [m.groups() for line in Path(dst).read_text(encoding="utf-8").splitlines() if (m := SUB_LINE.match(line))]
+    tr = Translator()
+    task = ("Это реплики мультфильма для озвучивания (дубляжа). Переводи живой разговорной речью персонажей; длина "
+            "перевода — примерно как у оригинала, чтобы уложиться во время реплики. Песни и стихи — по смыслу, "
+            "стараясь сохранить ритм. Ремарки заглавными буквами переводи тоже заглавными. " + note +
+            " Ответь строками в том же виде «номер| перевод», по одной на каждую реплику, все номера, без пропусков "
+            "и без пояснений; «Примечание:» — только одно, в самом конце, если очень нужно.")
+    out = open(dst, "a", encoding="utf-8")
+    for start in range(len(done), len(rows), chunk):
+        part = rows[start:start + chunk]
+        prev = rows[max(0, start - 8):start]
+        prev_tr = done[max(0, start - 8):start]
+        ctx_prev = ""
+        if prev_tr:
+            ctx_prev = "Предыдущие реплики и их перевод (для связности, не переводить):\n" + "\n".join(
+                f"{p[1]} → {q[1]}" for p, q in zip(prev, prev_tr)) + "\n\n"
+        numbered = "\n".join(f"{i + 1}| {t}" for i, (_, t) in enumerate(part))
+        r = tr.translate(numbered, direction, task=ctx_prev + task)
+        got = {}
+        for line in r.text.split("Примечание:")[0].splitlines():
+            m = re.match(r"^\s*(\d+)\s*\|\s*(.*)$", line)
+            if m:
+                got[int(m.group(1))] = m.group(2).strip()
+        for i, (ts, t) in enumerate(part):
+            k = got.get(i + 1) or f"[нет перевода] {t}"
+            out.write(f"{ts} | {k}\n")
+            done.append((ts, k))
+        out.flush()
+        log(f"{start + len(part)}/{len(rows)}  пропущено {sum(1 for i in range(len(part)) if i + 1 not in got)}, "
+            f"анализатор: {len(r.checked)}{' (перепроверено)' if r.revised else ''}, токены {r.usage}")
+    out.close()
 
 
 def main():
