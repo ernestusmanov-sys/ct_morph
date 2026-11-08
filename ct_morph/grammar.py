@@ -1,0 +1,205 @@
+"""
+Морфотактика крымскотатарского: какие аффиксы, в каком порядке, с какими вариантами.
+
+Аффикс задан шаблоном с архифонемами — из него разворачиваются все варианты:
+  A  а / е                    (задний / передний ряд)
+  I  ы, у / и, ю              (узкая гласная; огублённые варианты тоже допускаются — их выберет обучение)
+  D  д / т                    (т — после глухой)
+  G  гъ, къ / г, к            (къ, к — после глухой)
+  K  къ / к                   (без чередования по звонкости)
+  J  дж / ч                   (ч — после глухой)
+Префиксы шаблона: «V:» — только после гласной, «C:» — только после согласной.
+
+Состояния — позиции в слове. Разбор идёт слева направо от основы: из состояния можно взять аффикс, у
+которого оно в списке `frm`, и перейти в `to`. Любое состояние может быть концом слова.
+Вес аффикса (`w`) — априорная правдоподобность до обучения: 1 — обычный, меньше — редкий или спорный.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from itertools import product
+
+from .orth import BACK, FRONT
+
+N_STEM = ["N0"]
+N_ANY = ["N0", "NPL", "NPOSS", "NPOSS3", "NCASE"]
+
+
+@dataclass(frozen=True)
+class Morph:
+    id: str
+    gloss: str          # краткая глосса: PL, POSS.1SG, PST, …
+    ru: str             # по-русски, для вывода
+    templates: tuple[str, ...]
+    frm: tuple[str, ...]
+    to: str
+    w: float = 1.0
+
+
+@dataclass(frozen=True)
+class Allomorph:
+    text: str
+    morph: Morph
+    back: bool | None          # ряд гласных варианта (None — не важен)
+    voiceless: bool | None     # True — вариант после глухой, False — после звонкой/гласной, None — не важен
+    after: str | None          # "V" / "C" / None
+
+
+def M(id, gloss, ru, templates, frm, to, w=1.0) -> Morph:
+    return Morph(id, gloss, ru, tuple(templates.split()), tuple(frm), to, w)
+
+
+MORPHS: list[Morph] = [
+    # ---------------------------------------------------------------- имя: словообразование (N → N)
+    M("der.lyq", "ABST", "отвлечённое сущ. (-лыкъ)", "lIK", N_STEM, "N0"),
+    M("der.ly", "ADJ.HAVING", "имеющий (-лы)", "lI", N_STEM, "N0"),
+    M("der.syz", "ADJ.WITHOUT", "не имеющий (-сыз)", "sIz", N_STEM, "N0"),
+    M("der.dzhy", "AGENT", "деятель (-джы)", "JI", N_STEM, "N0"),
+    M("der.dash", "COMIT", "со-, товарищ (-даш)", "DAш", N_STEM, "N0", 0.4),
+    M("der.chyq", "DIM", "уменьшительное (-чыкъ)", "JIK", N_STEM, "N0", 0.4),
+    M("der.ki", "KI", "относительное (-ки)", "ки", ["NCASE", "N0"], "N0", 0.6),
+    # имя → глагол
+    M("der.la", "VBZ", "глагол от имени (-ла)", "lA", N_STEM, "V0"),
+    M("der.ay", "VBZ.BECOME", "становиться (-ай)", "Aй", N_STEM, "V0", 0.3),
+    # ---------------------------------------------------------------- имя: словоизменение
+    M("pl", "PL", "мн. число", "lAр", N_STEM, "NPL"),
+    M("poss.1sg", "POSS.1SG", "мой", "C:Iм V:м", ["N0", "NPL"], "NPOSS"),
+    M("poss.2sg", "POSS.2SG", "твой", "C:Iнъ V:нъ", ["N0", "NPL"], "NPOSS"),
+    M("poss.3", "POSS.3", "его/их", "C:I V:сI", ["N0", "NPL"], "NPOSS3"),
+    M("poss.1pl", "POSS.1PL", "наш", "C:ImIz V:mIz", ["N0", "NPL"], "NPOSS"),
+    M("poss.2pl", "POSS.2PL", "ваш", "C:IнъIz V:нъIz", ["N0", "NPL"], "NPOSS"),
+    M("gen", "GEN", "род. падеж", "нIнъ", ["N0", "NPL", "NPOSS", "NPOSS3"], "NCASE"),
+    M("acc", "ACC", "вин. падеж", "нI", ["N0", "NPL", "NPOSS", "NPOSS3"], "NCASE"),
+    M("acc.short", "ACC", "вин. падеж (краткий -н)", "н", ["NPOSS3"], "NCASE", 0.3),
+    M("dat", "DAT", "дат. падеж", "GA", ["N0", "NPL", "NPOSS"], "NCASE"),
+    M("dat.poss", "DAT", "дат. падеж", "A", ["NPOSS"], "NCASE", 0.7),
+    M("dat.poss3", "DAT", "дат. падеж", "нA", ["NPOSS3"], "NCASE"),
+    M("loc", "LOC", "мест. падеж", "DA", ["N0", "NPL", "NPOSS"], "NCASE"),
+    M("loc.poss3", "LOC", "мест. падеж", "ндA", ["NPOSS3"], "NCASE"),
+    M("abl", "ABL", "исх. падеж", "DAн", ["N0", "NPL", "NPOSS"], "NCASE"),
+    M("abl.poss3", "ABL", "исх. падеж", "ндAн", ["NPOSS3"], "NCASE"),
+    M("instr", "INS", "с, вместе с (-нен)", "нен V:йнен", N_ANY, "NCASE", 0.3),
+    M("equ", "EQU", "как, подобно (-дай)", "DAй", ["N0", "NPL", "NPOSS", "NPOSS3"], "NCASE", 0.4),
+    M("manner", "MANNER", "по-, как (-джа)", "JA", ["N0", "NPL", "NPOSS", "NPOSS3"], "NCASE", 0.6),
+    # сказуемость при имени (я — …, ты — …)
+    # «-ым» у имени почти всегда «мой» (эвим, къартбабам) — сказуемость 1 л. ед. ч. только «-ман»
+    M("pred.1sg", "COP.1SG", "я (есть)", "мAн", N_ANY, "NPRED", 0.5),
+    M("pred.2sg", "COP.2SG", "ты (есть)", "sIнъ", N_ANY, "NPRED"),
+    M("pred.1pl", "COP.1PL", "мы (есть)", "mIz", N_ANY, "NPRED"),
+    M("pred.2pl", "COP.2PL", "вы (есть)", "sIнъIz", N_ANY, "NPRED"),
+    M("pred.3", "COP.3", "есть (-дыр)", "DIр", N_ANY, "NPRED", 0.7),
+    M("cop.pst", "COP.PST", "был (-ды)", "DI", N_ANY, "VPAST", 0.6),
+    # ---------------------------------------------------------------- глагол: залоги (повторяются)
+    M("refl", "REFL", "возвратный", "C:Iн V:н", ["V0", "VVOICE"], "VVOICE"),
+    M("recip", "RECP", "взаимный", "C:Iш V:ш", ["V0", "VVOICE"], "VVOICE"),
+    M("caus", "CAUS", "понудительный", "DIр V:т C:Iр GIz C:Aр", ["V0", "VVOICE"], "VVOICE"),
+    M("pass", "PASS", "страдательный", "C:Iл C:Iль V:л", ["V0", "VVOICE"], "VVOICE"),
+    M("abil", "ABIL", "мочь (-ал)", "C:Aл V:йAл", ["V0", "VVOICE"], "VVOICE", 0.3),
+    M("neg", "NEG", "отрицание", "mA", ["V0", "VVOICE"], "VNEG"),
+    # ---------------------------------------------------------------- глагол: неличные формы
+    M("inf", "INF", "инфинитив", "mAK", ["V0", "VVOICE", "VNEG"], "END"),
+    M("inf.dat", "INF.DAT", "чтобы (-магъа)", "mAGA", ["V0", "VVOICE", "VNEG"], "END", 0.7),
+    M("vn.ma", "VN", "действие (-ма)", "mA", ["V0", "VVOICE", "VNEG"], "N0", 0.6),
+    M("vn.uv", "VN", "действие (-ув)", "C:Iв V:в", ["V0", "VVOICE"], "N0", 0.6),
+    M("vn.ysh", "VN", "действие (-ыш)", "C:Iш V:ш", ["V0", "VVOICE"], "N0", 0.4),
+    M("ptcp.pst", "PTCP.PST", "причастие прош. (-гъан)", "GAн", ["V0", "VVOICE", "VNEG"], "N0"),
+    M("ptcp.fut", "FUT", "будущее (-аджакъ)", "C:AджAK V:йджAK", ["V0", "VVOICE", "VNEG"], "N0"),
+    M("fut.1sg", "FUT.1SG", "буду (-аджам)", "C:AджAм V:йджAм", ["V0", "VVOICE", "VNEG"], "END"),
+    M("fut.2sg", "FUT.2SG", "будешь (-аджанъ)", "C:AджAнъ V:йджAнъ", ["V0", "VVOICE", "VNEG"], "END", 0.6),
+    M("aor", "AOR", "обычное (-ыр)", "C:Iр C:Aр V:р", ["V0", "VVOICE"], "N0"),
+    M("aor.neg", "AOR.NEG", "не (бывает) (-маз)", "mAз", ["V0", "VVOICE"], "N0"),
+    M("aor.neg.1sg", "AOR.NEG.1SG", "не буду (-мам)", "mAм", ["V0", "VVOICE"], "END", 0.6),
+    M("evid", "EVID", "оказывается (-мыш)", "mIш", ["V0", "VVOICE", "VNEG"], "N0", 0.4),
+    M("necess", "NECESS", "должен (-малы)", "mAlI", ["V0", "VVOICE", "VNEG"], "N0"),
+    M("cvb.ip", "CVB", "деепр. (-ып)", "C:Iп V:п", ["V0", "VVOICE", "VNEG"], "END"),
+    M("cvb.arak", "CVB.ARAK", "деепр. (-аракъ)", "C:AрAK V:йAрAK", ["V0", "VVOICE", "VNEG"], "END", 0.4),
+    M("cvb.madan", "CVB.WITHOUT", "не (с)делав (-мадан)", "mADAн", ["V0", "VVOICE"], "END", 0.6),
+    # ---------------------------------------------------------------- глагол: личные формы
+    M("prs", "PRS", "настоящее (-а)", "C:A V:й", ["V0", "VVOICE", "VNEG", "VPROG"], "VPRES"),
+    M("prog", "PROG", "длительное (-ят)", "йAт", ["VPRES"], "VPROG", 0.5),
+    M("pst", "PST", "прошедшее (-ды)", "DI", ["V0", "VVOICE", "VNEG", "VPROG"], "VPAST"),
+    M("cond", "COND", "условное (-са)", "sA", ["V0", "VVOICE", "VNEG", "N0", "NPL", "NPOSS3"], "VPAST"),
+    M("opt", "OPT", "пусть бы (-гъай)", "GAй", ["V0", "VVOICE", "VNEG"], "END", 0.4),
+    M("hort.1sg", "HORT.1SG", "давай я (-айым)", "C:AйIм V:йIм", ["V0", "VVOICE", "VNEG"], "END"),
+    M("hort.1pl", "HORT.1PL", "давайте (-айыкъ)", "C:AйIK V:йIK", ["V0", "VVOICE", "VNEG"], "END"),
+    M("imp.3", "IMP.3", "пусть (-сын)", "sIн", ["V0", "VVOICE", "VNEG"], "VIMP3"),
+    M("imp.2pl", "IMP.2PL", "(сделайте) (-ынъыз)", "C:IнъIz V:нъIz", ["V0", "VVOICE", "VNEG"], "END"),
+    # окончания лица: после настоящего (-а)
+    M("prs.1sg", "1SG", "я", "м C:Iм", ["VPRES"], "END"),
+    M("prs.2sg", "2SG", "ты", "sIнъ", ["VPRES"], "END"),
+    M("prs.1pl", "1PL", "мы", "mIz", ["VPRES"], "END"),
+    M("prs.2pl", "2PL", "вы", "sIнъIz", ["VPRES"], "END"),
+    M("prs.3pl", "3PL", "они", "lAр", ["VPRES"], "END"),
+    # после прошедшего (-ды) и условного (-са)
+    M("pst.1sg", "1SG", "я", "м", ["VPAST"], "END"),
+    M("pst.2sg", "2SG", "ты", "нъ", ["VPAST"], "END"),
+    M("pst.1pl", "1PL", "мы", "K", ["VPAST"], "END"),
+    M("pst.2pl", "2PL", "вы", "нъIz", ["VPAST"], "END"),
+    M("pst.3pl", "3PL", "они", "lAр", ["VPAST", "VIMP3"], "END"),
+    # ---------------------------------------------------------------- вопрос — после чего угодно
+    M("q", "Q", "вопрос (-мы)", "mI", ["N0", "NPL", "NPOSS", "NPOSS3", "NCASE", "NPRED", "VPAST", "VPRES", "END",
+                                       "V0", "VNEG"], "Q", 0.5),
+]
+
+STATES = sorted({s for m in MORPHS for s in m.frm} | {m.to for m in MORPHS})
+
+
+def _expand(template: str) -> list[tuple[str, bool | None, bool | None, str | None]]:
+    after = None
+    if template[:2] in ("V:", "C:"):
+        after, template = template[0], template[2:]
+    # латиница в шаблоне — для удобства набора (l, s, m, z, n)
+    template = template.translate(str.maketrans({"l": "л", "s": "с", "m": "м", "z": "з", "n": "н"}))
+    out = []
+    for back in (True, False):
+        for voiceless in (False, True):
+            choices = []
+            for ch in template:
+                if ch == "A":
+                    choices.append(["а"] if back else ["е"])
+                elif ch == "I":
+                    choices.append(["ы", "у"] if back else ["и", "ю"])
+                elif ch == "D":
+                    choices.append(["т" if voiceless else "д"])
+                elif ch == "G":
+                    choices.append([("къ" if voiceless else "гъ") if back else ("к" if voiceless else "г")])
+                elif ch == "K":
+                    choices.append(["къ" if back else "к"])
+                elif ch == "J":
+                    choices.append(["ч" if voiceless else "дж"])
+                else:
+                    choices.append([ch])
+            for combo in product(*choices):
+                out.append(("".join(combo), back, voiceless, after))
+    # Убрать признаки, которые у варианта не проявились (нет гармонии / нет звонкости).
+    res = {}
+    for text, back, voiceless, aft in out:
+        has_harm = any(ch in template for ch in "AIGK")
+        has_voice = any(ch in template for ch in "DGJ")
+        key = (text, aft)
+        b = back if has_harm else None
+        v = voiceless if has_voice else None
+        if key in res and res[key] != (b, v):
+            prev = res[key]
+            b = b if prev[0] == b else None
+            v = v if prev[1] == v else None
+        res[key] = (b, v)
+    return [(t, b, v, a) for (t, a), (b, v) in res.items()]
+
+
+def allomorphs() -> dict[str, list[Allomorph]]:
+    """Варианты аффиксов по состояниям-источникам."""
+    by_state: dict[str, list[Allomorph]] = {s: [] for s in STATES}
+    for m in MORPHS:
+        variants = []
+        for t in m.templates:
+            for text, back, voiceless, after in _expand(t):
+                variants.append(Allomorph(text, m, back, voiceless, after))
+        for s in m.frm:
+            by_state[s].extend(variants)
+    for s in by_state:
+        by_state[s].sort(key=lambda a: -len(a.text))
+    return by_state
+
+
+assert BACK and FRONT

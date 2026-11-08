@@ -1,0 +1,76 @@
+"""
+Корпус крымскотатарских слов для обучения: тексты архива Qırım Tilim (phase0/parsed: library, lessons,
+speech-culture, phraseology) и блоки уроков курса (content.lesson_blocks).
+
+В текстах уроков много русского (объяснения, переводы). Строка берётся, если в ней не меньше 40% слов —
+явно крымскотатарские: слово целиком есть в словаре корней или в нём есть гъ, къ, нъ, дж. Скобки (обычно
+русский перевод) выбрасываются.
+
+Выход: data/corpus.tsv — «слово<TAB>сколько раз встретилось», по убыванию.
+Запуск:  python build/corpus.py <phase0/parsed> <lesson_blocks.sql>
+"""
+from __future__ import annotations
+
+import collections
+import glob
+import io
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from ct_morph.orth import words  # noqa: E402
+
+DIRS = ["library", "lessons", "speech-culture", "phraseology"]
+RU_ONLY = re.compile(r"(ться|ого|ему|ыми|ями|ость|ение|ание|ский|щий|ющ)$")
+
+
+def strings(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for k, v in x.items():
+            if k in ("source_file", "location", "edition_date", "parse_status", "review_status", "book", "kind"):
+                continue
+            yield from strings(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from strings(v)
+
+
+def main(parsed: Path, blocks: Path, out: Path):
+    lemmas = {e["lemma"] for e in json.load(open(ROOT / "data" / "lexicon.json", encoding="utf-8"))}
+    lines: list[str] = []
+    for d in DIRS:
+        for f in glob.glob(str(parsed / d / "*.json")):
+            lines.extend(s for t in strings(json.load(open(f, encoding="utf-8"))) for s in t.split("\n"))
+    for line in io.open(blocks, encoding="utf-8"):
+        if "\t" in line:
+            props = line.split("\t")[5]
+            try:
+                lines.extend(s for t in strings(json.loads(props.replace("\\\\", "\\"))) for s in t.split("\n"))
+            except json.JSONDecodeError:
+                pass
+    counts: collections.Counter[str] = collections.Counter()
+    kept = 0
+    for line in lines:
+        line = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", line)
+        ws = [w for w in words(line) if len(w) > 1 or w in ("о", "а")]
+        if not ws:
+            continue
+        kt = sum(1 for w in ws if w in lemmas or any(c in w for c in ("гъ", "къ", "нъ", "дж")))
+        ru = sum(1 for w in ws if RU_ONLY.search(w))
+        if kt / len(ws) >= 0.4 and ru / len(ws) < 0.2:
+            kept += 1
+            counts.update(w for w in ws if not RU_ONLY.search(w))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        for w, c in counts.most_common():
+            f.write(f"{w}\t{c}\n")
+    print(f"строк всего {len(lines)}, крымскотатарских {kept}; слов {sum(counts.values())}, разных {len(counts)}")
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]), Path(sys.argv[2]), ROOT / "data" / "corpus.tsv")

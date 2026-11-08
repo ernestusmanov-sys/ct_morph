@@ -1,0 +1,150 @@
+"""
+Словарь корней для анализатора — из базы Qırım Tilim и орфоэпического словаря.
+
+Вход (выгрузка pg_restore -a таблиц схемы lang, см. build/export_qt.sh):
+  lexemes.sql, senses.sql, word_frequency.sql, lexeme_variants.sql
+  + каталог phase0/parsed/orthoepic (JSON орфоэпического словаря).
+Выход: data/lexicon.json — список статей {lemma, root, cat, freq, back, alt, gloss, src}.
+
+* cat: V — глагол (лемма на -макъ/-мек, корень = основа), N — всё остальное (имя, прилагательное, наречие:
+  у них одна парадигма). Части речи в базе не проставлены — так надёжнее, чем угадывать.
+* back: ряд последней гласной основы. Из латиницы орфоэпического словаря (öke → передний), иначе эвристика.
+* alt: орфоэпический словарь помечает чередование на конце (~гъы, ~ги, -би): аякъ → аягъы, китап → китабы.
+
+Запуск:  python build/build_lexicon.py data/raw ../новая\\ темка/phase0/parsed/orthoepic
+"""
+from __future__ import annotations
+
+import glob
+import io
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from ct_morph.orth import back_vowel, to_internal  # noqa: E402
+
+LATIN_BACK = set("aıou")
+LATIN_FRONT = set("eiöü")
+
+
+def copy_rows(path: Path):
+    """Строки COPY … FROM stdin из выгрузки pg_restore."""
+    inside = False
+    for line in io.open(path, encoding="utf-8"):
+        if line.startswith("COPY "):
+            inside = True
+            continue
+        if inside:
+            if line.startswith("\\."):
+                return
+            yield [None if c == "\\N" else _unescape(c) for c in line.rstrip("\n").split("\t")]
+
+
+def _unescape(s: str) -> str:
+    return re.sub(r"\\(.)", lambda m: {"t": "\t", "n": "\n", "\\": "\\"}.get(m.group(1), m.group(1)), s)
+
+
+def latin_back(latin: str) -> bool | None:
+    for ch in reversed(latin.lower()):
+        if ch in LATIN_BACK:
+            return True
+        if ch in LATIN_FRONT:
+            return False
+    return None
+
+
+def clean_lemma(s: str) -> str:
+    s = s.strip().lower()
+    s = re.sub(r"\s*[\(\[].*$", "", s)
+    s = re.sub(r"\d+$", "", s)
+    return s.strip(" ,;.")
+
+
+def main(raw: Path, ortho_dir: Path, out: Path):
+    # --- орфоэпический словарь: латиница и чередования
+    ortho: dict[str, dict] = {}
+    for f in sorted(glob.glob(str(ortho_dir / "*.json"))):
+        for e in json.load(open(f, encoding="utf-8")):
+            hw = e.get("headword")
+            if not hw:
+                continue
+            lemma = clean_lemma(hw["lemma"])
+            if not lemma or " " in lemma:
+                continue
+            alt = None
+            for fr in e.get("forms_raw") or []:
+                m = re.match(r"^[~-](гъы|ги|бы|би|ды|ди|джы|джи|джу|гъи|къы|ты|ти|сы)$", fr.strip())
+                if m:
+                    alt = m.group(1)
+            o = ortho.setdefault(lemma, {})
+            if e.get("latin"):
+                o.setdefault("latin", e["latin"])
+            if alt:
+                o["alt"] = alt
+
+    # --- частоты (по лемме)
+    freq: dict[str, int] = {}
+    for r in copy_rows(raw / "word_frequency.sql"):
+        freq[r[0].lower()] = int(r[3])
+
+    # --- толкования (первое значение)
+    gloss: dict[str, str] = {}
+    for r in copy_rows(raw / "senses.sql"):
+        lex, order, g = r[1], int(r[2] or 0), r[3]
+        if g and (lex not in gloss or order == 1):
+            gloss[lex] = g
+
+    # --- леммы
+    entries: dict[tuple[str, str], dict] = {}
+
+    def add(lemma: str, src: str, lex_id: str | None = None):
+        lemma = clean_lemma(lemma)
+        if not lemma or not re.fullmatch(r"[а-яёъь\-]+", lemma):
+            return
+        cat, stem = "N", lemma
+        m = re.fullmatch(r"(.+?)(макъ|мек)", lemma)
+        if m and len(m.group(1)) >= 1:
+            cat, stem = "V", m.group(1)
+        o = ortho.get(lemma, {})
+        back = latin_back(o["latin"][:-3] if cat == "V" and o.get("latin", "").endswith(("maq", "mek")) else o.get("latin", "")) \
+            if o.get("latin") else None
+        if back is None:
+            back = back_vowel(stem)
+        key = (to_internal(stem), cat)
+        e = entries.get(key)
+        if e is None:
+            e = entries[key] = {"lemma": lemma, "root": key[0], "cat": cat, "freq": 0, "back": back,
+                                "alt": o.get("alt"), "gloss": None, "src": []}
+        e["freq"] = max(e["freq"], freq.get(lemma, 0))
+        if lex_id and not e["gloss"]:
+            e["gloss"] = gloss.get(lex_id)
+        if src not in e["src"]:
+            e["src"].append(src)
+
+    lex_lemma = {}
+    for r in copy_rows(raw / "lexemes.sql"):
+        if r[1] != "kt":
+            continue
+        lex_lemma[r[0]] = r[2]
+        add(r[2], "qt", r[0])
+    for r in copy_rows(raw / "lexeme_variants.sql"):
+        if r[1] in lex_lemma:
+            add(r[2], "qt-variant", r[1])
+    n_qt = len(entries)
+    for lemma in ortho:
+        add(lemma, "orthoepic")
+
+    out.parent.mkdir(parents=True, exist_ok=True)
+    data = sorted(entries.values(), key=lambda e: (e["root"], e["cat"]))
+    json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    v = sum(e["cat"] == "V" for e in data)
+    print(f"корней: {len(data)} (из Qırım Tilim {n_qt}, добавил орфоэпический {len(data) - n_qt}); "
+          f"глаголов {v}; с латиницей {sum(1 for e in data if e['lemma'] in ortho and 'latin' in ortho[e['lemma']])}; "
+          f"с пометкой чередования {sum(1 for e in data if e['alt'])}; с частотой {sum(1 for e in data if e['freq'])}")
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]), Path(sys.argv[2]), ROOT / "data" / "lexicon.json")

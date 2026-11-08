@@ -1,0 +1,317 @@
+"""
+Морфологический анализатор: слово → разборы (корень + аффиксы), лучший первым.
+
+Как ищется разбор:
+ 1. Каждое начало слова сверяется со словарём корней (data/lexicon.json) — с учётом чередований на стыке
+    (аягъы ← аякъ, китабы ← китап, келип ← кель, агъзы ← агъыз).
+ 2. Остаток разбирается по морфотактике (grammar.py): из позиции берутся только допустимые аффиксы.
+ 3. Каждый разбор получает оценку: log P(корень) + Σ log P(аффикс | позиция) + log P(конец | позиция) + штрафы
+    за нарушение гармонии гласных, звонкости и непомеченное чередование. Вероятности — из обучения на
+    текстах (build/train.py → data/model.json); без модели — априорные веса грамматики.
+ 4. Если ни один корень не нашёлся — разбор с неизвестным корнем (большой штраф), чтобы показать хотя бы
+    аффиксы.
+"""
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+
+from .grammar import MORPHS, STATES, Allomorph, allomorphs
+from .irregular import IRREGULAR
+from .orth import VOWELS, back_vowel, ends_voiceless, ends_vowel, to_internal, to_surface, vowel_backness
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+
+# Чередования на конце основы перед гласной: что пишется в слове → каким было в словаре.
+ALTERNATIONS = {"гъ": "къ", "г": "к", "б": "п", "д": "т", "дж": "ч"}
+
+ALPHA = 2.0
+UNKNOWN_AFFIX_BONUS = 2.5   # за каждую букву, объяснённую аффиксами, когда корня нет в словаре
+UNKNOWN_VERB = -2.0         # незнакомый корень — скорее имя (собственное, заимствование), чем глагол
+
+PENALTY = {
+    "harmony": -3.0,        # ряд гласных аффикса не совпал с основой
+    "voicing": -2.0,        # д/т, гъ/къ не по звонкости
+    "alt": -1.2,            # чередование, не помеченное в словаре
+    "alt_marked": -0.1,
+    "syncope": -2.5,        # выпадение гласной (агъыз → агъзы)
+    "unknown_root": -14.0,  # корня нет в словаре
+    "short_root": -2.0,     # корень из одной буквы
+    "inflected_lemma": -2.0,  # статья словаря, которая сама — форма глагола из словаря (кельген, деп, олур)
+}
+
+
+
+@dataclass
+class Segment:
+    text: str
+    kind: str           # root | affix
+    gloss: str
+    ru: str
+    id: str = ""
+
+
+@dataclass
+class Analysis:
+    word: str
+    lemma: str | None
+    root: str
+    cat: str
+    segments: list[Segment]
+    score: float
+    root_gloss: str | None = None
+    notes: list[str] = field(default_factory=list)
+    path: list[tuple[str, str]] = field(default_factory=list)   # (состояние, id аффикса) — для обучения
+    root_key: str = ""
+
+    @property
+    def gloss(self) -> str:
+        return "-".join([self.root] + [s.gloss for s in self.segments[1:]])
+
+    @property
+    def morphs(self) -> str:
+        return "+".join(s.text for s in self.segments)
+
+    def as_dict(self) -> dict:
+        return {"word": self.word, "lemma": self.lemma, "root": self.root, "cat": self.cat, "morphs": self.morphs,
+                "gloss": self.gloss, "score": round(self.score, 2), "root_gloss": self.root_gloss,
+                "segments": [s.__dict__ for s in self.segments], "notes": self.notes}
+
+
+class Analyzer:
+    def __init__(self, lexicon_path: Path = DATA / "lexicon.json", model_path: Path | None = DATA / "model.json",
+                 model: dict | None = None):
+        self.lex: dict[str, list[dict]] = {}
+        for e in json.load(open(lexicon_path, encoding="utf-8")):
+            self.lex.setdefault(e["root"], []).append(e)
+        self.max_root = max(len(k) for k in self.lex)
+        self.by_state = allomorphs()
+        self._index = {s: _first_char_index(a) for s, a in self.by_state.items()}
+        if model is not None:
+            self.model = model
+        else:
+            self.model = json.load(open(model_path, encoding="utf-8")) if model_path and model_path.exists() else None
+        self._set_probs()
+        self._mark_inflected()
+
+    def _mark_inflected(self):
+        """
+        Статья-имя, которая сама раскладывается на другой корень словаря + только словоизменительные аффиксы
+        (онынъ = о-нынъ, олсун = ол-сун, кельген = кель-ген, тилим = тиль-им), помечается: при разборе лучше дойти
+        до корня, а статья останется запасным вариантом. Производные (сувлу = сув-лу, бирлик) не помечаются —
+        это отдельные слова со своим значением.
+        """
+        for root, es in self.lex.items():
+            for e in es:
+                if e["cat"] == "N" and self._decomposable(root, e):
+                    e["inflected"] = True
+
+    def _decomposable(self, word: str, own: dict) -> bool:
+        for i in range(len(word) - 1, 0, -1):
+            prefix, rest = word[:i], word[i:]
+            for _, entry, pen, _ in self._roots(prefix, rest):
+                if entry is own or pen < -1.5:
+                    continue
+                start = "V0" if entry["cat"] == "V" else "N0"
+                for path, _, notes in self._parse(rest, start, prefix, entry["back"], 0):
+                    if not notes and path and all(not a.morph.id.startswith("der.") and a.morph.id != "q" for _, a, _ in path):
+                        return True
+        return False
+
+    # ------------------------------------------------------------------ вероятности
+    def _set_probs(self):
+        """log P(аффикс | позиция) и log P(конец | позиция); log P(корень)."""
+        m = self.model or {}
+        self.lp_morph: dict[tuple[str, str], float] = {}
+        self.lp_end: dict[str, float] = {}
+        trans = m.get("trans", {})
+        for s in STATES:
+            out = {mm.id: mm.w for mm in MORPHS if s in mm.frm}
+            end_w = 1.5 if s not in ("VNEG", "VPROG") else 0.05
+            if s in trans:
+                # обученные счётчики + априорный вес как сглаживание (ALPHA «виртуальных» употреблений)
+                out = {k: trans[s].get(k, 0.0) + ALPHA * w for k, w in out.items()}
+                end_w = trans[s].get("$end", 0.0) + ALPHA * end_w
+            z = sum(out.values()) + end_w
+            for k, w in out.items():
+                self.lp_morph[(s, k)] = math.log(w / z)
+            self.lp_end[s] = math.log(end_w / z)
+        roots = m.get("roots", {})
+        total = sum(e["freq"] for es in self.lex.values() for e in es) + sum(roots.values()) + len(self.lex)
+        self._lp_root_cache = {}
+        self._roots_learned = roots
+        self._root_total = total
+
+    def lp_root(self, e: dict) -> float:
+        key = e["root"] + "|" + e["cat"]
+        c = e["freq"] + self._roots_learned.get(key, 0.0) + 1.0
+        return math.log(c / self._root_total)
+
+    # ------------------------------------------------------------------ разбор
+    def analyze(self, word: str, top: int = 5) -> list[Analysis]:
+        return list(self._analyze(word.lower().strip(), top))
+
+    @lru_cache(maxsize=200_000)
+    def _analyze(self, word: str, top: int) -> tuple[Analysis, ...]:
+        w = to_internal(word)
+        results: list[Analysis] = []
+        if word in IRREGULAR:
+            lemma, parts = IRREGULAR[word]
+            segs = [Segment(parts[0][0], "root", "PRON", "местоимение", "root")] +                 [Segment(t, "affix", g, ru, "irr") for t, g, ru in parts[1:]]
+            results.append(Analysis(word=word, lemma=lemma, root=lemma, cat="N", segments=segs, score=0.0,
+                                    root_gloss="местоимение", notes=["неправильная форма местоимения"],
+                                    root_key=to_internal(lemma) + "|N"))
+        for i in range(min(len(w), self.max_root + 2), 0, -1):
+            prefix, rest = w[:i], w[i:]
+            for root_text, entry, pen, note in self._roots(prefix, rest):
+                start = "V0" if entry["cat"] == "V" else "N0"
+                base = self.lp_root(entry) + pen + (PENALTY["short_root"] if len(root_text) < 2 else 0)                     + (PENALTY["inflected_lemma"] if entry.get("inflected") else 0)
+                for path, score, notes in self._parse(rest, start, prefix, entry["back"], 0):
+                    results.append(self._make(word, entry, prefix, path, base + score, [note] if note else [], notes))
+        if not results:
+            # Корня нет в словаре (имя, редкое слово): перебор всех делений; аффиксы, объясняющие больше букв,
+            # поощряются (иначе выигрывал бы самый короткий хвост: «мустафагъ-а» вместо «мустафа-гъа»).
+            for i in range(len(w) - 1, 1, -1):
+                prefix, rest = w[:i], w[i:]
+                for start in ("N0", "V0"):
+                    fake = {"lemma": None, "root": prefix, "cat": "V" if start == "V0" else "N",
+                            "back": back_vowel(prefix), "freq": 0, "gloss": None}
+                    for path, score, notes in self._parse(rest, start, prefix, fake["back"], 0):
+                        bonus = UNKNOWN_AFFIX_BONUS * len(rest) + (UNKNOWN_VERB if start == "V0" else 0.0)
+                        results.append(self._make(word, fake, prefix, path, PENALTY["unknown_root"] + score + bonus,
+                                                  ["корень не найден в словаре"], notes))
+        results.sort(key=lambda a: -a.score)
+        seen, uniq = set(), []
+        for a in results:
+            key = (a.lemma, a.cat, a.morphs, a.gloss)
+            if key not in seen:
+                seen.add(key)
+                uniq.append(a)
+        return tuple(uniq[:top])
+
+    def _roots(self, prefix: str, rest: str):
+        """Статьи словаря, которым может соответствовать начало слова: (текст корня, статья, штраф, заметка)."""
+        nxt_vowel = bool(rest) and rest[0] in VOWELS
+        if len(prefix) == 1 and prefix not in VOWELS:
+            return  # «п», «ш» в словаре — названия букв, корнями слов не бывают
+        for e in self.lex.get(prefix, ()):
+            yield prefix, e, 0.0, None
+        if not nxt_vowel:
+            return
+        # чередование на конце: аягъ- ← аякъ
+        for written, orig in ALTERNATIONS.items():
+            if prefix.endswith(written):
+                cand = prefix[: -len(written)] + orig
+                for e in self.lex.get(cand, ()):
+                    marked = bool(e.get("alt")) and e["alt"].startswith(written)
+                    yield prefix, e, PENALTY["alt_marked" if marked else "alt"], f"чередование {orig}→{written}"
+        # ь на конце основы пропадает перед гласной: кел-ип ← кель
+        for e in self.lex.get(prefix + "ь", ()):
+            yield prefix, e, 0.0, None
+        # выпадение узкой гласной: агъз-ы ← агъыз, огъл-у ← огъул
+        if len(prefix) >= 3 and prefix[-1] not in VOWELS:
+            for v in "ыиую":
+                cand = prefix[:-1] + v + prefix[-1]
+                for e in self.lex.get(cand, ()):
+                    if len(cand) >= 4:
+                        yield prefix, e, PENALTY["syncope"], f"выпадение гласной ({to_surface(cand)})"
+
+    def _parse(self, rest: str, state: str, left: str, root_back: bool, depth: int):
+        """Все разборы остатка из позиции state: (путь [(state, allomorph)], оценка, заметки)."""
+        if not rest:
+            yield [], self.lp_end[state], []
+            return
+        if depth > 10:
+            return
+        for a in self._index[state].get(rest[0], ()):
+            t = a.text
+            matched = rest.startswith(t)
+            # внутри цепочки къ/к на конце аффикса перед гласной → гъ/г (бармагъа, бараджагъым)
+            if not matched and t.endswith(("къ", "к")) and len(rest) > len(t):
+                t2 = t[:-2] + "гъ" if t.endswith("къ") else t[:-1] + "г"
+                if rest.startswith(t2) and len(rest) > len(t2) and rest[len(t2)] in VOWELS:
+                    t, matched = t2, True
+            if not matched:
+                continue
+            if a.after == "V" and not ends_vowel(left):
+                continue
+            if a.after == "C" and ends_vowel(left):
+                continue
+            pen, notes = 0.0, []
+            if a.back is not None:
+                prev_back = _last_back(left, root_back)
+                if prev_back is not None and a.back != prev_back:
+                    pen += PENALTY["harmony"]
+                    notes.append(f"гармония: -{to_surface(t)}")
+            if a.voiceless is not None and a.voiceless != ends_voiceless(left):
+                pen += PENALTY["voicing"]
+                notes.append(f"звонкость: -{to_surface(t)}")
+            lp = self.lp_morph[(state, a.morph.id)] + pen
+            for path, score, more in self._parse(rest[len(t):], a.morph.to, left + t, root_back, depth + 1):
+                yield [(state, a, t)] + path, lp + score, notes + more
+
+    def _make(self, word, entry, prefix, path, score, notes0, notes) -> Analysis:
+        segs = [Segment(to_surface(prefix), "root", entry["cat"], entry.get("gloss") or "", "root")]
+        for _, a, t in path:
+            segs.append(Segment(t, "affix", a.morph.gloss, a.morph.ru, a.morph.id))
+        # обратно к обычной записи по сегментам (й+а → я на стыке)
+        surf = to_surface("".join(s.text if s.kind == "affix" else to_internal(s.text) for s in segs))
+        _fix_surface(segs, surf)
+        return Analysis(word=word, lemma=entry.get("lemma"), root=to_surface(entry["root"]), cat=entry["cat"], segments=segs,
+                        score=score, root_gloss=entry.get("gloss"), notes=notes0 + notes,
+                        path=[(s, a.morph.id) for s, a, _ in path], root_key=entry["root"] + "|" + entry["cat"])
+
+
+def _first_char_index(allos: list[Allomorph]) -> dict[str, list[Allomorph]]:
+    idx: dict[str, list[Allomorph]] = {}
+    for a in allos:
+        idx.setdefault(a.text[0], []).append(a)
+    return idx
+
+
+def _last_back(left: str, root_back: bool) -> bool | None:
+    """Ряд последней гласной слева: в аффиксах — по самой гласной, в корне — из словаря."""
+    for i in range(len(left) - 1, -1, -1):
+        ch = left[i]
+        if ch in VOWELS:
+            b = vowel_backness(ch)
+            return b
+    return root_back
+
+
+def _fix_surface(segs: list[Segment], surface: str):
+    """Сегменты во внутренней записи → куски обычной записи. «й+гласная», ставшая я/ю/ё/е, достаётся
+    сегменту, в котором стоит гласная."""
+    internal = [s.text if s.kind == "affix" else to_internal(s.text) for s in segs]
+    owner = [k for k, t in enumerate(internal) for _ in t]
+    joined = "".join(internal)
+    out = [""] * len(segs)
+    i = 0
+    while i < len(joined):
+        prev = joined[i - 1] if i else ""
+        if joined[i] == "й" and i + 1 < len(joined) and joined[i + 1] in "аоуе" and (i == 0 or prev in VOWELS or prev in "ъь"):
+            out[owner[i + 1]] += {"а": "я", "у": "ю", "о": "ё", "е": "е"}[joined[i + 1]]
+            i += 2
+        else:
+            out[owner[i]] += joined[i]
+            i += 1
+    for s, t in zip(segs, out):
+        s.text = t
+    assert "".join(out) == surface, (out, surface)
+
+
+_DEFAULT: Analyzer | None = None
+
+
+def default() -> Analyzer:
+    global _DEFAULT
+    if _DEFAULT is None:
+        _DEFAULT = Analyzer()
+    return _DEFAULT
+
+
+def analyze(word: str, top: int = 5) -> list[Analysis]:
+    return default().analyze(word, top)
