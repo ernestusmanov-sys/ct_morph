@@ -222,6 +222,10 @@ class Analyzer:
             else:
                 yield prefix, e, 0.0, None
         if not nxt_vowel:
+            # ь между одинаковыми согласными не пишется: суаль + лер → суаллер, медаль + лер → медаллер
+            if rest and prefix and rest[0] == prefix[-1]:
+                for e in self.lex.get(prefix + "ь", ()):
+                    yield prefix, e, 0.0, None
             return
         # чередование на конце: аягъ- ← аякъ
         for written, orig in ALTERNATIONS.items():
@@ -237,12 +241,16 @@ class Analyzer:
         if len(prefix) >= 3 and prefix[-1] not in VOWELS:
             for v in "ыиую":
                 cand = prefix[:-1] + v + prefix[-1]
-                for e in self.lex.get(cand, ()):
-                    if len(cand) >= 4:
-                        known = self.syncope.get(cand)
-                        pen = PENALTY["syncope_known" if known else "syncope_never" if known is False else "syncope"]
-                        note = f"выпадение гласной ({to_surface(cand)})" +                             (": у этого слова гласная не выпадает" if known is False else "")
-                        yield prefix, e, pen, note
+                # и с мягким знаком на конце основы: шекиль → шекл-и, фииль → фиил-и
+                for c in (cand, cand + "ь"):
+                    for e in self.lex.get(c, ()):
+                        if len(cand) >= 4:
+                            known = self.syncope.get(c)
+                            pen = PENALTY["syncope_known" if known else "syncope_never" if known is False
+                                          else "syncope"]
+                            note = f"выпадение гласной ({to_surface(c)})" + \
+                                (": у этого слова гласная не выпадает" if known is False else "")
+                            yield prefix, e, pen, note
 
     def _parse(self, rest: str, state: str, left: str, root_back: bool, depth: int):
         """Все разборы остатка из позиции state: (путь [(state, allomorph)], оценка, заметки)."""
@@ -267,7 +275,9 @@ class Analyzer:
                 continue
             pen, notes = 0.0, []
             if a.back is not None:
-                prev_back = _last_back(left, root_back)
+                # сразу после корня — ряд из словаря (латиница орфоэпического и орфографического словарей,
+                # мягкий знак: суаль → суаллер), дальше — по гласной предыдущего аффикса
+                prev_back = root_back if depth == 0 and root_back is not None else _last_back(left, root_back)
                 if prev_back is not None and a.back != prev_back:
                     pen += PENALTY["harmony"]
                     notes.append(f"гармония: -{to_surface(t)}")

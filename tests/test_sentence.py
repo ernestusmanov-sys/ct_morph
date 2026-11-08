@@ -59,3 +59,14 @@ def test_textbook_nonstandard():
     found = {w for w, _, _ in nonstandard("Ишиттим, торпакъ, кореджем, китти.")}
     assert found == {"ишиттим", "торпакъ", "кореджем", "китти"}
     assert nonstandard("Эшиттим, топракъ, кореджегим, кетти.") == []
+
+
+def test_soft_sign_and_relative_adjective():
+    from ct_morph.analyzer import default
+    an = default()
+    for w, lemma, gloss in (("суаллерге", "суаль", "суаль-PL-DAT"), ("мисаллер", "мисаль", "мисаль-PL"),
+                            ("областта", "область", "область-LOC"), ("шеклинде", "шекиль", "шекиль-POSS.3-LOC"),
+                            ("услюбий", "услюп", "услюп-ADJ.REL")):
+        a = an.analyze(w, 1)[0]
+        assert (a.lemma, a.gloss) == (lemma, gloss), w
+        assert not any(n.startswith("гармония") for n in a.notes), w

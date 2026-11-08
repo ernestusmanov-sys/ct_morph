@@ -27659,7 +27659,7 @@
 "root": "ансамбль",
 "cat": "N",
 "freq": 49,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": "ансамбль",
 "src": [
@@ -42962,7 +42962,7 @@
 "root": "баарь",
 "cat": "N",
 "freq": 156,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": "весна; весенний",
 "src": [
@@ -84789,7 +84789,7 @@
 "root": "горь",
 "cat": "N",
 "freq": 31,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= мезар (диал.); могила",
 "src": [
@@ -95194,7 +95194,7 @@
 "root": "декабрь",
 "cat": "N",
 "freq": 0,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": null,
 "src": [
@@ -118156,7 +118156,7 @@
 "root": "дюнь",
 "cat": "N",
 "freq": 15,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= тюневин (диал.); вчера; минулого",
 "src": [
@@ -235137,7 +235137,7 @@
 "root": "мааль",
 "cat": "N",
 "freq": 0,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": null,
 "src": [
@@ -244583,7 +244583,7 @@
 "root": "медаль",
 "cat": "N",
 "freq": 17,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": "медаль; медальный",
 "src": [
@@ -250376,7 +250376,7 @@
 "root": "мешгъуль",
 "cat": "N",
 "freq": 0,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": null,
 "src": [
@@ -250643,7 +250643,7 @@
 "root": "мешъаль",
 "cat": "N",
 "freq": 0,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": null,
 "src": [
@@ -253100,7 +253100,7 @@
 "root": "мисаль",
 "cat": "N",
 "freq": 47,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": "пример",
 "src": [
@@ -272152,7 +272152,7 @@
 "root": "нойабрь",
 "cat": "N",
 "freq": 19,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": "ноябрь; ноябрьский",
 "src": [
@@ -279002,7 +279002,7 @@
 "root": "октябрь",
 "cat": "N",
 "freq": 27,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": "октябрь; октябрьский",
 "src": [
@@ -344419,7 +344419,7 @@
 "root": "соль",
 "cat": "N",
 "freq": 13,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "соль (нота)",
 "src": [
@@ -346173,7 +346173,7 @@
 "root": "спектакль",
 "cat": "N",
 "freq": 33,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": "спектакль",
 "src": [
@@ -347772,7 +347772,7 @@
 "root": "суаль",
 "cat": "N",
 "freq": 230,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": "вопрос; вопросительный; питальний",
 "src": [
@@ -390544,7 +390544,7 @@
 "root": "тимсаль",
 "cat": "N",
 "freq": 13,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": "олицетворение; образ; воплощение",
 "src": [
@@ -431229,7 +431229,7 @@
 "root": "февраль",
 "cat": "N",
 "freq": 25,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": "февраль; февральский; лютневий",
 "src": [
@@ -478634,7 +478634,7 @@
 "root": "шималь",
 "cat": "N",
 "freq": 60,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": "север; северный",
 "src": [

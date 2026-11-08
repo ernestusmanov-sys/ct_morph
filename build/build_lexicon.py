@@ -92,6 +92,35 @@ def load_imla(path: Path) -> dict[str, str]:
     return out
 
 
+FRONT_SUF = ("лер", "лери", "ни", "нинъ", "де", "ден", "ге", "и", "им", "инъ", "имиз", "индже")
+BACK_SUF = ("лар", "лары", "ны", "нынъ", "да", "дан", "гъа", "ы", "ым", "ынъ", "ымыз", "ында")
+
+
+def soft_sign_backness(entries: dict) -> int:
+    """Имена на мягкий знак с гласной заднего ряда (суаль, медаль, область): ряд аффиксов — по корпусу
+    (data/corpus.tsv): суаллер, медаллер — передний, областта — задний (правила орфографического словаря)."""
+    p = ROOT / "data" / "corpus.tsv"
+    if not p.exists():
+        return 0
+    corpus = {}
+    for line in io.open(p, encoding="utf-8"):
+        w, n = line.rstrip("\n").split("\t")
+        corpus[w] = int(n)
+    changed = 0
+    for e in entries.values():
+        lemma = e["lemma"]
+        if e["cat"] != "N" or not lemma.endswith("ь") or len(lemma) < 4:
+            continue
+        stems = (lemma[:-1], lemma)
+        front = sum(corpus.get(s + x, 0) for s in stems for x in FRONT_SUF)
+        back = sum(corpus.get(s + x, 0) for s in stems for x in BACK_SUF)
+        new = False if front >= 3 and front >= 2 * back else True if back >= 3 and back >= 2 * front else None
+        if new is not None and new != e["back"]:
+            e["back"] = new
+            changed += 1
+    return changed
+
+
 def main(raw: Path, ortho_dir: Path, out: Path):
     # --- орфоэпический словарь: латиница и чередования
     ortho: dict[str, dict] = {}
@@ -167,12 +196,13 @@ def main(raw: Path, ortho_dir: Path, out: Path):
     n_qt = len(entries)
     for lemma in ortho:
         add(lemma, "imla" if lemma in imla and len(ortho[lemma]) == 1 else "orthoepic")
+    n_soft = soft_sign_backness(entries)
 
     out.parent.mkdir(parents=True, exist_ok=True)
     data = sorted(entries.values(), key=lambda e: (e["root"], e["cat"]))
     json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     v = sum(e["cat"] == "V" for e in data)
-    print(f"орфографический словарь: {len(imla)} слов с проверенной латиницей")
+    print(f"орфографический словарь: {len(imla)} слов с проверенной латиницей; ряд по корпусу у слов на ь: {n_soft}")
     print(f"корней: {len(data)} (из Qırım Tilim {n_qt}, добавили орфоэпический и орфографический {len(data) - n_qt}); "
           f"глаголов {v}; с латиницей {sum(1 for e in data if e['lemma'] in ortho and 'latin' in ortho[e['lemma']])}; "
           f"с пометкой чередования {sum(1 for e in data if e['alt'])}; с частотой {sum(1 for e in data if e['freq'])}")
