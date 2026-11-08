@@ -39,6 +39,9 @@ PENALTY = {
     "alt": -1.2,            # чередование, не помеченное в словаре
     "alt_marked": -0.1,
     "syncope": -2.5,        # выпадение гласной (агъыз → агъзы)
+    "syncope_known": -0.1,  # слово, у которого выпадение — норма (data/syncope.json: бурун → бурну)
+    "syncope_never": -4.0,  # слово, у которого гласная не выпадает (ягъмур → ягъмуру)
+    "no_syncope": -1.0,     # полная основа перед гласной у слова с обязательным выпадением (буруну)
     "unknown_root": -14.0,  # корня нет в словаре
     "short_root": -2.0,     # корень из одной буквы
     "inflected_lemma": -2.0,  # статья словаря, которая сама — форма глагола из словаря (кельген, деп, олур)
@@ -95,6 +98,8 @@ class Analyzer:
             self.model = model
         else:
             self.model = json.load(open(model_path, encoding="utf-8")) if model_path and model_path.exists() else None
+        sp = DATA / "syncope.json"
+        self.syncope: dict[str, bool] = json.load(open(sp, encoding="utf-8")) if sp.exists() else {}
         self._set_probs()
         self._mark_inflected()
 
@@ -207,7 +212,10 @@ class Analyzer:
         if len(prefix) == 1 and prefix not in VOWELS:
             return  # «п», «ш» в словаре — названия букв, корнями слов не бывают
         for e in self.lex.get(prefix, ()):
-            yield prefix, e, 0.0, None
+            if nxt_vowel and self.syncope.get(prefix) is True and e["cat"] == "N":
+                yield prefix, e, PENALTY["no_syncope"], f"без выпадения гласной (норма: {to_surface(prefix[:-2] + prefix[-1])}-)"
+            else:
+                yield prefix, e, 0.0, None
         if not nxt_vowel:
             return
         # чередование на конце: аягъ- ← аякъ
@@ -226,7 +234,10 @@ class Analyzer:
                 cand = prefix[:-1] + v + prefix[-1]
                 for e in self.lex.get(cand, ()):
                     if len(cand) >= 4:
-                        yield prefix, e, PENALTY["syncope"], f"выпадение гласной ({to_surface(cand)})"
+                        known = self.syncope.get(cand)
+                        pen = PENALTY["syncope_known" if known else "syncope_never" if known is False else "syncope"]
+                        note = f"выпадение гласной ({to_surface(cand)})" +                             (": у этого слова гласная не выпадает" if known is False else "")
+                        yield prefix, e, pen, note
 
     def _parse(self, rest: str, state: str, left: str, root_back: bool, depth: int):
         """Все разборы остатка из позиции state: (путь [(state, allomorph)], оценка, заметки)."""

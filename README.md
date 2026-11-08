@@ -37,6 +37,7 @@ best.lemma, best.morphs, best.gloss   # 'китап', 'китап+лар+ым+д
 | `data/lexicon.json` | 33 536 корней: слова Qırım Tilim + орфоэпический словарь (ряд гласных по латинице, пометки чередований) |
 | `data/model.json` | Выученные вероятности аффиксов (EM на корпусе) |
 | `data/corpus.tsv` | Корпус: 466 тыс. словоупотреблений, 40,6 тыс. разных слов (`data/sentences.txt` — сами строки, в git не хранится) |
+| `data/syncope.json` | Выпадение узкой гласной по словам (бурун → бурну — норма, ягъмур → ягъмуру): учебник «Фонетика» (КФУ 2020) + корпус, `build/syncope.py` |
 | `data/context.json` | Модель соседних слов: вероятности переходов между грубыми тегами (падеж, время + лицо…), EM на корпусе |
 
 **Оценка разбора** = log P(корень) + Σ log P(аффикс | позиция) + log P(конец слова) + штрафы за нарушение
@@ -51,6 +52,7 @@ bash build/export_qt.sh "D:/новая темка/backups/qirim_tilim-<дата>
 python build/build_lexicon.py data/raw "D:/новая темка/phase0/parsed/orthoepic"
 python build/corpus.py "D:/новая темка/phase0/parsed" data/raw/content.lesson_blocks.sql
 python build/train.py 2            # обучение, 2 круга EM
+python build/syncope.py           # какие слова теряют гласную (после corpus.py)
 python build/train_context.py 3 0.5   # модель соседних слов
 python eval/evaluate.py -v         # проверочный набор
 python eval/context_eval.py        # выбор с учётом соседей

@@ -46,6 +46,10 @@ def main(parsed: Path, blocks: Path, out: Path):
     for d in DIRS:
         for f in glob.glob(str(parsed / d / "*.json")):
             lines.extend(s for t in strings(json.load(open(f, encoding="utf-8"))) for s in t.split("\n"))
+    # книги в текстовом виде (data/raw/books/*.txt, pdftotext -layout): склеить переносы и строки, делить по точкам
+    for f in sorted((ROOT / "data" / "raw" / "books").glob("*.txt")):
+        t = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", open(f, encoding="utf-8").read())
+        lines.extend(re.split(r"(?<=[.!?])\s+", re.sub(r"\s*\n\s*", " ", t)))
     for line in io.open(blocks, encoding="utf-8"):
         if "\t" in line:
             props = line.split("\t")[5]

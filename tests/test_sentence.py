@@ -42,3 +42,20 @@ def test_context_dev():
                          capture_output=True, text=True, encoding="utf-8").stdout
     ok, n = map(int, out.split(":")[1].split("/"))
     assert ok >= 20, out
+
+
+def test_syncope_lexical():
+    from ct_morph.analyzer import default
+    an = default()
+    for w, lemma in (("бурну", "бурун"), ("вакъты", "вакъыт"), ("фикрим", "фикир"), ("огълумыз", "огъул")):
+        a = an.analyze(w, 1)[0]
+        assert a.lemma == lemma and not any("не выпадает" in n for n in a.notes), w
+    assert any("без выпадения" in n for n in an.analyze("вакъыты", 1)[0].notes)
+    assert any("не выпадает" in n for n in an.analyze("ягъмру", 1)[0].notes)
+
+
+def test_textbook_nonstandard():
+    from ct_morph.translator import nonstandard
+    found = {w for w, _, _ in nonstandard("Ишиттим, торпакъ, кореджем, китти.")}
+    assert found == {"ишиттим", "торпакъ", "кореджем", "китти"}
+    assert nonstandard("Эшиттим, топракъ, кореджегим, кетти.") == []

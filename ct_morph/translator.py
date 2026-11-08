@@ -204,7 +204,7 @@ def check_kt(text: str) -> list[str]:
         res = an.analyze(w, 1)
         if not res or res[0].lemma is None:
             bad.append(f"{w} — корня нет в словаре")
-        elif any(n.startswith(("гармония", "звонкость")) for n in res[0].notes):
+        elif any(n.startswith(("гармония", "звонкость", "без выпадения")) or "не выпадает" in n for n in res[0].notes):
             bad.append(f"{w} — {res[0].morphs}: {'; '.join(res[0].notes)}")
     return bad
 
