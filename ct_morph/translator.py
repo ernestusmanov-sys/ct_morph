@@ -92,10 +92,15 @@ class Translation:
 # ------------------------------------------------------------------ справка к тексту
 
 def kt_context(text: str) -> str:
-    an, d = default(), _dict()
-    lines, lemmas = [], set()
-    for w in dict.fromkeys(kt_words(text)):
-        res = an.analyze(w, 3)
+    from .sentence import analyze_sentence
+    d = _dict()
+    sent = analyze_sentence(text)            # разбор с учётом соседей: выбранный вариант — первый
+    lines, lemmas, seen = [], set(), set()
+    for tok in sent.tokens:
+        w, res = tok.word, tok.analyses[:3]
+        if w in seen:
+            continue
+        seen.add(w)
         if not res:
             lines.append(f"{w}: разбора нет")
             continue
@@ -108,7 +113,10 @@ def kt_context(text: str) -> str:
                 lemmas.add(a.lemma)
         lines.append(f"{w}: " + "  |  ".join(parts))
     phrases = [p for p in d["phrases"] if len(p["kt_lemmas"]) >= 2 and set(p["kt_lemmas"]) <= lemmas][:8]
-    out = "Разбор слов (лемма [аффиксы] — переводы леммы):\n" + "\n".join(lines)
+    out = "Разбор слов (лемма [аффиксы] — переводы леммы; первый вариант выбран с учётом соседних слов):\n" + \
+        "\n".join(lines)
+    if sent.compounds:
+        out += "\n\nСоставные формы (два слова — одно сказуемое):\n" + "\n".join(c.text for c in sent.compounds)
     if phrases:
         out += "\n\nФразеологизмы из словаря:\n" + "\n".join(f"{p['kt']} — {p['ru']}" for p in phrases)
     return out

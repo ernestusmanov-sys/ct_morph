@@ -117,6 +117,7 @@ MORPHS: list[Morph] = [
     # ---------------------------------------------------------------- глагол: личные формы
     M("prs", "PRS", "настоящее (-а)", "C:A V:й", ["V0", "VVOICE", "VNEG", "VPROG"], "VPRES"),
     M("prog", "PROG", "длительное (-ят)", "йAт", ["VPRES"], "VPROG", 0.5),
+    M("prog.makta", "PROG", "длительное (-макъта)", "mAKтA", ["V0", "VVOICE", "VNEG"], "VPRES", 0.5),
     M("pst", "PST", "прошедшее (-ды)", "DI", ["V0", "VVOICE", "VNEG", "VPROG"], "VPAST"),
     M("cond", "COND", "условное (-са)", "sA", ["V0", "VVOICE", "VNEG", "N0", "NPL", "NPOSS3"], "VPAST"),
     M("opt", "OPT", "пусть бы (-гъай)", "GAй", ["V0", "VVOICE", "VNEG"], "END", 0.4),

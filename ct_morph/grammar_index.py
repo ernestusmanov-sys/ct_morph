@@ -26,7 +26,7 @@ TOPICS: dict[str, tuple[set[str], set[str]]] = {
     "1.18": ({"neg"}, {"neg"}),
     "1.19": ({"*prs+cop.pst"}, {"past_impf"}),
     "1.20": ({"ptcp.pst"}, {"which", "participle"}),
-    "1.21": ({"pred.1sg", "pred.2sg", "pred.1pl", "pred.2pl", "pred.3"}, {"copula"}),
+    "1.21": ({"pred.1sg", "pred.2sg", "pred.1pl", "pred.2pl", "pred.3", "*noun+cop.pst"}, {"copula"}),
     "1.24": ({"instr"}, {"with"}),
     "1.25": ({"der.ki"}, {"that_conj"}),
     "1.26": ({"cvb.ip"}, {"gerund"}),
@@ -38,7 +38,7 @@ TOPICS: dict[str, tuple[set[str], set[str]]] = {
     "1.31": (set(), {"numeral"}),
     "1.32": (set(), {"numeral"}),
     "1.34": (set(), {"post_nom"}),
-    "1.35": (set(), {"compound_verb"}),
+    "1.35": ({"*cvb.ip+verb"}, {"compound_verb"}),
     "1.36": (set(), {"pronoun_case"}),
     "1.37": ({"evid"}, {"reported"}),
     "1.38": ({"imp.3", "imp.2pl"}, {"imperative"}),
@@ -53,7 +53,7 @@ TOPICS: dict[str, tuple[set[str], set[str]]] = {
     "2.50": (set(), {"all_every"}),
     "2.51": (set(), {"self"}),
     "2.52": (set(), {"nobody"}),
-    "2.53": ({"prog"}, {"progressive"}),
+    "2.53": ({"prog", "prog.makta"}, {"progressive"}),
     "2.56": (set(), {"somebody"}),
     "2.58": ({"opt", "hort.1sg", "hort.1pl"}, {"wish"}),
     "2.59": ({"*aor+cop.pst"}, {"would"}),
@@ -137,12 +137,13 @@ def corrections() -> list[dict]:
 # ------------------------------------------------------------------ признаки текста
 
 def kt_features(text: str) -> set[str]:
-    an, feats = default(), set()
-    for w in kt_words(text):
-        res = an.analyze(w, 1)
-        if not res:
+    from .sentence import analyze_sentence
+    sent = analyze_sentence(text)
+    feats = {c.feature for c in sent.compounds}
+    for tok in sent.tokens:
+        a = tok.best
+        if not a:
             continue
-        a = res[0]
         ids = [s.id for s in a.segments[1:] if s.id]
         feats.update(ids)
         if any("чередование" in n for n in a.notes):

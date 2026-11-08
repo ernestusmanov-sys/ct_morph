@@ -21,6 +21,7 @@ from pathlib import Path
 
 from .grammar import MORPHS, STATES, Allomorph, allomorphs
 from .irregular import IRREGULAR
+from .irregular import META as IRREGULAR_META
 from .orth import VOWELS, back_vowel, ends_voiceless, ends_vowel, to_internal, to_surface, vowel_backness
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -108,6 +109,10 @@ class Analyzer:
             for e in es:
                 if e["cat"] == "N" and self._decomposable(root, e):
                     e["inflected"] = True
+                # отрицательный глагол-статья (олмамакъ = ол-ма-макъ, бильмемек), если есть утвердительный
+                elif e["cat"] == "V" and root[-2:] in ("ма", "ме") and \
+                        any(x["cat"] == "V" for x in self.lex.get(root[:-2], [])):
+                    e["inflected"] = True
 
     def _decomposable(self, word: str, own: dict) -> bool:
         for i in range(len(word) - 1, 0, -1):
@@ -160,10 +165,14 @@ class Analyzer:
         results: list[Analysis] = []
         if word in IRREGULAR:
             lemma, parts = IRREGULAR[word]
-            segs = [Segment(parts[0][0], "root", "PRON", "местоимение", "root")] +                 [Segment(t, "affix", g, ru, "irr") for t, g, ru in parts[1:]]
-            results.append(Analysis(word=word, lemma=lemma, root=lemma, cat="N", segments=segs, score=0.0,
-                                    root_gloss="местоимение", notes=["неправильная форма местоимения"],
-                                    root_key=to_internal(lemma) + "|N"))
+            meta = IRREGULAR_META.get(lemma, {"cat": "N", "pos": "PRON", "gloss": "местоимение",
+                                              "note": "неправильная форма местоимения"})
+            prefix_id = "aux." if meta["pos"] == "AUX" else ""
+            segs = [Segment(parts[0][0], "root", meta["pos"], meta["gloss"], "root")] + \
+                [Segment(t, "affix", g, ru, prefix_id + g.lower() if prefix_id else "irr") for t, g, ru in parts[1:]]
+            results.append(Analysis(word=word, lemma=lemma, root=lemma, cat=meta["cat"], segments=segs, score=0.0,
+                                    root_gloss=meta["gloss"], notes=[meta["note"]],
+                                    root_key=to_internal(lemma) + "|" + meta["cat"]))
         for i in range(min(len(w), self.max_root + 2), 0, -1):
             prefix, rest = w[:i], w[i:]
             for root_text, entry, pen, note in self._roots(prefix, rest):

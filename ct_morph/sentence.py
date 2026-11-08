@@ -1,0 +1,245 @@
+"""
+Разбор предложения целиком: выбор разбора каждого слова с учётом соседей и составные (аналитические) формы.
+
+Соседи. Каждому разбору присваивается грубый тег (часть речи + последние аффиксы: «N:LOC», «V:PST.1SG», «AUX»,
+частые служебные слова — сами по себе: «L:бир»). Модель соседних тегов (data/context.json, build/train_context.py)
+обучена на корпусе без разметки (EM, вперёд-назад). Лучшая цепочка разборов — алгоритм Витерби:
+  оценка разбора анализатора + λ · log( P(тег | тег слева) / P(тег) ).
+
+Составные формы — пары слов, которые по-русски передаются одним сказуемым (пособие, § в скобках):
+  яза эди (§ 19), истер эди (§ 59), кельген эди (§ 85), бараджакъ эди (§ 74), язмакъта эди (§ 84),
+  кельген экен (§ 89), алып олам (§ 39), яза биле (§ 39), бармакъ керек (§ 49), окъуп чыкъты (§ 35)…
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+from dataclasses import dataclass, field
+from functools import lru_cache
+
+from .analyzer import DATA, Analysis, default
+from .orth import words
+
+TOP = 5            # разборов на слово
+# Служебные слова: если слово есть в словаре само по себе, соседи его разбор не меняют
+# («ичюн» — послелог «для», а не «ич-и-н»).
+FUNCTION = frozenset("""ичюн киби сонъ эвель акъкъында иле къадар ве амма лякин я да де даа ёкъ керек дегиль бу шу
+эм эр бир эгер исе чюнки башкъа къаршы бойле шойле ойле кене эп пек чокъ аз энди шимди эбет тек ялынъыз деп
+бугунь ярын дюнь эле эки учь бутюн эбедий ич""".split())
+ALPHA = 5.0        # сглаживание вероятностей соседства
+
+
+@dataclass
+class Compound:
+    start: int               # индексы слов в предложении
+    end: int
+    name: str
+    section: str             # параграф пособия
+    ru: str                  # как передаётся по-русски
+    feature: str             # признак для подбора параграфов (grammar_index)
+
+    @property
+    def text(self) -> str:
+        return f"{self.name} ({self.section}): {self.ru}"
+
+
+@dataclass
+class Token:
+    word: str
+    analyses: list[Analysis]          # кандидаты, выбранный — первый
+    changed: bool = False             # соседи изменили выбор по сравнению с разбором слова отдельно
+
+    @property
+    def best(self) -> Analysis | None:
+        return self.analyses[0] if self.analyses else None
+
+
+@dataclass
+class Sentence:
+    text: str
+    tokens: list[Token]
+    compounds: list[Compound] = field(default_factory=list)
+
+
+# ------------------------------------------------------------------ теги
+
+def last_ids(a: Analysis) -> list[str]:
+    return [s.id for s in a.segments[1:] if s.id]
+
+
+CASES = {"GEN", "ACC", "DAT", "LOC", "ABL", "INS", "EQU", "MANNER", "KI"}
+# Отрицание и залоги на синтаксическую роль слова не влияют — в теге их нет (иначе соседи выбирали бы между
+# «биль-ме-й» и словарной леммой «бильмемек»).
+NOT_IN_TAG = {"NEG", "REFL", "RECP", "CAUS", "PASS", "ABIL", "VBZ", "VBZ.BECOME"}
+PERSON = {"1SG", "2SG", "1PL", "2PL", "3PL"}
+
+
+def tag(a: Analysis, lexical: frozenset | set = frozenset()) -> str:
+    """Грубый тег — синтаксическая роль слова: падеж (у имени и причастия одинаково), сказуемость, время + лицо."""
+    if a.segments and a.segments[0].gloss == "AUX":
+        return "AUX"
+    if a.lemma in lexical and len(a.segments) == 1:
+        return "L:" + a.lemma
+    gl = [s.gloss for s in a.segments[1:] if s.gloss not in NOT_IN_TAG]
+    if gl and gl[-1] == "Q":
+        gl = gl[:-1]
+    if not gl:
+        return a.cat + ":0"
+    last = gl[-1]
+    if last in CASES:
+        return "CASE:" + last
+    if last.startswith("POSS"):
+        return "POSS"
+    if last.startswith("COP"):
+        return "PRED"
+    if last in PERSON and len(gl) > 1:
+        return "V:" + gl[-2] + "." + last
+    return ("N:" if a.cat == "N" and last == "PL" else "V:") + last
+
+
+@lru_cache(maxsize=1)
+def model() -> dict | None:
+    p = DATA / "context.json"
+    if not p.exists():
+        return None
+    m = json.load(open(p, encoding="utf-8"))
+    m["lexical"] = frozenset(m.get("lexical", []))
+    m["total"] = sum(m["unigram"].values())
+    return m
+
+
+def _lp_unigram(m: dict, t: str) -> float:
+    return math.log((m["unigram"].get(t, 0.0) + 0.5) / (m["total"] + 0.5 * len(m["unigram"])))
+
+
+def _lp_trans(m: dict, prev: str, t: str) -> float:
+    """log P(t | prev) − log P(t): насколько сосед слева повышает (или понижает) вероятность тега."""
+    row = m["bigram"].get(prev, {})
+    n = sum(row.values()) if row else 0.0
+    pu = math.exp(_lp_unigram(m, t))
+    return math.log((row.get(t, 0.0) + ALPHA * pu) / (n + ALPHA)) - math.log(pu)
+
+
+def segments(text: str) -> list[list[str]]:
+    """Текст → отрезки слов между знаками препинания (через границу предложения соседство не учитывается)."""
+    out = []
+    for part in re.split(r"[.!?;:…–—«»\"()\[\]]+|\s-\s", text):
+        ws = words(part)
+        if ws:
+            out.append(ws)
+    return out
+
+
+def viterbi(cands: list[list[Analysis]], m: dict, lam: float) -> list[int]:
+    lex = m["lexical"]
+    tags = [[tag(a, lex) for a in cs] for cs in cands]
+    best = [[(cands[0][j].score + lam * _lp_trans(m, "<s>", tags[0][j]), -1) for j in range(len(cands[0]))]]
+    for i in range(1, len(cands)):
+        row = []
+        for j, a in enumerate(cands[i]):
+            row.append(max((best[i - 1][k][0] + a.score + lam * _lp_trans(m, tags[i - 1][k], tags[i][j]), k)
+                           for k in range(len(cands[i - 1]))))
+        best.append(row)
+    last = len(cands) - 1
+    j = max(range(len(cands[last])), key=lambda k: best[last][k][0] + lam * _lp_trans(m, tags[last][k], "</s>"))
+    path = [j]
+    for i in range(last, 0, -1):
+        j = best[i][j][1]
+        path.append(j)
+    return path[::-1]
+
+
+# ------------------------------------------------------------------ составные формы
+
+def _ends(a: Analysis | None, *ids: str) -> bool:
+    return bool(a) and bool(last_ids(a)) and last_ids(a)[-1] in ids
+
+
+def _is_aux(a: Analysis | None, kind: str) -> bool:
+    return bool(a) and a.lemma == "эмек" and any(s.id == f"aux.{kind}" for s in a.segments[1:])
+
+
+COMPOUND_VERBS = {"чыкъмакъ": "до конца", "бермек": "для другого / сразу", "бакъмакъ": "попробовать",
+                  "кетмек": "полностью, прочь", "кельмек": "сделать и прийти", "алмакъ": "для себя",
+                  "къалмакъ": "так и остаться", "отурмакъ": "сидеть делая", "турмакъ": "продолжать",
+                  "башламакъ": "начать"}
+
+
+def compounds(tokens: list[Token]) -> list[Compound]:
+    out = []
+    for i in range(len(tokens) - 1):
+        a, b = tokens[i].best, tokens[i + 1].best
+        if not a or not b:
+            continue
+        w = f"{tokens[i].word} {tokens[i + 1].word}"
+        if _is_aux(b, "pst"):
+            if _ends(a, "prs"):
+                out.append(Compound(i, i + 1, f"{w} — составное прошедшее", "§ 19",
+                                    "длительное или повторявшееся действие в прошлом: «делал»", "*prs+cop.pst"))
+            elif _ends(a, "aor", "aor.neg"):
+                out.append(Compound(i, i + 1, f"{w} — настояще-будущее в прошедшем", "§ 59",
+                                    "сослагательное: «сделал бы» (с отрицанием -маз — «не сделал бы»)",
+                                    "*aor+cop.pst"))
+            elif _ends(a, "ptcp.pst"):
+                out.append(Compound(i, i + 1, f"{w} — давнопрошедшее", "§ 85",
+                                    "действие задолго до другого или давно: «сделал (раньше)»", "*ptcp.pst+cop.pst"))
+            elif _ends(a, "ptcp.fut"):
+                out.append(Compound(i, i + 1, f"{w} — будущее в прошедшем", "§ 74",
+                                    "«собирался сделать», «должен был сделать», «сделал бы»", "*ptcp.fut+cop.pst"))
+            elif _ends(a, "prog.makta", "prog"):
+                out.append(Compound(i, i + 1, f"{w} — длительное в прошедшем", "§ 84",
+                                    "«продолжал делать», «делал (в тот момент)»", "*prog+cop.pst"))
+            elif _ends(a, "necess"):
+                out.append(Compound(i, i + 1, f"{w} — долженствование в прошедшем", "§ 49",
+                                    "«должен был сделать»", "necess"))
+            elif _ends(a, "cond"):
+                out.append(Compound(i, i + 1, f"{w} — условное в прошедшем", "§ 46",
+                                    "«если бы сделал», «хоть бы»", "cond"))
+            elif a.cat == "N":
+                out.append(Compound(i, i + 1, f"{w} — именное сказуемое в прошедшем", "§ 21",
+                                    "«был (была, было) …»: лезетли эди — было вкусным", "*noun+cop.pst"))
+        elif _is_aux(b, "evid") and _ends(a, "ptcp.pst", "prs", "aor"):
+            out.append(Compound(i, i + 1, f"{w} — пересказательное составное", "§ 89",
+                                "«оказывается, делал/сделал» (с чужих слов)", "evid"))
+        elif b.lemma == "олмакъ" and _ends(a, "cvb.ip"):
+            out.append(Compound(i, i + 1, f"{w} — форма возможности", "§ 39", "«мочь сделать»", "abil"))
+        elif b.lemma == "бильмек" and _ends(a, "prs"):
+            out.append(Compound(i, i + 1, f"{w} — форма возможности", "§ 39", "«уметь, мочь делать»", "abil"))
+        elif b.lemma == "керек" and _ends(a, "inf"):
+            out.append(Compound(i, i + 1, f"{w} — долженствование", "§ 49", "«нужно сделать»", "necess"))
+        elif _ends(a, "cvb.ip") and b.cat == "V" and b.lemma in COMPOUND_VERBS:
+            out.append(Compound(i, i + 1, f"{w} — составной глагол", "§ 35",
+                                f"смысл несёт первый глагол, второй добавляет оттенок: {COMPOUND_VERBS[b.lemma]}",
+                                "*cvb.ip+verb"))
+    return out
+
+
+# ------------------------------------------------------------------ разбор
+
+def analyze_sentence(text: str, lam: float | None = None) -> Sentence:
+    an, m = default(), model()
+    tokens: list[Token] = []
+    comps: list[Compound] = []
+    for seg in segments(text):
+        cands = [an.analyze(w, TOP) for w in seg]
+        toks = [Token(w, list(c)) for w, c in zip(seg, cands)]
+        for i, (w, c) in enumerate(zip(seg, cands)):
+            if w in FUNCTION:
+                bare = [a for a in c if a.lemma == w and len(a.segments) == 1]
+                if bare:
+                    toks[i].analyses = bare + [a for a in c if a is not bare[0]]
+                    cands[i] = (bare[0],)
+        idx = [i for i, c in enumerate(cands) if c]
+        if m and len(idx) > 1:
+            path = viterbi([cands[i] for i in idx], m, m.get("lambda", 1.0) if lam is None else lam)
+            for i, j in zip(idx, path):
+                if j:
+                    toks[i].analyses = [cands[i][j]] + [a for k, a in enumerate(cands[i]) if k != j]
+                    toks[i].changed = True
+        for c in compounds(toks):       # составные формы — только внутри отрезка между знаками препинания
+            c.start += len(tokens)
+            c.end += len(tokens)
+            comps.append(c)
+        tokens.extend(toks)
+    return Sentence(text, tokens, comps)

@@ -6,7 +6,7 @@ speech-culture, phraseology) и блоки уроков курса (content.less
 явно крымскотатарские: слово целиком есть в словаре корней или в нём есть гъ, къ, нъ, дж. Скобки (обычно
 русский перевод) выбрасываются.
 
-Выход: data/corpus.tsv — «слово<TAB>сколько раз встретилось», по убыванию.
+Выход: data/corpus.tsv — «слово<TAB>сколько раз встретилось», по убыванию; data/sentences.txt — сами строки.
 Запуск:  python build/corpus.py <phase0/parsed> <lesson_blocks.sql>
 """
 from __future__ import annotations
@@ -55,6 +55,7 @@ def main(parsed: Path, blocks: Path, out: Path):
                 pass
     counts: collections.Counter[str] = collections.Counter()
     kept = 0
+    sentences = open(out.parent / "sentences.txt", "w", encoding="utf-8")   # для модели соседних слов
     for line in lines:
         line = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", line)
         ws = [w for w in words(line) if len(w) > 1 or w in ("о", "а")]
@@ -65,6 +66,8 @@ def main(parsed: Path, blocks: Path, out: Path):
         if kt / len(ws) >= 0.4 and ru / len(ws) < 0.2:
             kept += 1
             counts.update(w for w in ws if not RU_ONLY.search(w))
+            sentences.write(re.sub(r"\s+", " ", line).strip() + "\n")
+    sentences.close()
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         for w, c in counts.most_common():
