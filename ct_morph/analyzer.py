@@ -114,20 +114,25 @@ class Analyzer:
             for e in es:
                 if e["cat"] == "N" and self._decomposable(root, e):
                     e["inflected"] = True
+                # слово есть только в орфографическом словаре (без перевода): разбор на корень с переводом лучше
+                # и для производных (достлукъ = дост-лукъ, къайтартмакъ = къайтар-т-макъ)
+                elif e.get("src") == ["imla"] and self._decomposable(root, e, allow_der=True):
+                    e["inflected"] = True
                 # отрицательный глагол-статья (олмамакъ = ол-ма-макъ, бильмемек), если есть утвердительный
                 elif e["cat"] == "V" and root[-2:] in ("ма", "ме") and \
                         any(x["cat"] == "V" for x in self.lex.get(root[:-2], [])):
                     e["inflected"] = True
 
-    def _decomposable(self, word: str, own: dict) -> bool:
+    def _decomposable(self, word: str, own: dict, allow_der: bool = False) -> bool:
         for i in range(len(word) - 1, 0, -1):
             prefix, rest = word[:i], word[i:]
             for _, entry, pen, _ in self._roots(prefix, rest):
-                if entry is own or pen < -1.5:
+                if entry is own or pen < -1.5 or (allow_der and entry.get("src") == ["imla"]):
                     continue
                 start = "V0" if entry["cat"] == "V" else "N0"
                 for path, _, notes in self._parse(rest, start, prefix, entry["back"], 0):
-                    if not notes and path and all(not a.morph.id.startswith("der.") and a.morph.id != "q" for _, a, _ in path):
+                    if not notes and path and all((allow_der or not a.morph.id.startswith("der."))
+                                                  and a.morph.id != "q" for _, a, _ in path):
                         return True
         return False
 

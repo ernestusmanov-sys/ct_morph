@@ -49,6 +49,8 @@ def main(parsed: Path, blocks: Path, out: Path):
     # книги в текстовом виде (data/raw/books/*.txt, pdftotext -layout): склеить переносы и строки, делить по точкам
     for f in sorted((ROOT / "data" / "raw" / "books").glob("*.txt")):
         t = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", open(f, encoding="utf-8").read())
+        # старое распознавание путает ъ и ь: «кьуллан», «ялгьама» (в норме кь/гь перед буквой не пишутся)
+        t = re.sub(r"([кгКГ])ь(?=[а-яё])", r"\1ъ", t)
         lines.extend(re.split(r"(?<=[.!?])\s+", re.sub(r"\s*\n\s*", " ", t)))
     for line in io.open(blocks, encoding="utf-8"):
         if "\t" in line:

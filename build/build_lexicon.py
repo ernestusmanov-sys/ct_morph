@@ -63,6 +63,35 @@ def clean_lemma(s: str) -> str:
     return s.strip(" ,;.")
 
 
+CYR2LAT = [("гъ", "ğ"), ("къ", "q"), ("нъ", "ñ"), ("дж", "c"), ("б", "b"), ("в", "v"), ("г", "g"), ("д", "d"),
+           ("ж", "j"), ("з", "z"), ("к", "k"), ("л", "l"), ("м", "m"), ("н", "n"), ("п", "p"), ("р", "r"), ("с", "s"),
+           ("т", "t"), ("ф", "f"), ("х", "h"), ("ч", "ç"), ("ш", "ş"), ("ц", "ts"), ("щ", "şç")]
+
+
+def skeleton_cyr(w: str) -> str:
+    for c, l in CYR2LAT:
+        w = w.replace(c, l)
+    return re.sub(r"[^a-zçğñşq]", "", w)
+
+
+def skeleton_lat(w: str) -> str:
+    return re.sub(r"[aeıioöuüây’'\-]", "", w.lower())
+
+
+def load_imla(path: Path) -> dict[str, str]:
+    """Орфографический словарь Меметова (2014, ~16 тыс. слов, кириллица + латиница) из pdftotext -layout:
+    строки «слово  латиница». Пара берётся, только если согласные совпадают (защита от сбитых колонок)."""
+    out = {}
+    if not path.exists():
+        return out
+    rx = re.compile(r"^\s*([а-яёъь][а-яёъь\-]*)\s{2,}(?:\d+\s+)?([a-zâçğıiñöşü’'\-]+)\s*$")
+    for line in io.open(path, encoding="utf-8"):
+        m = rx.match(line)
+        if m and skeleton_cyr(m.group(1)) == skeleton_lat(m.group(2)):
+            out[m.group(1)] = m.group(2)
+    return out
+
+
 def main(raw: Path, ortho_dir: Path, out: Path):
     # --- орфоэпический словарь: латиница и чередования
     ortho: dict[str, dict] = {}
@@ -84,6 +113,11 @@ def main(raw: Path, ortho_dir: Path, out: Path):
                 o.setdefault("latin", e["latin"])
             if alt:
                 o["alt"] = alt
+
+    # --- орфографический словарь: латиница для слов, где её нет, и новые слова
+    imla = load_imla(ROOT / "data" / "raw" / "books" / "other" / "memetov_imla_lugaty_2014.txt")
+    for lemma, latin in imla.items():
+        ortho.setdefault(lemma, {}).setdefault("latin", latin)
 
     # --- частоты (по лемме)
     freq: dict[str, int] = {}
@@ -132,13 +166,14 @@ def main(raw: Path, ortho_dir: Path, out: Path):
             add(r[2], "qt-variant", r[1])
     n_qt = len(entries)
     for lemma in ortho:
-        add(lemma, "orthoepic")
+        add(lemma, "imla" if lemma in imla and len(ortho[lemma]) == 1 else "orthoepic")
 
     out.parent.mkdir(parents=True, exist_ok=True)
     data = sorted(entries.values(), key=lambda e: (e["root"], e["cat"]))
     json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     v = sum(e["cat"] == "V" for e in data)
-    print(f"корней: {len(data)} (из Qırım Tilim {n_qt}, добавил орфоэпический {len(data) - n_qt}); "
+    print(f"орфографический словарь: {len(imla)} слов с проверенной латиницей")
+    print(f"корней: {len(data)} (из Qırım Tilim {n_qt}, добавили орфоэпический и орфографический {len(data) - n_qt}); "
           f"глаголов {v}; с латиницей {sum(1 for e in data if e['lemma'] in ortho and 'latin' in ortho[e['lemma']])}; "
           f"с пометкой чередования {sum(1 for e in data if e['alt'])}; с частотой {sum(1 for e in data if e['freq'])}")
 
