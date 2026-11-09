@@ -55,8 +55,10 @@ MORPHS: list[Morph] = [
     M("der.ly", "ADJ.HAVING", "имеющий (-лы)", "lI", N_STEM, "N0"),
     M("der.syz", "ADJ.WITHOUT", "не имеющий (-сыз)", "sIz", N_STEM, "N0"),
     M("der.dzhy", "AGENT", "деятель (-джы)", "JI", N_STEM, "N0"),
-    M("der.dash", "COMIT", "со-, товарищ (-даш)", "DAш", N_STEM, "N0", 0.4),
-    M("der.chyq", "DIM", "уменьшительное (-чыкъ)", "JIK", N_STEM, "N0", 0.4),
+    # орфографический словарь Меметова, § 24 д, е: у -даш только звонкая форма (аякъдаш, курсдаш, койдеш),
+    # у -чыкъ/-чик только глухая (сапчыкъ, мектепчик, азбарчыкъ, огъланчыкъ)
+    M("der.dash", "COMIT", "со-, товарищ (-даш)", "дAш", N_STEM, "N0", 0.4),
+    M("der.chyq", "DIM", "уменьшительное (-чыкъ)", "чIK", N_STEM, "N0", 0.4),
     M("der.ki", "KI", "относительное (-ки)", "ки", ["NCASE", "N0"], "N0", 0.6),
     M("der.iy", "ADJ.REL", "относительное прил. (-ий)", "C:ий V:вий", N_STEM, "N0", 0.3),
     M("der.raq", "COMPAR", "сравнительная степень (-ракъ)", "V:рAK C:IрAK C:рAK", N_STEM, "N0", 0.3),
@@ -155,9 +157,12 @@ def _expand(template: str) -> list[tuple[str, bool | None, bool | None, str | No
     template = template.translate(str.maketrans({"l": "л", "s": "с", "m": "м", "z": "з", "n": "н"}))
     out = []
     for back in (True, False):
-        for voiceless in (False, True):
+        for voiceless0 in (False, True):
             choices = []
-            for ch in template:
+            for i, ch in enumerate(template):
+                # от конца основы зависит только первый звук аффикса; внутренний д/гъ/дж — по соседнему звуку
+                # внутри аффикса (-магъа, -мадан: после гласной звонкий)
+                voiceless = voiceless0 if i == 0 else template[i - 1] in "пткфсшчхцщ"
                 if ch == "A":
                     choices.append(["а"] if back else ["е"])
                 elif ch == "I":
@@ -173,12 +178,12 @@ def _expand(template: str) -> list[tuple[str, bool | None, bool | None, str | No
                 else:
                     choices.append([ch])
             for combo in product(*choices):
-                out.append(("".join(combo), back, voiceless, after))
+                out.append(("".join(combo), back, voiceless0, after))
     # Убрать признаки, которые у варианта не проявились (нет гармонии / нет звонкости).
     res = {}
     for text, back, voiceless, aft in out:
         has_harm = any(ch in template for ch in "AIGK")
-        has_voice = any(ch in template for ch in "DGJ")
+        has_voice = template[:1] in ("D", "G", "J")
         key = (text, aft)
         b = back if has_harm else None
         v = voiceless if has_voice else None
