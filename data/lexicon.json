@@ -3441,7 +3441,7 @@
 "root": "авиазавод",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= учакъ заводы",
 "src": [
@@ -3465,7 +3465,7 @@
 "root": "авиаконструктор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= учакъ конструкторы",
 "src": [
@@ -3585,7 +3585,7 @@
 "root": "авиатор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= авиацияджы; авиатор",
 "src": [
@@ -3634,7 +3634,7 @@
 "root": "авитаминоз",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "авитаминоз",
 "src": [
@@ -4428,7 +4428,7 @@
 "root": "автоинспектор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "автоинспектор",
 "src": [
@@ -4781,7 +4781,7 @@
 "root": "автомотоклуб",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "автомотоклуб",
 "src": [
@@ -4841,7 +4841,7 @@
 "root": "автопилот",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "автопилот",
 "src": [
@@ -4890,7 +4890,7 @@
 "root": "авторефрижератор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "авторефрижератор",
 "src": [
@@ -5046,7 +5046,7 @@
 "root": "автофургон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "автофургон",
 "src": [
@@ -5837,7 +5837,7 @@
 "root": "агарот",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "(заимстование из русского) (прост.)",
 "src": [
@@ -5922,7 +5922,7 @@
 "root": "агитатор",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "агитатор",
 "src": [
@@ -6090,7 +6090,7 @@
 "root": "агрессор",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= теджавузджы; агрессор",
 "src": [
@@ -6126,7 +6126,7 @@
 "root": "агробиолог",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "агробиолог",
 "src": [
@@ -8112,7 +8112,7 @@
 "root": "адажио",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "адажио",
 "src": [
@@ -11937,7 +11937,7 @@
 "root": "азимут",
 "cat": "N",
 "freq": 11,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "азимут",
 "src": [
@@ -16999,7 +16999,7 @@
 "root": "аквариум",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "аквариум",
 "src": [
@@ -17011,7 +17011,7 @@
 "root": "акведук",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "акведук",
 "src": [
@@ -17248,7 +17248,7 @@
 "root": "аккорд",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "аккорд; аккордный",
 "src": [
@@ -17382,7 +17382,7 @@
 "root": "акселератор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "акселератор",
 "src": [
@@ -21894,7 +21894,7 @@
 "root": "алеатико",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "алеатико (сорт винограда)",
 "src": [
@@ -23067,7 +23067,7 @@
 "root": "аллегро",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "аллегро",
 "src": [
@@ -23104,7 +23104,7 @@
 "root": "аллигатор",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= тимсах; крокодил; крокодиловый",
 "src": [
@@ -24983,7 +24983,7 @@
 "root": "альбатрос",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "альбатрос",
 "src": [
@@ -24995,7 +24995,7 @@
 "root": "альбилло",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "альбилло (один из лечебных сортов винограда)",
 "src": [
@@ -25019,7 +25019,7 @@
 "root": "альбинос",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= чепер; стена; стенки (желудка)",
 "src": [
@@ -25752,7 +25752,7 @@
 "root": "амбициоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "амбициозный",
 "src": [
@@ -26122,7 +26122,7 @@
 "root": "амортизацион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "амортизационный",
 "src": [
@@ -26465,7 +26465,7 @@
 "root": "анабиоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "анабиоз",
 "src": [
@@ -26623,7 +26623,7 @@
 "root": "анализатор",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "анализатор",
 "src": [
@@ -26647,7 +26647,7 @@
 "root": "аналог",
 "cat": "N",
 "freq": 10,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "аналог",
 "src": [
@@ -27332,7 +27332,7 @@
 "root": "анекдот",
 "cat": "N",
 "freq": 13,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= лятифе",
 "src": [
@@ -27416,7 +27416,7 @@
 "root": "анестезиолог",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "анестезиолог",
 "src": [
@@ -27868,7 +27868,7 @@
 "root": "антилоп",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "антилопа",
 "src": [
@@ -27916,7 +27916,7 @@
 "root": "антипод",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "антипод",
 "src": [
@@ -27988,7 +27988,7 @@
 "root": "антициклон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "антициклон",
 "src": [
@@ -28062,7 +28062,7 @@
 "root": "антрекот",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "антрекот",
 "src": [
@@ -28110,7 +28110,7 @@
 "root": "антрополог",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "антрополог",
 "src": [
@@ -29585,7 +29585,7 @@
 "root": "апелляцион",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "апелляционный",
 "src": [
@@ -29768,7 +29768,7 @@
 "root": "апофеоз",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "апофеоз",
 "src": [
@@ -29916,7 +29916,7 @@
 "root": "априор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "априорный",
 "src": [
@@ -31144,7 +31144,7 @@
 "root": "арго",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "лингв; арго",
 "src": [
@@ -31156,7 +31156,7 @@
 "root": "аргон",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "аргон",
 "src": [
@@ -31228,7 +31228,7 @@
 "root": "аргур",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "шум; крики; суматоха",
 "src": [
@@ -31240,7 +31240,7 @@
 "root": "аргус",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "аргус",
 "src": [
@@ -31813,7 +31813,7 @@
 "root": "арзы-мевут",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "обетованная земля",
 "src": [
@@ -31876,7 +31876,7 @@
 "root": "ариозо",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ариозо",
 "src": [
@@ -32602,7 +32602,7 @@
 "root": "арпеджио",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "арпеджио",
 "src": [
@@ -32916,7 +32916,7 @@
 "root": "артериосклероз",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "артериосклероз",
 "src": [
@@ -32940,7 +32940,7 @@
 "root": "артикул",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "артикул",
 "src": [
@@ -32964,7 +32964,7 @@
 "root": "артикуляцион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "артикуляционный",
 "src": [
@@ -33734,7 +33734,7 @@
 "root": "археолог",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "археолог",
 "src": [
@@ -33782,7 +33782,7 @@
 "root": "архивариус",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "архивариус",
 "src": [
@@ -33842,7 +33842,7 @@
 "root": "архитектор",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= мимар; архитектор; зодчий",
 "src": [
@@ -34781,7 +34781,7 @@
 "root": "асбест-бетон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "асбестобетон; асбестобетонный",
 "src": [
@@ -34793,7 +34793,7 @@
 "root": "асбест-битум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "асбестобитум; асбестобитумный",
 "src": [
@@ -35001,7 +35001,7 @@
 "root": "аскаридоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "аскаридоз",
 "src": [
@@ -35481,7 +35481,7 @@
 "root": "аспарагус",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "аспарагус",
 "src": [
@@ -35579,7 +35579,7 @@
 "root": "аспиратор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "аспиратор",
 "src": [
@@ -36313,7 +36313,7 @@
 "root": "астролог",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "астролог",
 "src": [
@@ -36522,7 +36522,7 @@
 "root": "асук",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "декабрь",
 "src": [
@@ -37976,7 +37976,7 @@
 "root": "атрибут",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "атрибут",
 "src": [
@@ -38111,7 +38111,7 @@
 "root": "аттестацион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "аттестационный",
 "src": [
@@ -38135,7 +38135,7 @@
 "root": "аттракцион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "аттракцион",
 "src": [
@@ -38601,7 +38601,7 @@
 "root": "аукцион",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "аукцион; аукционный",
 "src": [
@@ -42815,7 +42815,7 @@
 "root": "аэродром",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "аэродром",
 "src": [
@@ -42863,7 +42863,7 @@
 "root": "аэропорт",
 "cat": "N",
 "freq": 9,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= ава лиманы",
 "src": [
@@ -42887,7 +42887,7 @@
 "root": "аэрофлот",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "аэрофлот",
 "src": [
@@ -44425,7 +44425,7 @@
 "root": "бадминтон",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бадминтон",
 "src": [
@@ -45738,7 +45738,7 @@
 "root": "бактериолог",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бактериолог",
 "src": [
@@ -48518,7 +48518,7 @@
 "root": "бамбук",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -48704,7 +48704,7 @@
 "root": "банкнот",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "банкнот; банкнота",
 "src": [
@@ -48716,7 +48716,7 @@
 "root": "банкрот",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "банкрот",
 "src": [
@@ -49262,7 +49262,7 @@
 "root": "баритон",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "баритон; баритонный; баритоновый",
 "src": [
@@ -49472,7 +49472,7 @@
 "root": "барокко",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "барокко",
 "src": [
@@ -49544,7 +49544,7 @@
 "root": "бароскоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бароскоп",
 "src": [
@@ -49718,7 +49718,7 @@
 "root": "бары-ёкъу",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "всё; всего-навсего; что есть",
 "src": [
@@ -50419,7 +50419,7 @@
 "root": "бастион",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= къале; крепость; тура",
 "src": [
@@ -50912,7 +50912,7 @@
 "root": "батальон",
 "cat": "N",
 "freq": 20,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "батальон; батальонный",
 "src": [
@@ -52966,7 +52966,7 @@
 "root": "бегемот",
 "cat": "N",
 "freq": 10,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бегемот",
 "src": [
@@ -54640,7 +54640,7 @@
 "root": "бекон",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бекон; беконный",
 "src": [
@@ -55035,7 +55035,7 @@
 "root": "белок",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= акъ1",
 "src": [
@@ -55577,7 +55577,7 @@
 "root": "бензол",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бензол",
 "src": [
@@ -56089,7 +56089,7 @@
 "root": "бергамот",
 "cat": "N",
 "freq": 9,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= бей армуты",
 "src": [
@@ -56558,7 +56558,7 @@
 "root": "берхут",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= бархут (диал.); бархат",
 "src": [
@@ -57177,7 +57177,7 @@
 "root": "бетонлатув",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -57760,7 +57760,7 @@
 "root": "биатлон",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "биатлон",
 "src": [
@@ -58083,7 +58083,7 @@
 "root": "бидон",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бидон",
 "src": [
@@ -58232,7 +58232,7 @@
 "root": "бизон",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бизон",
 "src": [
@@ -58473,7 +58473,7 @@
 "root": "бикфорд",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -58931,7 +58931,7 @@
 "root": "биллион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "биллион",
 "src": [
@@ -59312,7 +59312,7 @@
 "root": "билязук",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= билезлик (устар.)",
 "src": [
@@ -59509,7 +59509,7 @@
 "root": "бином",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бином",
 "src": [
@@ -61986,7 +61986,7 @@
 "root": "блокгауз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "блокгауз",
 "src": [
@@ -63716,7 +63716,7 @@
 "root": "бойкот",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бойкот",
 "src": [
@@ -63954,7 +63954,7 @@
 "root": "бойскаут",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бойскаут",
 "src": [
@@ -64406,7 +64406,7 @@
 "root": "боксчу",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "боксёр; боксёрский",
 "src": [
@@ -64636,7 +64636,7 @@
 "root": "болеро",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "болеро",
 "src": [
@@ -66895,7 +66895,7 @@
 "root": "брелок",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "брелок; брелочный",
 "src": [
@@ -67666,7 +67666,7 @@
 "root": "бугун",
 "cat": "N",
 "freq": 9,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "Ускутск. диал., см. бугунь (диал.)",
 "src": [
@@ -69391,7 +69391,7 @@
 "root": "букру",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "горбатый; сгорбленный",
 "src": [
@@ -69463,7 +69463,7 @@
 "root": "букун",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сегодня",
 "src": [
@@ -70667,7 +70667,7 @@
 "root": "бульдог",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бульдог",
 "src": [
@@ -70692,7 +70692,7 @@
 "root": "бульон",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= пишкен эт суву",
 "src": [
@@ -72673,7 +72673,7 @@
 "root": "бутерброд",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бутерброд",
 "src": [
@@ -73971,7 +73971,7 @@
 "root": "бюро",
 "cat": "N",
 "freq": 27,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бюро",
 "src": [
@@ -74131,7 +74131,7 @@
 "root": "вагон",
 "cat": "N",
 "freq": 132,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "вагон; вагонный",
 "src": [
@@ -74143,7 +74143,7 @@
 "root": "вагон-вагон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "вагонами (о большом количестве)",
 "src": [
@@ -74580,7 +74580,7 @@
 "root": "вакуум",
 "cat": "N",
 "freq": 9,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "вакуум",
 "src": [
@@ -76342,7 +76342,7 @@
 "root": "вездеход",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= ёлсузлыкъ машнасы",
 "src": [
@@ -76492,7 +76492,7 @@
 "root": "вектор",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "вектор; векториальный; векторный",
 "src": [
@@ -76556,7 +76556,7 @@
 "root": "велодром",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "велодром",
 "src": [
@@ -76729,7 +76729,7 @@
 "root": "вентилятор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= аваландыргъыч; вентилятор",
 "src": [
@@ -77225,7 +77225,7 @@
 "root": "вето",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "вето",
 "src": [
@@ -77362,7 +77362,7 @@
 "root": "виадук",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "виадук",
 "src": [
@@ -77386,7 +77386,7 @@
 "root": "вибрацион",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "вибрационный",
 "src": [
@@ -77398,7 +77398,7 @@
 "root": "вибрион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "вибрион",
 "src": [
@@ -77887,7 +77887,7 @@
 "root": "виртуоз",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "виртуоз; виртуозный",
 "src": [
@@ -77948,7 +77948,7 @@
 "root": "висмут",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "висмут; висмутовый",
 "src": [
@@ -78056,7 +78056,7 @@
 "root": "вице-консул",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "вице-консул",
 "src": [
@@ -78180,7 +78180,7 @@
 "root": "войенком",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= арбий комиссар",
 "src": [
@@ -78276,7 +78276,7 @@
 "root": "волейбол",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "волейбол; волейбольный",
 "src": [
@@ -78288,7 +78288,7 @@
 "root": "волейболджу",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "волейболист",
 "src": [
@@ -78878,7 +78878,7 @@
 "root": "гавот",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гавот",
 "src": [
@@ -78914,7 +78914,7 @@
 "root": "гаджыр-гуджур",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -79123,7 +79123,7 @@
 "root": "газобаллон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "газобаллон",
 "src": [
@@ -79135,7 +79135,7 @@
 "root": "газогенератор",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "газогенератор",
 "src": [
@@ -79183,7 +79183,7 @@
 "root": "газомотор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "газомотор",
 "src": [
@@ -79195,7 +79195,7 @@
 "root": "газон",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "газон",
 "src": [
@@ -79219,7 +79219,7 @@
 "root": "гайдук",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= айдут; разбойник; гайдук",
 "src": [
@@ -79255,7 +79255,7 @@
 "root": "гаймор",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -79399,7 +79399,7 @@
 "root": "гало",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= хале; гало (круг вокруг Луны); световая кайма",
 "src": [
@@ -79423,7 +79423,7 @@
 "root": "галоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "галоп (танец)",
 "src": [
@@ -79435,7 +79435,7 @@
 "root": "галош",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "диал; Судак",
 "src": [
@@ -79447,7 +79447,7 @@
 "root": "галстук",
 "cat": "N",
 "freq": 8,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= боюнбагъ; галстук",
 "src": [
@@ -79459,7 +79459,7 @@
 "root": "галун",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= шерит; галун; лента",
 "src": [
@@ -79531,7 +79531,7 @@
 "root": "гальваноскоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гальваноскоп",
 "src": [
@@ -79653,7 +79653,7 @@
 "root": "гангреноз",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гангренозный",
 "src": [
@@ -79677,7 +79677,7 @@
 "root": "гандбол",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гандбол",
 "src": [
@@ -79785,7 +79785,7 @@
 "root": "гардероб",
 "cat": "N",
 "freq": 9,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гардероб; гардеробный",
 "src": [
@@ -79905,7 +79905,7 @@
 "root": "гарнизон",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гарнизон; гарнизонный",
 "src": [
@@ -79929,7 +79929,7 @@
 "root": "гарнитур",
 "cat": "N",
 "freq": 7,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гарнитур",
 "src": [
@@ -79966,7 +79966,7 @@
 "root": "гарпун",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= къанджа; гарпун; гарпунный",
 "src": [
@@ -80090,7 +80090,7 @@
 "root": "гастроном",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гастроном",
 "src": [
@@ -80162,7 +80162,7 @@
 "root": "гачыр-гучур",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= къачыр-къучур; хруст (огурца и пр. при еде)",
 "src": [
@@ -80400,7 +80400,7 @@
 "root": "гегемон",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гегемон",
 "src": [
@@ -80757,7 +80757,7 @@
 "root": "гелиоскоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гелиоскоп",
 "src": [
@@ -80781,7 +80781,7 @@
 "root": "гелиотроп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -81055,7 +81055,7 @@
 "root": "геморрой",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "геморрой; геморройный",
 "src": [
@@ -81153,7 +81153,7 @@
 "root": "генерал-майор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "генерал-майор",
 "src": [
@@ -81201,7 +81201,7 @@
 "root": "генератор",
 "cat": "N",
 "freq": 9,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "генератор; генераторный",
 "src": [
@@ -81934,7 +81934,7 @@
 "root": "герцог",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "герцог; герцогский",
 "src": [
@@ -81958,7 +81958,7 @@
 "root": "гестапо",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гестапо",
 "src": [
@@ -82054,7 +82054,7 @@
 "root": "гетто",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гетто",
 "src": [
@@ -82154,7 +82154,7 @@
 "root": "гиббон",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гиббон",
 "src": [
@@ -82299,7 +82299,7 @@
 "root": "гигроскоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гигроскоп",
 "src": [
@@ -82504,7 +82504,7 @@
 "root": "гидролог",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гидролог",
 "src": [
@@ -83078,7 +83078,7 @@
 "root": "гинеколог",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гинеколог; гинекологический",
 "src": [
@@ -83222,7 +83222,7 @@
 "root": "гипноз",
 "cat": "N",
 "freq": 22,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гипноз",
 "src": [
@@ -83562,7 +83562,7 @@
 "root": "гироскоп",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гироскоп",
 "src": [
@@ -83635,7 +83635,7 @@
 "root": "гладиолус",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гладиолус",
 "src": [
@@ -83879,7 +83879,7 @@
 "root": "гобой",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гобой",
 "src": [
@@ -84226,7 +84226,7 @@
 "root": "гом-гок",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= ком-кок (диал.); голубой-преголубой",
 "src": [
@@ -84657,7 +84657,7 @@
 "root": "горизонт",
 "cat": "N",
 "freq": 19,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= уфукъ; горизонт; небосклон",
 "src": [
@@ -84705,7 +84705,7 @@
 "root": "гормон",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гормон",
 "src": [
@@ -84753,7 +84753,7 @@
 "root": "гороскоп",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гороскоп",
 "src": [
@@ -84887,7 +84887,7 @@
 "root": "готтентот",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "готтентот; готтентотский",
 "src": [
@@ -84971,7 +84971,7 @@
 "root": "гравитацион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гравитационный",
 "src": [
@@ -85091,7 +85091,7 @@
 "root": "градус",
 "cat": "N",
 "freq": 37,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "градус",
 "src": [
@@ -85179,7 +85179,7 @@
 "root": "граммофон",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "граммофон; граммофонный",
 "src": [
@@ -85383,7 +85383,7 @@
 "root": "графолог",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "графолог",
 "src": [
@@ -85431,7 +85431,7 @@
 "root": "грациоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "грациозный",
 "src": [
@@ -85480,7 +85480,7 @@
 "root": "грейпфрут",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "грейпфрут",
 "src": [
@@ -85744,7 +85744,7 @@
 "root": "грифон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "грифон",
 "src": [
@@ -85756,7 +85756,7 @@
 "root": "громоотвод",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= яшынчекер; громоотвод",
 "src": [
@@ -85840,7 +85840,7 @@
 "root": "гуанако",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гуанако",
 "src": [
@@ -85864,7 +85864,7 @@
 "root": "губернатор",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "губернатор",
 "src": [
@@ -85925,7 +85925,7 @@
 "root": "гугенот",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гугенот",
 "src": [
@@ -85986,7 +85986,7 @@
 "root": "гудок",
 "cat": "N",
 "freq": 10,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= дюдюк; дудка; свирель",
 "src": [
@@ -85998,7 +85998,7 @@
 "root": "гудрон",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "гудрон; гудронный",
 "src": [
@@ -86843,7 +86843,7 @@
 "root": "гумус",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -86855,7 +86855,7 @@
 "root": "гумуш",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -87321,7 +87321,7 @@
 "root": "гурух",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= гурюх; шайка; банда",
 "src": [
@@ -93890,7 +93890,7 @@
 "root": "де-факто",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "де-факто",
 "src": [
@@ -93977,7 +93977,7 @@
 "root": "дебитор",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дебитор",
 "src": [
@@ -94482,7 +94482,7 @@
 "root": "девон",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "девон; девонский",
 "src": [
@@ -94660,7 +94660,7 @@
 "root": "дегазатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дегазатор",
 "src": [
@@ -95106,7 +95106,7 @@
 "root": "дезодоратор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дезодоратор",
 "src": [
@@ -95350,7 +95350,7 @@
 "root": "декорацион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "декорационный",
 "src": [
@@ -95975,7 +95975,7 @@
 "root": "демагог",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "демагог",
 "src": [
@@ -96023,7 +96023,7 @@
 "root": "демаркацион",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "демаркационный",
 "src": [
@@ -96374,7 +96374,7 @@
 "root": "демисезон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "демисезон; демисезонный",
 "src": [
@@ -96450,7 +96450,7 @@
 "root": "демобилизацион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "демобилизационный",
 "src": [
@@ -96570,7 +96570,7 @@
 "root": "демонстратор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "демонстратор",
 "src": [
@@ -96702,7 +96702,7 @@
 "root": "дендрук",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -97325,7 +97325,7 @@
 "root": "депо",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "депо",
 "src": [
@@ -97723,7 +97723,7 @@
 "root": "дерекой",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -97871,7 +97871,7 @@
 "root": "дерматолог",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дерматолог",
 "src": [
@@ -98219,7 +98219,7 @@
 "root": "деспот",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= залым; деспот; жестокий",
 "src": [
@@ -98466,7 +98466,7 @@
 "root": "детдом",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= балалар эви",
 "src": [
@@ -98490,7 +98490,7 @@
 "root": "детектор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "детектор; детекторный",
 "src": [
@@ -98526,7 +98526,7 @@
 "root": "детонатор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "детонатор; детонаторный",
 "src": [
@@ -98712,7 +98712,7 @@
 "root": "дефлектор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дефлектор",
 "src": [
@@ -104143,7 +104143,7 @@
 "root": "дженюп-куньдогъуш",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "юго-восток; юго-восточный",
 "src": [
@@ -107594,7 +107594,7 @@
 "root": "джумкук",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "вид растения",
 "src": [
@@ -110177,7 +110177,7 @@
 "root": "диагноз",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "диагноз",
 "src": [
@@ -110321,7 +110321,7 @@
 "root": "диалектолог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= шивешынас; диалектолог",
 "src": [
@@ -110357,7 +110357,7 @@
 "root": "диалог",
 "cat": "N",
 "freq": 8,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "диалог",
 "src": [
@@ -110441,7 +110441,7 @@
 "root": "диапазон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "диапазон",
 "src": [
@@ -110760,7 +110760,7 @@
 "root": "дивизион",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дивизион; дивизионнный",
 "src": [
@@ -111118,7 +111118,7 @@
 "root": "диктатор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "диктатор; диктаторский",
 "src": [
@@ -111179,7 +111179,7 @@
 "root": "диктофон",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "диктофон",
 "src": [
@@ -111654,7 +111654,7 @@
 "root": "динамо",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "динамо",
 "src": [
@@ -111715,7 +111715,7 @@
 "root": "динго",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "динго",
 "src": [
@@ -112068,7 +112068,7 @@
 "root": "диод",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "диод",
 "src": [
@@ -112080,7 +112080,7 @@
 "root": "диоптр",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "диоптр",
 "src": [
@@ -112153,7 +112153,7 @@
 "root": "диплококк",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "диплококк",
 "src": [
@@ -112165,7 +112165,7 @@
 "root": "диплом",
 "cat": "N",
 "freq": 27,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "диплом; дипломный",
 "src": [
@@ -112287,7 +112287,7 @@
 "root": "директор",
 "cat": "N",
 "freq": 39,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "директор",
 "src": [
@@ -112531,7 +112531,7 @@
 "root": "дискобол",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дискобол",
 "src": [
@@ -112543,7 +112543,7 @@
 "root": "дисконт",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дисконт; дисконтный",
 "src": [
@@ -112711,7 +112711,7 @@
 "root": "диспут",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "диспут",
 "src": [
@@ -112795,7 +112795,7 @@
 "root": "дистанцион",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дистанционный",
 "src": [
@@ -112807,7 +112807,7 @@
 "root": "дистиллятор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дистиллятор",
 "src": [
@@ -112831,7 +112831,7 @@
 "root": "дистрибьйутор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дистрибьютор",
 "src": [
@@ -112951,7 +112951,7 @@
 "root": "дифтонг",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дифтонг",
 "src": [
@@ -113665,7 +113665,7 @@
 "root": "доктор",
 "cat": "N",
 "freq": 22,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "доктор; доктор (учёная степень); врач",
 "src": [
@@ -115373,7 +115373,7 @@
 "root": "драгун",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "драгун; драгунский",
 "src": [
@@ -115458,7 +115458,7 @@
 "root": "драматург",
 "cat": "N",
 "freq": 7,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "драматург",
 "src": [
@@ -115555,7 +115555,7 @@
 "root": "дредноут",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дредноут",
 "src": [
@@ -116067,7 +116067,7 @@
 "root": "дугум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= тююм (диал.); узел (место, где связаны концы ниток, верёвок); узел (связи) (диал.)",
 "src": [
@@ -116079,7 +116079,7 @@
 "root": "дугун",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -116505,7 +116505,7 @@
 "root": "дук-дук",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= дюк-дюк; тук-тук",
 "src": [
@@ -116716,7 +116716,7 @@
 "root": "дупликатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дупликатор",
 "src": [
@@ -119459,7 +119459,7 @@
 "root": "еджуч-меджуч",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -121259,7 +121259,7 @@
 "root": "ербалавуз",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "земляной воск",
 "src": [
@@ -121643,7 +121643,7 @@
 "root": "есаул",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "есаул",
 "src": [
@@ -122383,7 +122383,7 @@
 "root": "ефрейтор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ефрейтор; ефрейторский",
 "src": [
@@ -122808,7 +122808,7 @@
 "root": "жаргон",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "жаргон; жаргонный",
 "src": [
@@ -122977,7 +122977,7 @@
 "root": "жетон",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "жетон; жетонный",
 "src": [
@@ -123049,7 +123049,7 @@
 "root": "жироскоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "жироскоп",
 "src": [
@@ -125056,7 +125056,7 @@
 "root": "звено",
 "cat": "N",
 "freq": 8,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -125068,7 +125068,7 @@
 "root": "звеньйевой",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -125168,7 +125168,7 @@
 "root": "зебу",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "зебу",
 "src": [
@@ -125180,7 +125180,7 @@
 "root": "зебур",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -127480,7 +127480,7 @@
 "root": "значок",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= ишаретчик; значок",
 "src": [
@@ -127877,7 +127877,7 @@
 "root": "зоолог",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= зоологияджы; зоолог",
 "src": [
@@ -127926,7 +127926,7 @@
 "root": "зооминимум",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -128509,7 +128509,7 @@
 "root": "зубило",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= къалем кески",
 "src": [
@@ -128645,7 +128645,7 @@
 "root": "зуку",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "косой (диал.); косоглазый (диал.)",
 "src": [
@@ -130160,7 +130160,7 @@
 "root": "зюмрут",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= зумрут (диал.); изумруд; изумрудный",
 "src": [
@@ -131005,7 +131005,7 @@
 "root": "идеаллаштырув",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -131149,7 +131149,7 @@
 "root": "идеолог",
 "cat": "N",
 "freq": 15,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= мефкуреджи; идеолог; идеалист",
 "src": [
@@ -132143,7 +132143,7 @@
 "root": "изолятор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "изолятор",
 "src": [
@@ -132167,7 +132167,7 @@
 "root": "изоляцион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "изоляционный; муджеррет",
 "src": [
@@ -132203,7 +132203,7 @@
 "root": "изотоп",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "изотоп; изотопный",
 "src": [
@@ -132228,7 +132228,7 @@
 "root": "изумруд",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= зумрут; изумруд; изумрудный",
 "src": [
@@ -132414,7 +132414,7 @@
 "root": "ийалув",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -133858,7 +133858,7 @@
 "root": "иллюзор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "иллюзорный",
 "src": [
@@ -133882,7 +133882,7 @@
 "root": "иллюминатор",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "иллюминатор",
 "src": [
@@ -133906,7 +133906,7 @@
 "root": "иллюминацион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "иллюминационный",
 "src": [
@@ -135894,7 +135894,7 @@
 "root": "иммиграцион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "иммиграционный",
 "src": [
@@ -135942,7 +135942,7 @@
 "root": "император",
 "cat": "N",
 "freq": 12,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "император; императорский",
 "src": [
@@ -136074,7 +136074,7 @@
 "root": "импорт",
 "cat": "N",
 "freq": 11,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "импорт; импортный",
 "src": [
@@ -136134,7 +136134,7 @@
 "root": "импресарио",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "импресарио",
 "src": [
@@ -136743,7 +136743,7 @@
 "root": "инвестор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "инвестор",
 "src": [
@@ -137329,7 +137329,7 @@
 "root": "индикатор",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "индикатор",
 "src": [
@@ -137425,7 +137425,7 @@
 "root": "индуктор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "индуктор; индукторный",
 "src": [
@@ -137449,7 +137449,7 @@
 "root": "индукцион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "индукционный",
 "src": [
@@ -137610,7 +137610,7 @@
 "root": "инжектор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "инжектор",
 "src": [
@@ -137707,7 +137707,7 @@
 "root": "инкассатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "инкассатор; инкассаторский",
 "src": [
@@ -137731,7 +137731,7 @@
 "root": "инквизитор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "инквизитор",
 "src": [
@@ -137819,7 +137819,7 @@
 "root": "инкогнито",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "инкогнито",
 "src": [
@@ -137855,7 +137855,7 @@
 "root": "инкубатор",
 "cat": "N",
 "freq": 9,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -137891,7 +137891,7 @@
 "root": "инкубацион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -138396,7 +138396,7 @@
 "root": "инспектор",
 "cat": "N",
 "freq": 7,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "инспектор",
 "src": [
@@ -138420,7 +138420,7 @@
 "root": "инспекцион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "инспекционный",
 "src": [
@@ -138432,7 +138432,7 @@
 "root": "инспиратор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "инспиратор",
 "src": [
@@ -138504,7 +138504,7 @@
 "root": "институт",
 "cat": "N",
 "freq": 68,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "институт; институтский",
 "src": [
@@ -138540,7 +138540,7 @@
 "root": "инструктор",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= талиматчы; инструктор",
 "src": [
@@ -138564,7 +138564,7 @@
 "root": "инструкцион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "инструкционный",
 "src": [
@@ -138840,7 +138840,7 @@
 "root": "интермеццо",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "интермеццо",
 "src": [
@@ -138936,7 +138936,7 @@
 "root": "интерпретатор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= изалайыджы; интерпретатор",
 "src": [
@@ -139148,7 +139148,7 @@
 "root": "интоксикацион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "интоксикационный",
 "src": [
@@ -139172,7 +139172,7 @@
 "root": "интонацион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "интонационный",
 "src": [
@@ -139305,7 +139305,7 @@
 "root": "инфекцион",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "инфекционный",
 "src": [
@@ -139698,7 +139698,7 @@
 "root": "ион",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ион; ионный",
 "src": [
@@ -139710,7 +139710,7 @@
 "root": "ионизатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ионизатор",
 "src": [
@@ -139821,7 +139821,7 @@
 "root": "ипподром",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ипподром",
 "src": [
@@ -140883,7 +140883,7 @@
 "root": "ирригатор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= ирригацияджы; с.-х. ирригатор",
 "src": [
@@ -141022,7 +141022,7 @@
 "root": "ис-дуйгъу",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "чувства",
 "src": [
@@ -141853,7 +141853,7 @@
 "root": "исполком",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= иджраком; исполком",
 "src": [
@@ -142733,7 +142733,7 @@
 "root": "истол",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -144265,7 +144265,7 @@
 "root": "ихтиоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ихтиоз",
 "src": [
@@ -144289,7 +144289,7 @@
 "root": "ихтиол",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ихтиол; ихтиоловый",
 "src": [
@@ -144301,7 +144301,7 @@
 "root": "ихтиолог",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ихтиолог",
 "src": [
@@ -144453,7 +144453,7 @@
 "root": "ихтисаслаштырув",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -148620,7 +148620,7 @@
 "root": "йакут",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "якут; якутский; якутський",
 "src": [
@@ -159580,7 +159580,7 @@
 "root": "йогъун",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "толстый",
 "src": [
@@ -159606,7 +159606,7 @@
 "root": "йогъурт",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "йогурт (диал.)",
 "src": [
@@ -159619,7 +159619,7 @@
 "root": "йогъуч",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "Степ. диал. см. ювгъуч (диал.); салфетка (диал.)",
 "src": [
@@ -159733,7 +159733,7 @@
 "root": "йокъ-мокъ",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -160335,7 +160335,7 @@
 "root": "йолукъ",
 "cat": "V",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "встречаться; случаться; попадаться навстречу",
 "src": [
@@ -160470,7 +160470,7 @@
 "root": "йонгъуч",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "струг; скобель",
 "src": [
@@ -160963,7 +160963,7 @@
 "root": "йорту",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "христианский праздник",
 "src": [
@@ -160975,7 +160975,7 @@
 "root": "йору",
 "cat": "V",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "уморить (диал.); утомлять (диал.)",
 "src": [
@@ -161411,7 +161411,7 @@
 "root": "йуварланув",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -161837,7 +161837,7 @@
 "root": "йувур",
 "cat": "V",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "бежать (диал.)",
 "src": [
@@ -161948,7 +161948,7 @@
 "root": "йугурт",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "йогурт",
 "src": [
@@ -161960,7 +161960,7 @@
 "root": "йугъуч",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "тряпочка для мытья посуды (диал.)",
 "src": [
@@ -162137,7 +162137,7 @@
 "root": "йузум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "виноград (диал.)",
 "src": [
@@ -163744,7 +163744,7 @@
 "root": "йумор",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= мизах; юмор",
 "src": [
@@ -163932,7 +163932,7 @@
 "root": "йумурукъ",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кулак (диал.)",
 "src": [
@@ -164031,7 +164031,7 @@
 "root": "йунус",
 "cat": "N",
 "freq": 11,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -167278,7 +167278,7 @@
 "root": "кагор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кагор",
 "src": [
@@ -167515,7 +167515,7 @@
 "root": "казино",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "казино",
 "src": [
@@ -167539,7 +167539,7 @@
 "root": "казначейство",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= хазине идареси",
 "src": [
@@ -167623,7 +167623,7 @@
 "root": "казус",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "казус",
 "src": [
@@ -167660,7 +167660,7 @@
 "root": "кайнозой",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кайнозой; кайнозойский",
 "src": [
@@ -167733,7 +167733,7 @@
 "root": "какаду",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= дудукъуш; какаду",
 "src": [
@@ -167758,7 +167758,7 @@
 "root": "какао",
 "cat": "N",
 "freq": 8,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "какао; какаовый",
 "src": [
@@ -167806,7 +167806,7 @@
 "root": "кактус",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кактус; кактусовый",
 "src": [
@@ -167831,7 +167831,7 @@
 "root": "каламбур",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= сёз оюны",
 "src": [
@@ -167879,7 +167879,7 @@
 "root": "калейдоскоп",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "калейдоскоп",
 "src": [
@@ -168110,7 +168110,7 @@
 "root": "калькулятор",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "калькулятор",
 "src": [
@@ -168293,7 +168293,7 @@
 "root": "камертон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "камертон",
 "src": [
@@ -168305,7 +168305,7 @@
 "root": "камзол",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "камзол",
 "src": [
@@ -168329,7 +168329,7 @@
 "root": "камлот",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "камлот",
 "src": [
@@ -168514,7 +168514,7 @@
 "root": "канджалос",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= гонджалас (диал.); бука (фантастическое существо, которым пугают детей)",
 "src": [
@@ -168599,7 +168599,7 @@
 "root": "канон",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "канон",
 "src": [
@@ -168659,7 +168659,7 @@
 "root": "кантон",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кантон",
 "src": [
@@ -168683,7 +168683,7 @@
 "root": "канфор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "камфора",
 "src": [
@@ -168744,7 +168744,7 @@
 "root": "каньон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "каньон",
 "src": [
@@ -169125,7 +169125,7 @@
 "root": "капот",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "капот",
 "src": [
@@ -169173,7 +169173,7 @@
 "root": "каприччио",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "каприччио; каприччо",
 "src": [
@@ -169258,7 +169258,7 @@
 "root": "капюшон",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "капюшон",
 "src": [
@@ -169479,7 +169479,7 @@
 "root": "карбол",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "карболовый",
 "src": [
@@ -169503,7 +169503,7 @@
 "root": "карбон",
 "cat": "N",
 "freq": 7,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "углерод",
 "src": [
@@ -169551,7 +169551,7 @@
 "root": "карборунд",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "карборунд",
 "src": [
@@ -169563,7 +169563,7 @@
 "root": "карбункул",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "карбункул",
 "src": [
@@ -169575,7 +169575,7 @@
 "root": "карбюратор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "карбюратор",
 "src": [
@@ -169599,7 +169599,7 @@
 "root": "кардамон",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кардамон",
 "src": [
@@ -169792,7 +169792,7 @@
 "root": "кариоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= кариес; кариес; кариоз",
 "src": [
@@ -170096,7 +170096,7 @@
 "root": "картон",
 "cat": "N",
 "freq": 13,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "картон",
 "src": [
@@ -170156,7 +170156,7 @@
 "root": "картош",
 "cat": "N",
 "freq": 7,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кипарис (диал.)",
 "src": [
@@ -170327,7 +170327,7 @@
 "root": "кассацион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кассационный",
 "src": [
@@ -170508,7 +170508,7 @@
 "root": "катализатор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "катализатор",
 "src": [
@@ -170520,7 +170520,7 @@
 "root": "каталог",
 "cat": "N",
 "freq": 20,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "каталог; каталожный",
 "src": [
@@ -170678,7 +170678,7 @@
 "root": "катион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "катион",
 "src": [
@@ -170690,7 +170690,7 @@
 "root": "катод",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "катод; катодный",
 "src": [
@@ -170835,7 +170835,7 @@
 "root": "каучук",
 "cat": "N",
 "freq": 12,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "каучук; каучуковый",
 "src": [
@@ -171042,7 +171042,7 @@
 "root": "качыр-кучур",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "хрусту",
 "src": [
@@ -171066,7 +171066,7 @@
 "root": "кашалот",
 "cat": "N",
 "freq": 7,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= гъамбер балыгъы",
 "src": [
@@ -171175,7 +171175,7 @@
 "root": "квадриллион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "квадриллион",
 "src": [
@@ -171235,7 +171235,7 @@
 "root": "квалификацион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "квалификационный",
 "src": [
@@ -171259,7 +171259,7 @@
 "root": "квантун",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -171380,7 +171380,7 @@
 "root": "квинтильон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "квинтильон",
 "src": [
@@ -171416,7 +171416,7 @@
 "root": "кворум",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кворум",
 "src": [
@@ -172905,7 +172905,7 @@
 "root": "келекъой",
 "cat": "V",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "прийти (диал.); ввалиться (диал.)",
 "src": [
@@ -172978,7 +172978,7 @@
 "root": "келетур",
 "cat": "V",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "периодически приходить (диал.)",
 "src": [
@@ -174443,7 +174443,7 @@
 "root": "кенгуру",
 "cat": "N",
 "freq": 23,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кенгуру; кенгуровый",
 "src": [
@@ -176136,7 +176136,7 @@
 "root": "керсон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -177106,7 +177106,7 @@
 "root": "кессон",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кессон; кессонный",
 "src": [
@@ -177330,7 +177330,7 @@
 "root": "кетгут",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кетгут",
 "src": [
@@ -177696,7 +177696,7 @@
 "root": "кеук",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "дикий",
 "src": [
@@ -180090,7 +180090,7 @@
 "root": "кимбинатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "комбинаторный",
 "src": [
@@ -180177,7 +180177,7 @@
 "root": "кимоно",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кимоно",
 "src": [
@@ -180463,7 +180463,7 @@
 "root": "кино",
 "cat": "N",
 "freq": 60,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кино",
 "src": [
@@ -180559,7 +180559,7 @@
 "root": "кинооператор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кинооператор",
 "src": [
@@ -180679,7 +180679,7 @@
 "root": "киоск",
 "cat": "N",
 "freq": 8,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "киоск",
 "src": [
@@ -180765,7 +180765,7 @@
 "root": "кир-зифос",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= кир-кифос (диал.); очень грязно; очень грязный",
 "src": [
@@ -180790,7 +180790,7 @@
 "root": "кир-кифос",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "очень грязно; очень грязный; испачканный",
 "src": [
@@ -181613,7 +181613,7 @@
 "root": "кирлоз",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "грязнуля (о ребёнке); замарашка",
 "src": [
@@ -181886,7 +181886,7 @@
 "root": "кислород",
 "cat": "N",
 "freq": 12,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= оксиген; кислород; кислородный",
 "src": [
@@ -182733,7 +182733,7 @@
 "root": "клитор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "клитор",
 "src": [
@@ -182757,7 +182757,7 @@
 "root": "клобук",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= папаз башлыгъы",
 "src": [
@@ -182769,7 +182769,7 @@
 "root": "клоун",
 "cat": "N",
 "freq": 7,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "клоун; клоунский",
 "src": [
@@ -182925,7 +182925,7 @@
 "root": "коалицион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "коалиционный",
 "src": [
@@ -183050,7 +183050,7 @@
 "root": "кобук",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= копюк (диал.); пена",
 "src": [
@@ -183075,7 +183075,7 @@
 "root": "ковбой",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ковбой",
 "src": [
@@ -183087,7 +183087,7 @@
 "root": "коверкот",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "коверкот; коверкотовый",
 "src": [
@@ -183398,7 +183398,7 @@
 "root": "кодификатор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кодификатор",
 "src": [
@@ -183422,7 +183422,7 @@
 "root": "кодификацион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кодификационный",
 "src": [
@@ -183458,7 +183458,7 @@
 "root": "кожух",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кожух",
 "src": [
@@ -184048,7 +184048,7 @@
 "root": "козютокъ",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -184147,7 +184147,7 @@
 "root": "койот",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "койот",
 "src": [
@@ -184501,7 +184501,7 @@
 "root": "кокон",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= къоза; кокон; кутанка",
 "src": [
@@ -184513,7 +184513,7 @@
 "root": "кокос",
 "cat": "N",
 "freq": 13,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= Индистан джевизи",
 "src": [
@@ -184550,7 +184550,7 @@
 "root": "коксул",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "коксул (сорт груш)",
 "src": [
@@ -184880,7 +184880,7 @@
 "root": "коленкор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "коленкор; коленкоровый",
 "src": [
@@ -185085,7 +185085,7 @@
 "root": "коллектор",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "коллектор; коллекторный",
 "src": [
@@ -185169,7 +185169,7 @@
 "root": "коллоквиум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "коллоквиум",
 "src": [
@@ -185181,7 +185181,7 @@
 "root": "колобок",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -185193,7 +185193,7 @@
 "root": "коловорот",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -185229,7 +185229,7 @@
 "root": "колок",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= къулакъ; ухо; ручка (сосуда)",
 "src": [
@@ -185315,7 +185315,7 @@
 "root": "колонок",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "колонок; колонковый",
 "src": [
@@ -185327,7 +185327,7 @@
 "root": "колонтитул",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "колонтитул",
 "src": [
@@ -185423,7 +185423,7 @@
 "root": "колосс",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "колосс",
 "src": [
@@ -185736,7 +185736,7 @@
 "root": "командор",
 "cat": "N",
 "freq": 10,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -185760,7 +185760,7 @@
 "root": "коматоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "коматозный",
 "src": [
@@ -185808,7 +185808,7 @@
 "root": "комбикорм",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "комбикорм",
 "src": [
@@ -185832,7 +185832,7 @@
 "root": "комбинатор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "комбинатор",
 "src": [
@@ -185868,7 +185868,7 @@
 "root": "комбинезон",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "комбинезон",
 "src": [
@@ -186229,7 +186229,7 @@
 "root": "комкор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "комкор",
 "src": [
@@ -186422,7 +186422,7 @@
 "root": "коммутатор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "коммутатор; коммутаторный",
 "src": [
@@ -186446,7 +186446,7 @@
 "root": "коммутацион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "коммутационный",
 "src": [
@@ -186470,7 +186470,7 @@
 "root": "комод",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "комод",
 "src": [
@@ -186518,7 +186518,7 @@
 "root": "компаньон",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "компаньон",
 "src": [
@@ -186530,7 +186530,7 @@
 "root": "компаратор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -186554,7 +186554,7 @@
 "root": "компенсатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "компенсатор",
 "src": [
@@ -186686,7 +186686,7 @@
 "root": "комплектатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "комплектатор",
 "src": [
@@ -186806,7 +186806,7 @@
 "root": "композитор",
 "cat": "N",
 "freq": 8,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= бестекяр",
 "src": [
@@ -186830,7 +186830,7 @@
 "root": "композицион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "композиционный",
 "src": [
@@ -186878,7 +186878,7 @@
 "root": "компост",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -186950,7 +186950,7 @@
 "root": "компрессион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "компрессионный",
 "src": [
@@ -186962,7 +186962,7 @@
 "root": "компрессор",
 "cat": "N",
 "freq": 8,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "компрессор; компрессорный",
 "src": [
@@ -187035,7 +187035,7 @@
 "root": "комур",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "уголь",
 "src": [
@@ -187048,7 +187048,7 @@
 "root": "комфорт",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "комфорт",
 "src": [
@@ -187222,7 +187222,7 @@
 "root": "конасув",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ртуть",
 "src": [
@@ -187283,7 +187283,7 @@
 "root": "конвекцион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "конвекционный",
 "src": [
@@ -187391,7 +187391,7 @@
 "root": "конвой",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "конвой; конвойны",
 "src": [
@@ -187525,7 +187525,7 @@
 "root": "конденсатор",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "конденсатор",
 "src": [
@@ -187549,7 +187549,7 @@
 "root": "конденсор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "конденсор",
 "src": [
@@ -187597,7 +187597,7 @@
 "root": "кондицион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кондиционный",
 "src": [
@@ -187609,7 +187609,7 @@
 "root": "кондоминимум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кондоминимум",
 "src": [
@@ -187621,7 +187621,7 @@
 "root": "кондор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кондор",
 "src": [
@@ -187645,7 +187645,7 @@
 "root": "кондуктор",
 "cat": "N",
 "freq": 12,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кондуктор; кондукторский; кондукторный",
 "src": [
@@ -187681,7 +187681,7 @@
 "root": "конкистадор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "конкистадор",
 "src": [
@@ -187777,7 +187777,7 @@
 "root": "конкурс",
 "cat": "N",
 "freq": 36,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "конкурс; конкурсный",
 "src": [
@@ -187887,7 +187887,7 @@
 "root": "консерватор",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "консерватор; консерваторский",
 "src": [
@@ -187923,7 +187923,7 @@
 "root": "консилиум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "консилиум",
 "src": [
@@ -188007,7 +188007,7 @@
 "root": "консорциум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "консорциум",
 "src": [
@@ -188055,7 +188055,7 @@
 "root": "конспиратор",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "конспиратор; конспираторский",
 "src": [
@@ -188163,7 +188163,7 @@
 "root": "конституцион",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "конституционный",
 "src": [
@@ -188235,7 +188235,7 @@
 "root": "конструктор",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "конструктор; конструкторский",
 "src": [
@@ -188259,7 +188259,7 @@
 "root": "консул",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "консул; консульский",
 "src": [
@@ -188332,7 +188332,7 @@
 "root": "контактор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "контактор",
 "src": [
@@ -188417,7 +188417,7 @@
 "root": "континуум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "континуум",
 "src": [
@@ -188549,7 +188549,7 @@
 "root": "контральто",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "контральто; контральтовый",
 "src": [
@@ -188573,7 +188573,7 @@
 "root": "контрапост",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "контрапост",
 "src": [
@@ -188585,7 +188585,7 @@
 "root": "контрапункт",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "контрапункт; контрапунктный",
 "src": [
@@ -188837,7 +188837,7 @@
 "root": "контрфорс",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "контрфорс",
 "src": [
@@ -188948,7 +188948,7 @@
 "root": "конфекцион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "конфекцион; конфекционный",
 "src": [
@@ -188996,7 +188996,7 @@
 "root": "конфессион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "конфессионный",
 "src": [
@@ -189080,7 +189080,7 @@
 "root": "концентрацион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "концентрационный",
 "src": [
@@ -189262,7 +189262,7 @@
 "root": "конъйуктур",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -189421,7 +189421,7 @@
 "root": "кооператор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кооператор",
 "src": [
@@ -189718,7 +189718,7 @@
 "root": "коптен-коп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "Степ. диал., см. чокътан-чокъ (диал.)",
 "src": [
@@ -190179,7 +190179,7 @@
 "root": "кордон",
 "cat": "N",
 "freq": 9,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кордон; кордонный",
 "src": [
@@ -190289,7 +190289,7 @@
 "root": "коридор",
 "cat": "N",
 "freq": 11,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "коридор; коридорный",
 "src": [
@@ -190337,7 +190337,7 @@
 "root": "корнет-а-пистон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "корнет-а-пистон",
 "src": [
@@ -190361,7 +190361,7 @@
 "root": "корнишон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "корнишон",
 "src": [
@@ -190433,7 +190433,7 @@
 "root": "корпус",
 "cat": "N",
 "freq": 42,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "корпус; корпусный",
 "src": [
@@ -190675,7 +190675,7 @@
 "root": "корунд",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "корунд; корундовый",
 "src": [
@@ -190687,7 +190687,7 @@
 "root": "коруш",
 "cat": "V",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= корюшмек (диал.); видеться; встречаться",
 "src": [
@@ -191388,7 +191388,7 @@
 "root": "косинус",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "косинус",
 "src": [
@@ -191436,7 +191436,7 @@
 "root": "космос",
 "cat": "N",
 "freq": 14,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ср. кяинат",
 "src": [
@@ -192819,7 +192819,7 @@
 "root": "кредитор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кредитор; кредиторский",
 "src": [
@@ -192831,7 +192831,7 @@
 "root": "кредо",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кредо",
 "src": [
@@ -192963,7 +192963,7 @@
 "root": "креозот",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "креозот; креозотовый",
 "src": [
@@ -192975,7 +192975,7 @@
 "root": "креол",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "креол; креольский",
 "src": [
@@ -193024,7 +193024,7 @@
 "root": "кресло",
 "cat": "N",
 "freq": 25,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кресло",
 "src": [
@@ -193084,7 +193084,7 @@
 "root": "кретон",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кретон; кретонный",
 "src": [
@@ -193096,7 +193096,7 @@
 "root": "крещендо",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "крещендо",
 "src": [
@@ -193204,7 +193204,7 @@
 "root": "криминолог",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "криминолог",
 "src": [
@@ -193300,7 +193300,7 @@
 "root": "криптон",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "криптон",
 "src": [
@@ -193553,7 +193553,7 @@
 "root": "кроссворд",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кроссворд",
 "src": [
@@ -193577,7 +193577,7 @@
 "root": "кружево",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= грджва",
 "src": [
@@ -193613,7 +193613,7 @@
 "root": "крюшон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "крюшон",
 "src": [
@@ -193625,7 +193625,7 @@
 "root": "ксенон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ксенон",
 "src": [
@@ -193637,7 +193637,7 @@
 "root": "ксерокс",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ксерокс",
 "src": [
@@ -193649,7 +193649,7 @@
 "root": "ксилофон",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ксилофон",
 "src": [
@@ -193796,7 +193796,7 @@
 "root": "кубок",
 "cat": "N",
 "freq": 8,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кубок",
 "src": [
@@ -193882,7 +193882,7 @@
 "root": "кубруч",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -193956,7 +193956,7 @@
 "root": "кузов",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кузов",
 "src": [
@@ -194396,7 +194396,7 @@
 "root": "куйруч",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= куруч (диал.)",
 "src": [
@@ -194960,7 +194960,7 @@
 "root": "кулон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кулон",
 "src": [
@@ -195327,7 +195327,7 @@
 "root": "культиватор",
 "cat": "N",
 "freq": 15,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -195797,7 +195797,7 @@
 "root": "кумук",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -195809,7 +195809,7 @@
 "root": "кумундур",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сплетня (диал.)",
 "src": [
@@ -196048,7 +196048,7 @@
 "root": "кунжут",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кунжут",
 "src": [
@@ -196389,7 +196389,7 @@
 "root": "куньтувуш",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "Степ. диал., см. куньдогъуш (диал.)",
 "src": [
@@ -196515,7 +196515,7 @@
 "root": "купон",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "купон; купонный",
 "src": [
@@ -196588,7 +196588,7 @@
 "root": "куратор",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "куратор",
 "src": [
@@ -197068,7 +197068,7 @@
 "root": "курорт",
 "cat": "N",
 "freq": 15,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "курорт; курортный",
 "src": [
@@ -197215,7 +197215,7 @@
 "root": "курсор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "курсор",
 "src": [
@@ -197239,7 +197239,7 @@
 "root": "курсу",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= курьсю (диал.); табуретка",
 "src": [
@@ -197288,7 +197288,7 @@
 "root": "курук",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "мех (кузнечный)",
 "src": [
@@ -197301,7 +197301,7 @@
 "root": "куруч",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -197779,7 +197779,7 @@
 "root": "кутук",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -215954,7 +215954,7 @@
 "root": "къойуртув",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -232673,7 +232673,7 @@
 "root": "кётур",
 "cat": "V",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "везти (устар.)",
 "src": [
@@ -232757,7 +232757,7 @@
 "root": "лагон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -235931,7 +235931,7 @@
 "root": "магнитофон",
 "cat": "N",
 "freq": 8,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "магнитофон",
 "src": [
@@ -237046,7 +237046,7 @@
 "root": "мазок",
 "cat": "N",
 "freq": 7,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -238072,7 +238072,7 @@
 "root": "макарон",
 "cat": "N",
 "freq": 9,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "макароны; макаронный",
 "src": [
@@ -238084,7 +238084,7 @@
 "root": "македон",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сорт табака",
 "src": [
@@ -238146,7 +238146,7 @@
 "root": "макинтош",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "макинтош",
 "src": [
@@ -238242,7 +238242,7 @@
 "root": "максимум",
 "cat": "N",
 "freq": 9,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "максимум",
 "src": [
@@ -240133,7 +240133,7 @@
 "root": "манго",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "манго; манговый",
 "src": [
@@ -244028,7 +244028,7 @@
 "root": "маэстро",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "маэстро",
 "src": [
@@ -244471,7 +244471,7 @@
 "root": "мевут",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "обещанный; предопределённый; назначенный",
 "src": [
@@ -244508,7 +244508,7 @@
 "root": "мегафон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "мегафон",
 "src": [
@@ -244607,7 +244607,7 @@
 "root": "медальон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "медальон; медальонный",
 "src": [
@@ -245293,7 +245293,7 @@
 "root": "мединститут",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "мединститут",
 "src": [
@@ -245305,7 +245305,7 @@
 "root": "медиум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "медиум; медиумический",
 "src": [
@@ -245342,7 +245342,7 @@
 "root": "медпункт",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "медпункт",
 "src": [
@@ -245646,7 +245646,7 @@
 "root": "мезозой",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "мезозойский",
 "src": [
@@ -246418,7 +246418,7 @@
 "root": "мелиоратор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "мелиоратор",
 "src": [
@@ -246580,7 +246580,7 @@
 "root": "мельхиор",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ср. янъы кумюш",
 "src": [
@@ -246909,7 +246909,7 @@
 "root": "меморандум",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "меморандум",
 "src": [
@@ -247500,7 +247500,7 @@
 "root": "ментол",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ментол; ментоловый",
 "src": [
@@ -247512,7 +247512,7 @@
 "root": "ментор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ментор; менторский",
 "src": [
@@ -248384,7 +248384,7 @@
 "root": "меринос",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "меринос; мериносовый",
 "src": [
@@ -248779,7 +248779,7 @@
 "root": "мерхум",
 "cat": "N",
 "freq": 8,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= мерум (диал.); покойный; усопший",
 "src": [
@@ -249333,7 +249333,7 @@
 "root": "металлолом",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= демир-тезек",
 "src": [
@@ -249345,7 +249345,7 @@
 "root": "металлург",
 "cat": "N",
 "freq": 16,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= маденджи; металлург",
 "src": [
@@ -249516,7 +249516,7 @@
 "root": "метеор",
 "cat": "N",
 "freq": 7,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "метеор; метеорный",
 "src": [
@@ -249713,7 +249713,7 @@
 "root": "метод",
 "cat": "N",
 "freq": 35,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= усул; искусно; система",
 "src": [
@@ -249835,7 +249835,7 @@
 "root": "метро",
 "cat": "N",
 "freq": 12,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= метрополитен; метрополитен",
 "src": [
@@ -249847,7 +249847,7 @@
 "root": "метроном",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "метроном",
 "src": [
@@ -250075,7 +250075,7 @@
 "root": "механизатор",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "механизатор",
 "src": [
@@ -250199,7 +250199,7 @@
 "root": "меццо-сопрано",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "меццо-сопрано",
 "src": [
@@ -250617,7 +250617,7 @@
 "root": "мешхур",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= мешур (диал.); выдающийся; знаменитый",
 "src": [
@@ -251172,7 +251172,7 @@
 "root": "микроавтобус",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "микроавтобус",
 "src": [
@@ -251269,7 +251269,7 @@
 "root": "микрон",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "микрон",
 "src": [
@@ -251293,7 +251293,7 @@
 "root": "микрорайон",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "микрорайон",
 "src": [
@@ -251342,7 +251342,7 @@
 "root": "микрофон",
 "cat": "N",
 "freq": 7,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "микрофон; микрофонный",
 "src": [
@@ -251840,7 +251840,7 @@
 "root": "миллион",
 "cat": "N",
 "freq": 34,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "миллион; миллионный",
 "src": [
@@ -251852,7 +251852,7 @@
 "root": "миллион-миллион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "миллионами",
 "src": [
@@ -252682,7 +252682,7 @@
 "root": "минимум",
 "cat": "N",
 "freq": 12,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "минимум",
 "src": [
@@ -252694,7 +252694,7 @@
 "root": "министерство",
 "cat": "N",
 "freq": 12,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= назирлик; министерство",
 "src": [
@@ -252818,7 +252818,7 @@
 "root": "минор",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "минор; минорный",
 "src": [
@@ -252856,7 +252856,7 @@
 "root": "минус",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "минус; минусовый",
 "src": [
@@ -253486,7 +253486,7 @@
 "root": "мисхор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -253498,7 +253498,7 @@
 "root": "мисхорлу",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -253900,7 +253900,7 @@
 "root": "модерато",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "модерато",
 "src": [
@@ -253912,7 +253912,7 @@
 "root": "модератор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "модератор",
 "src": [
@@ -254500,7 +254500,7 @@
 "root": "монисто",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "монисто",
 "src": [
@@ -254512,7 +254512,7 @@
 "root": "монитор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "монитор",
 "src": [
@@ -254632,7 +254632,7 @@
 "root": "монолог",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "монолог",
 "src": [
@@ -255075,7 +255075,7 @@
 "root": "морку",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -255349,7 +255349,7 @@
 "root": "москов",
 "cat": "N",
 "freq": 9,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "русский (устар.); москвитянин (устар.)",
 "src": [
@@ -257271,7 +257271,7 @@
 "root": "мукруз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= мыкърыз (диал.); большой любитель че го -л",
 "src": [
@@ -258051,7 +258051,7 @@
 "root": "мумкун",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= мумкюн (диал.); можно; вероятно",
 "src": [
@@ -259808,7 +259808,7 @@
 "root": "мускул",
 "cat": "N",
 "freq": 50,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "мышца",
 "src": [
@@ -259844,7 +259844,7 @@
 "root": "мускус",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= миск; мускус",
 "src": [
@@ -261653,7 +261653,7 @@
 "root": "мушку",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= мис2 (диал.)",
 "src": [
@@ -264818,7 +264818,7 @@
 "root": "накладной",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "русизм накладная",
 "src": [
@@ -265579,7 +265579,7 @@
 "root": "налог",
 "cat": "N",
 "freq": 15,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= берги; налог; сбор",
 "src": [
@@ -266156,7 +266156,7 @@
 "root": "нанкёрлукъ",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "неблагодарность",
 "src": [
@@ -266216,7 +266216,7 @@
 "root": "наполеон",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "наполеон (сорт крымских яблок); наполеон (торт)",
 "src": [
@@ -266474,7 +266474,7 @@
 "root": "наркоз",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "наркоз",
 "src": [
@@ -267140,7 +267140,7 @@
 "root": "натюрморт",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "натюрморт; натюрмортный",
 "src": [
@@ -267152,7 +267152,7 @@
 "root": "наутилус",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "наутилус",
 "src": [
@@ -267994,7 +267994,7 @@
 "root": "невроз",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "невроз",
 "src": [
@@ -268006,7 +268006,7 @@
 "root": "невролог",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "невролог",
 "src": [
@@ -268054,7 +268054,7 @@
 "root": "невропатолог",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "невропатолог",
 "src": [
@@ -268623,7 +268623,7 @@
 "root": "нейлон",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "нейлон; нейлоновый",
 "src": [
@@ -268635,7 +268635,7 @@
 "root": "нейрон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "нейрон",
 "src": [
@@ -268719,7 +268719,7 @@
 "root": "нейтрино",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "нейтрино",
 "src": [
@@ -268731,7 +268731,7 @@
 "root": "нейтрон",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "нейтрон",
 "src": [
@@ -268793,7 +268793,7 @@
 "root": "некроз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "некроз; некрозный",
 "src": [
@@ -268955,7 +268955,7 @@
 "root": "немрут",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -269068,7 +269068,7 @@
 "root": "неозой",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "неозой; неозойский",
 "src": [
@@ -269116,7 +269116,7 @@
 "root": "неон",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "неон",
 "src": [
@@ -269152,7 +269152,7 @@
 "root": "нептун",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -269694,7 +269694,7 @@
 "root": "нетто",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "нетто",
 "src": [
@@ -270415,7 +270415,7 @@
 "root": "нигрол",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "нигрол",
 "src": [
@@ -271434,7 +271434,7 @@
 "root": "нитробензол",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "нитробензол",
 "src": [
@@ -272165,7 +272165,7 @@
 "root": "нокаут",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "нокаут",
 "src": [
@@ -272177,7 +272177,7 @@
 "root": "нокдаун",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "нокдаун",
 "src": [
@@ -272900,7 +272900,7 @@
 "root": "нотариус",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "нотариус",
 "src": [
@@ -273025,7 +273025,7 @@
 "root": "нуклеус",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -273037,7 +273037,7 @@
 "root": "нуклон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "нуклон",
 "src": [
@@ -274267,7 +274267,7 @@
 "root": "обертон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "обертон",
 "src": [
@@ -274450,7 +274450,7 @@
 "root": "обтюратор",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -275938,7 +275938,7 @@
 "root": "одеколон",
 "cat": "N",
 "freq": 10,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "одеколон; одеколонный",
 "src": [
@@ -276205,7 +276205,7 @@
 "root": "одонтолог",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "одонтолог",
 "src": [
@@ -278120,7 +278120,7 @@
 "root": "ойукъ-чукъур",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "изрытый; весь в колдобинах",
 "src": [
@@ -278639,7 +278639,7 @@
 "root": "окорок",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "окорок; окороковый",
 "src": [
@@ -278712,7 +278712,7 @@
 "root": "оксур",
 "cat": "V",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кашлять",
 "src": [
@@ -282262,7 +282262,7 @@
 "root": "омнибус",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "омнибус; омнибусный",
 "src": [
@@ -282937,7 +282937,7 @@
 "root": "онколог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "онколог",
 "src": [
@@ -283848,7 +283848,7 @@
 "root": "оператор",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "оператор",
 "src": [
@@ -283884,7 +283884,7 @@
 "root": "опиум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= афъён",
 "src": [
@@ -284390,7 +284390,7 @@
 "root": "опук",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "опоек; название горы в Крыму; опойка (кожа молодого телёнка)",
 "src": [
@@ -285211,7 +285211,7 @@
 "root": "ординатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ординатор",
 "src": [
@@ -285631,7 +285631,7 @@
 "root": "орнитолог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "орнитолог",
 "src": [
@@ -285959,7 +285959,7 @@
 "root": "ортодокс",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ортодокс",
 "src": [
@@ -287620,7 +287620,7 @@
 "root": "остеолог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "остеолог",
 "src": [
@@ -287656,7 +287656,7 @@
 "root": "остеосклероз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "остеосклероз",
 "src": [
@@ -287728,7 +287728,7 @@
 "root": "осциллоскоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "осциллоскоп",
 "src": [
@@ -287740,7 +287740,7 @@
 "root": "осциллятор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "осциллятор",
 "src": [
@@ -289320,7 +289320,7 @@
 "root": "официоз",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "официоз; официозный",
 "src": [
@@ -289453,7 +289453,7 @@
 "root": "офтальмолог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "офтальмолог",
 "src": [
@@ -289501,7 +289501,7 @@
 "root": "офтальмоскоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "офтальмоскоп",
 "src": [
@@ -289692,7 +289692,7 @@
 "root": "очко",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "очко (значок на игральной карте, обозначающий её значение, достоинство в игре); очко (узкое отверстие в чём-л.); очко",
 "src": [
@@ -290233,7 +290233,7 @@
 "root": "павильон",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "павильон",
 "src": [
@@ -290308,7 +290308,7 @@
 "root": "пагон",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "погон",
 "src": [
@@ -291113,7 +291113,7 @@
 "root": "палеозой",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "палеозойский",
 "src": [
@@ -291137,7 +291137,7 @@
 "root": "палеонтолог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "палеонтолог",
 "src": [
@@ -291234,7 +291234,7 @@
 "root": "пальто",
 "cat": "N",
 "freq": 63,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "пальто",
 "src": [
@@ -291648,7 +291648,7 @@
 "root": "паноптикум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "паноптикум",
 "src": [
@@ -291672,7 +291672,7 @@
 "root": "пансион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "пансион",
 "src": [
@@ -291696,7 +291696,7 @@
 "root": "пантеон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "пантеон",
 "src": [
@@ -291935,7 +291935,7 @@
 "root": "папирос",
 "cat": "N",
 "freq": 16,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "папироса",
 "src": [
@@ -291947,7 +291947,7 @@
 "root": "папирус",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "папирус",
 "src": [
@@ -292198,7 +292198,7 @@
 "root": "парадокс",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "парадокс",
 "src": [
@@ -293941,7 +293941,7 @@
 "root": "пата-гут",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -293990,7 +293990,7 @@
 "root": "патагут",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= пата-гут",
 "src": [
@@ -294064,7 +294064,7 @@
 "root": "патефон",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "патефон",
 "src": [
@@ -294442,7 +294442,7 @@
 "root": "патолог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "патолог",
 "src": [
@@ -295006,7 +295006,7 @@
 "root": "педагог",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "педагог",
 "src": [
@@ -295116,7 +295116,7 @@
 "root": "педро",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "педро (один из лучших лечебных сортов винограда)",
 "src": [
@@ -297832,7 +297832,7 @@
 "root": "печулкъум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -298482,7 +298482,7 @@
 "root": "пилот",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "пилот",
 "src": [
@@ -298784,7 +298784,7 @@
 "root": "пипок",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "удод (диал.)",
 "src": [
@@ -299511,7 +299511,7 @@
 "root": "питон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "питон",
 "src": [
@@ -300482,7 +300482,7 @@
 "root": "планктон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "планктон; планктонный; планктонний",
 "src": [
@@ -300930,7 +300930,7 @@
 "root": "пленум",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "пленум",
 "src": [
@@ -300942,7 +300942,7 @@
 "root": "плинтус",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "плинтус",
 "src": [
@@ -301211,7 +301211,7 @@
 "root": "пневмококк",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "пневмококк",
 "src": [
@@ -301247,7 +301247,7 @@
 "root": "повидло",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= мейва эзмеси",
 "src": [
@@ -301500,7 +301500,7 @@
 "root": "полиглот",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "полиглот",
 "src": [
@@ -301512,7 +301512,7 @@
 "root": "полигон",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "полигон",
 "src": [
@@ -301584,7 +301584,7 @@
 "root": "полиморф",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -301620,7 +301620,7 @@
 "root": "полином",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "полином",
 "src": [
@@ -301836,7 +301836,7 @@
 "root": "полихром",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "полихромный",
 "src": [
@@ -302223,7 +302223,7 @@
 "root": "порошок",
 "cat": "N",
 "freq": 12,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "порошок",
 "src": [
@@ -302406,7 +302406,7 @@
 "root": "порцион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "порционный",
 "src": [
@@ -302558,7 +302558,7 @@
 "root": "постскриптум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "постскриптум",
 "src": [
@@ -302582,7 +302582,7 @@
 "root": "постфактум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "постфактум",
 "src": [
@@ -303067,7 +303067,7 @@
 "root": "президиум",
 "cat": "N",
 "freq": 14,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "президиум",
 "src": [
@@ -303175,7 +303175,7 @@
 "root": "препаратор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "препаратор",
 "src": [
@@ -303475,7 +303475,7 @@
 "root": "прибор",
 "cat": "N",
 "freq": 8,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= алет; инструмент; прибор",
 "src": [
@@ -303622,7 +303622,7 @@
 "root": "примус",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "примус (устар.); примусный (устар.); примусний (устар.)",
 "src": [
@@ -303865,7 +303865,7 @@
 "root": "провизор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "провизор; провизорный; провизорский",
 "src": [
@@ -303925,7 +303925,7 @@
 "root": "провокатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= провокацияджы; провокатор; провокаторский",
 "src": [
@@ -303961,7 +303961,7 @@
 "root": "провокацион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "провокационный",
 "src": [
@@ -303973,7 +303973,7 @@
 "root": "прогноз",
 "cat": "N",
 "freq": 9,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "прогноз",
 "src": [
@@ -304046,7 +304046,7 @@
 "root": "прожектор",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "прожектор; прожекторный; прожекторний",
 "src": [
@@ -304070,7 +304070,7 @@
 "root": "пройекцион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "проекционный",
 "src": [
@@ -304106,7 +304106,7 @@
 "root": "прокурор",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "прокурор; прокурорский; прокурорський",
 "src": [
@@ -304286,7 +304286,7 @@
 "root": "проректор",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "проректор",
 "src": [
@@ -304394,7 +304394,7 @@
 "root": "протектор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "протектор (государство, осуществляющее протекторат); протектор (утолщённая часть наружной повехности покрышки пневматической шины)",
 "src": [
@@ -304430,7 +304430,7 @@
 "root": "протекцион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "протекционный; протекционистский",
 "src": [
@@ -304527,7 +304527,7 @@
 "root": "протококк",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "протококк",
 "src": [
@@ -304539,7 +304539,7 @@
 "root": "протокол",
 "cat": "N",
 "freq": 14,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -304901,7 +304901,7 @@
 "root": "психоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "психоз",
 "src": [
@@ -304913,7 +304913,7 @@
 "root": "психолог",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "психолог",
 "src": [
@@ -304949,7 +304949,7 @@
 "root": "психоневроз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "психоневроз",
 "src": [
@@ -304973,7 +304973,7 @@
 "root": "психоневропатолог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "психоневропатолог",
 "src": [
@@ -305045,7 +305045,7 @@
 "root": "психопатолог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "психопатолог",
 "src": [
@@ -305699,7 +305699,7 @@
 "root": "пульверизатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= пускюрткич",
 "src": [
@@ -305892,7 +305892,7 @@
 "root": "пунктуацион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "пунктуационный",
 "src": [
@@ -306039,7 +306039,7 @@
 "root": "пурку",
 "cat": "V",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "прыскать (водой изо рта) (диал.)",
 "src": [
@@ -309061,7 +309061,7 @@
 "root": "рагу",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "рагу",
 "src": [
@@ -309299,7 +309299,7 @@
 "root": "радиатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "радиатор",
 "src": [
@@ -309397,7 +309397,7 @@
 "root": "радио",
 "cat": "N",
 "freq": 46,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "радио",
 "src": [
@@ -309553,7 +309553,7 @@
 "root": "радиопеленгатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "радиопеленгатор",
 "src": [
@@ -309901,7 +309901,7 @@
 "root": "ракурс",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ракурс",
 "src": [
@@ -310744,7 +310744,7 @@
 "root": "рацион",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -310756,7 +310756,7 @@
 "root": "рационализатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= рационаллештириджи",
 "src": [
@@ -310925,7 +310925,7 @@
 "root": "реактор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "реактор",
 "src": [
@@ -310949,7 +310949,7 @@
 "root": "реакцион",
 "cat": "N",
 "freq": 11,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "реакционный",
 "src": [
@@ -311143,7 +311143,7 @@
 "root": "ребус",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ребус",
 "src": [
@@ -311326,7 +311326,7 @@
 "root": "ревизор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= муфеттиш; ревизор; инспектор",
 "src": [
@@ -311470,7 +311470,7 @@
 "root": "регистратор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "регистратор",
 "src": [
@@ -311614,7 +311614,7 @@
 "root": "регулятор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "регулятор",
 "src": [
@@ -311676,7 +311676,7 @@
 "root": "редактор",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= муаррир; писатель (устар.); редактор",
 "src": [
@@ -311762,7 +311762,7 @@
 "root": "редуктор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "редуктор",
 "src": [
@@ -312160,7 +312160,7 @@
 "root": "резонатор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "резонатор",
 "src": [
@@ -312384,7 +312384,7 @@
 "root": "рекорд",
 "cat": "N",
 "freq": 10,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "рекорд; рекордный; рекордний",
 "src": [
@@ -312420,7 +312420,7 @@
 "root": "рекреацион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "рекреационный",
 "src": [
@@ -312432,7 +312432,7 @@
 "root": "ректор",
 "cat": "N",
 "freq": 19,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ректор; ректорский; ректорський",
 "src": [
@@ -312852,7 +312852,7 @@
 "root": "ренклод",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= ренгалот; ренклот (сорт крымских слив)",
 "src": [
@@ -312997,7 +312997,7 @@
 "root": "рентгенолог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "рентгенолог",
 "src": [
@@ -313033,7 +313033,7 @@
 "root": "репетитор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "репетитор; репетиторский; репетиторський",
 "src": [
@@ -313141,7 +313141,7 @@
 "root": "репродуктор",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -313435,7 +313435,7 @@
 "root": "ресмус",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ресмус",
 "src": [
@@ -313447,7 +313447,7 @@
 "root": "респиратор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "респиратор",
 "src": [
@@ -313509,7 +313509,7 @@
 "root": "рессор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "рессора",
 "src": [
@@ -313594,7 +313594,7 @@
 "root": "ресурс",
 "cat": "N",
 "freq": 20,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ресурс; ресурсный; ресурсний",
 "src": [
@@ -313618,7 +313618,7 @@
 "root": "ретранслятор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ретранслятор",
 "src": [
@@ -313679,7 +313679,7 @@
 "root": "референдум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "референдум",
 "src": [
@@ -313729,7 +313729,7 @@
 "root": "рефлектор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "рефлектор; рефлекторный",
 "src": [
@@ -314186,7 +314186,7 @@
 "root": "рододендрон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "рододендрон",
 "src": [
@@ -314247,7 +314247,7 @@
 "root": "рококо",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "рококо",
 "src": [
@@ -317654,7 +317654,7 @@
 "root": "саго",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "саго",
 "src": [
@@ -320761,7 +320761,7 @@
 "root": "саксофон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "саксофон; саксофонный; саксофонний",
 "src": [
@@ -323481,7 +323481,7 @@
 "root": "сальдо",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сальдо",
 "src": [
@@ -323518,7 +323518,7 @@
 "root": "сальто",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сальто",
 "src": [
@@ -323820,7 +323820,7 @@
 "root": "самогон",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -329970,7 +329970,7 @@
 "root": "светофор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= учьфенер; светофор; светофорный",
 "src": [
@@ -332127,7 +332127,7 @@
 "root": "секатор",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= багъ макъасы",
 "src": [
@@ -332618,7 +332618,7 @@
 "root": "секстильон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "секстильон",
 "src": [
@@ -332654,7 +332654,7 @@
 "root": "сектор",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -332715,7 +332715,7 @@
 "root": "селектор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "селектор; селекторный; селекторний",
 "src": [
@@ -333344,7 +333344,7 @@
 "root": "семафор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "семафор; семафорный",
 "src": [
@@ -333659,7 +333659,7 @@
 "root": "семург",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "священная птица; приносящая счастье тому; на кого упадёт её тень",
 "src": [
@@ -333709,7 +333709,7 @@
 "root": "сенатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сенатор; сенаторский; сенаторський",
 "src": [
@@ -334034,7 +334034,7 @@
 "root": "сенсор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сенсорный",
 "src": [
@@ -334107,7 +334107,7 @@
 "root": "сеньор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сеньор",
 "src": [
@@ -334169,7 +334169,7 @@
 "root": "сепаратор",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -334651,7 +334651,7 @@
 "root": "септаккорд",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "септаккорд",
 "src": [
@@ -336128,7 +336128,7 @@
 "root": "сеси-пусу",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -337498,7 +337498,7 @@
 "root": "сийарув",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -338008,7 +338008,7 @@
 "root": "сийрукъ",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -339109,7 +339109,7 @@
 "root": "силя-савут",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "оружие и боеприпасы",
 "src": [
@@ -339390,7 +339390,7 @@
 "root": "силяхшор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= силяшор (диал.); стрелок; мушкетёр",
 "src": [
@@ -339465,7 +339465,7 @@
 "root": "симбиоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "симбиоз",
 "src": [
@@ -339477,7 +339477,7 @@
 "root": "символ",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "символ",
 "src": [
@@ -339562,7 +339562,7 @@
 "root": "симптом",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "симптом",
 "src": [
@@ -339895,7 +339895,7 @@
 "root": "синус",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "синус",
 "src": [
@@ -339931,7 +339931,7 @@
 "root": "синхрон",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "синхронный",
 "src": [
@@ -339943,7 +339943,7 @@
 "root": "синхронизатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "синхронизатор",
 "src": [
@@ -340078,7 +340078,7 @@
 "root": "синъиравуч",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= сынъаравуч (диал.)",
 "src": [
@@ -340858,7 +340858,7 @@
 "root": "сироп",
 "cat": "N",
 "freq": 12,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сироп; сиропный; сиропний",
 "src": [
@@ -340969,7 +340969,7 @@
 "root": "системалаштырув",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -341065,7 +341065,7 @@
 "root": "ситро",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ситро",
 "src": [
@@ -341101,7 +341101,7 @@
 "root": "сифон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сифон; сифонный; сифонний",
 "src": [
@@ -341396,7 +341396,7 @@
 "root": "скерцо",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "скерцо",
 "src": [
@@ -341457,7 +341457,7 @@
 "root": "склероз",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "склероз",
 "src": [
@@ -341493,7 +341493,7 @@
 "root": "сколиоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сколиоз",
 "src": [
@@ -341529,7 +341529,7 @@
 "root": "скульптор",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= эйкельтраш; ваятель; скульптор",
 "src": [
@@ -344431,7 +344431,7 @@
 "root": "сольфеджио",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сольфеджио",
 "src": [
@@ -344493,7 +344493,7 @@
 "root": "сомбреро",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сомбреро",
 "src": [
@@ -344876,7 +344876,7 @@
 "root": "сонъгур",
 "cat": "V",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сморкаться (диал.)",
 "src": [
@@ -345655,7 +345655,7 @@
 "root": "сорго",
 "cat": "N",
 "freq": 7,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= хинд тарысы",
 "src": [
@@ -346088,7 +346088,7 @@
 "root": "социолог",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= ичтимаиятчы; социолог",
 "src": [
@@ -346233,7 +346233,7 @@
 "root": "спектроскоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "спектроскоп",
 "src": [
@@ -346606,7 +346606,7 @@
 "root": "стабилизатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "стабилизатор; стабилизаторный",
 "src": [
@@ -346752,7 +346752,7 @@
 "root": "стадион",
 "cat": "N",
 "freq": 11,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "стадион",
 "src": [
@@ -346849,7 +346849,7 @@
 "root": "стаккато",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "стаккато",
 "src": [
@@ -347033,7 +347033,7 @@
 "root": "статус-кво",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "статус-кво",
 "src": [
@@ -347045,7 +347045,7 @@
 "root": "стафилококк",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "стафилококк; стафилококковый",
 "src": [
@@ -347166,7 +347166,7 @@
 "root": "стеноз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "стеноз; стенозный; стенозний",
 "src": [
@@ -347214,7 +347214,7 @@
 "root": "стереоскоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "стереоскоп",
 "src": [
@@ -347250,7 +347250,7 @@
 "root": "стерилизатор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "стерилизатор",
 "src": [
@@ -347310,7 +347310,7 @@
 "root": "стимул",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "стимул",
 "src": [
@@ -347394,7 +347394,7 @@
 "root": "стирол",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "стирол",
 "src": [
@@ -347479,7 +347479,7 @@
 "root": "стоматоскоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "стоматоскоп",
 "src": [
@@ -347503,7 +347503,7 @@
 "root": "страдивариус",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "страдивариус",
 "src": [
@@ -347575,7 +347575,7 @@
 "root": "стрептококк",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "стрептококк; стрептококковый",
 "src": [
@@ -347611,7 +347611,7 @@
 "root": "стробоскоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "стробоскоп",
 "src": [
@@ -350672,7 +350672,7 @@
 "root": "сургуч",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= муир муму",
 "src": [
@@ -357530,7 +357530,7 @@
 "root": "сырт-куньдогъуш",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "северо-восток",
 "src": [
@@ -360118,7 +360118,7 @@
 "root": "сюнъгур",
 "cat": "V",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "сморкаться (диал.)",
 "src": [
@@ -361198,7 +361198,7 @@
 "root": "сюслю-пуллу",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -366392,7 +366392,7 @@
 "root": "таксофон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "таксофон",
 "src": [
@@ -366464,7 +366464,7 @@
 "root": "таку",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -370368,7 +370368,7 @@
 "root": "танго",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "танго",
 "src": [
@@ -370441,7 +370441,7 @@
 "root": "танкодром",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "танкодром",
 "src": [
@@ -375466,7 +375466,7 @@
 "root": "таук",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -376834,7 +376834,7 @@
 "root": "театро",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= театр (устар.); театр; театральный",
 "src": [
@@ -378177,7 +378177,7 @@
 "root": "теджвут",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= теджвит (диал.); правила чтения Корана; выразительное чтение",
 "src": [
@@ -379951,7 +379951,7 @@
 "root": "телескоп",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "телескоп; телескопный; телескопний",
 "src": [
@@ -380026,7 +380026,7 @@
 "root": "телефон",
 "cat": "N",
 "freq": 131,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "телефон; телефонный; телефонний",
 "src": [
@@ -380112,7 +380112,7 @@
 "root": "телли-пуллу",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "расфуфыренный; разнаряженный",
 "src": [
@@ -380136,7 +380136,7 @@
 "root": "теллур",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "теллур",
 "src": [
@@ -380273,7 +380273,7 @@
 "root": "тельбов",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "вожжи (диал.)",
 "src": [
@@ -381276,7 +381276,7 @@
 "root": "темесук",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "документ (диал.)",
 "src": [
@@ -381770,7 +381770,7 @@
 "root": "темир-кок",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "металлического цвета (диал.)",
 "src": [
@@ -382929,7 +382929,7 @@
 "root": "тенор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "тенор; теноровый; теноровий",
 "src": [
@@ -383434,7 +383434,7 @@
 "root": "теолог",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= иляхиет алими",
 "src": [
@@ -383755,7 +383755,7 @@
 "root": "тепловоз",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= локомотив",
 "src": [
@@ -384322,7 +384322,7 @@
 "root": "терариум",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -385556,7 +385556,7 @@
 "root": "термос",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "термос",
 "src": [
@@ -385712,7 +385712,7 @@
 "root": "террор",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "террор; террористический; терористичний",
 "src": [
@@ -386101,7 +386101,7 @@
 "root": "тесадуф",
 "cat": "N",
 "freq": 7,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= тесадюф; случай; случайность",
 "src": [
@@ -387152,7 +387152,7 @@
 "root": "техникум",
 "cat": "N",
 "freq": 8,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "техникум",
 "src": [
@@ -387164,7 +387164,7 @@
 "root": "технолог",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "технолог",
 "src": [
@@ -390532,7 +390532,7 @@
 "root": "тимол",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "тимол",
 "src": [
@@ -393410,7 +393410,7 @@
 "root": "токсикоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "токсикоз",
 "src": [
@@ -393422,7 +393422,7 @@
 "root": "токсиколог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "токсиколог",
 "src": [
@@ -397724,7 +397724,7 @@
 "root": "тореадор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "тореадор; тореадорский; тореадорський",
 "src": [
@@ -398900,7 +398900,7 @@
 "root": "травматолог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "травматолог",
 "src": [
@@ -398984,7 +398984,7 @@
 "root": "трактор",
 "cat": "N",
 "freq": 23,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "трактор; тракторный; тракторний",
 "src": [
@@ -399406,7 +399406,7 @@
 "root": "тревуч",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "подпора (диал.)",
 "src": [
@@ -399455,7 +399455,7 @@
 "root": "тремоло",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "тремоло",
 "src": [
@@ -399587,7 +399587,7 @@
 "root": "трико",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "трико; триковый; триковий",
 "src": [
@@ -399611,7 +399611,7 @@
 "root": "триллион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "триллион",
 "src": [
@@ -399635,7 +399635,7 @@
 "root": "трио",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "трио",
 "src": [
@@ -399683,7 +399683,7 @@
 "root": "тритон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "тритон",
 "src": [
@@ -399731,7 +399731,7 @@
 "root": "троллейбус",
 "cat": "N",
 "freq": 19,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "троллейбус; троллейбусный",
 "src": [
@@ -399971,7 +399971,7 @@
 "root": "трюмо",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "трюмо",
 "src": [
@@ -401762,7 +401762,7 @@
 "root": "турбогенератор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "турбогенератор; турбогенераторный; турбогенераторний",
 "src": [
@@ -402272,7 +402272,7 @@
 "root": "туртмич-топ",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "детская игра с мячом",
 "src": [
@@ -410236,7 +410236,7 @@
 "root": "тюку",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -415706,7 +415706,7 @@
 "root": "углевод",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= карбон гидраты",
 "src": [
@@ -415718,7 +415718,7 @@
 "root": "углеводород",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= гидрокарбон",
 "src": [
@@ -415742,7 +415742,7 @@
 "root": "углерод",
 "cat": "N",
 "freq": 10,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= карбон; углерод",
 "src": [
@@ -415828,7 +415828,7 @@
 "root": "уджкоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -420870,7 +420870,7 @@
 "root": "ультиматум",
 "cat": "N",
 "freq": 8,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -420882,7 +420882,7 @@
 "root": "ультрадавуш",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ультразвук; ультразвуковой",
 "src": [
@@ -420930,7 +420930,7 @@
 "root": "ультрамор",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ультрафиолетовый",
 "src": [
@@ -421775,7 +421775,7 @@
 "root": "унисон",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "унисон",
 "src": [
@@ -423369,7 +423369,7 @@
 "root": "уролог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "уролог",
 "src": [
@@ -427577,7 +427577,7 @@
 "root": "учкур",
 "cat": "V",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "чихать (диал.)",
 "src": [
@@ -428948,7 +428948,7 @@
 "root": "фагот",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фагот (муз. инструмент); фаготный; фаготний",
 "src": [
@@ -428984,7 +428984,7 @@
 "root": "фагоцитоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фагоцитоз",
 "src": [
@@ -429473,7 +429473,7 @@
 "root": "фактор",
 "cat": "N",
 "freq": 12,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фактор",
 "src": [
@@ -429800,7 +429800,7 @@
 "root": "фальсификатор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фальсификатор",
 "src": [
@@ -430599,7 +430599,7 @@
 "root": "фармаколог",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фармаколог",
 "src": [
@@ -430659,7 +430659,7 @@
 "root": "фаромаколог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фармаколог",
 "src": [
@@ -431492,7 +431492,7 @@
 "root": "фейлесуф",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= фельсефеджи; философ; преподаватель философии",
 "src": [
@@ -431516,7 +431516,7 @@
 "root": "фелейсуф",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= фельсефеджи; философ; преподаватель философии",
 "src": [
@@ -431601,7 +431601,7 @@
 "root": "фельйетон",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фельетон; фельетонный",
 "src": [
@@ -432052,7 +432052,7 @@
 "root": "фенеркъурту",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фонарщик",
 "src": [
@@ -432842,7 +432842,7 @@
 "root": "фестон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фестон; фестонный; фестонний",
 "src": [
@@ -433454,7 +433454,7 @@
 "root": "физиолог",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "физиолог",
 "src": [
@@ -433600,7 +433600,7 @@
 "root": "фийатландырув",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -433849,7 +433849,7 @@
 "root": "фикус",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фикус",
 "src": [
@@ -433861,7 +433861,7 @@
 "root": "филантроп",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "филантроп",
 "src": [
@@ -434006,7 +434006,7 @@
 "root": "филолог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "филолог",
 "src": [
@@ -434189,7 +434189,7 @@
 "root": "фиорд",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фиорд",
 "src": [
@@ -434201,7 +434201,7 @@
 "root": "фиравун",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фараон (титул древнеегипетских царей)",
 "src": [
@@ -434602,7 +434602,7 @@
 "root": "фламинго",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фламинго",
 "src": [
@@ -434807,7 +434807,7 @@
 "root": "фокстрот",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фокстрот",
 "src": [
@@ -434819,7 +434819,7 @@
 "root": "фольклор",
 "cat": "N",
 "freq": 55,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фольклор",
 "src": [
@@ -435077,7 +435077,7 @@
 "root": "фортепиано",
 "cat": "N",
 "freq": 6,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фортепиано; фортепианный",
 "src": [
@@ -435089,7 +435089,7 @@
 "root": "фортиссимо",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фортиссимо",
 "src": [
@@ -435101,7 +435101,7 @@
 "root": "фортификатор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= истихкаджы",
 "src": [
@@ -435575,7 +435575,7 @@
 "root": "фуганок",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фуганок (длинный столярный рубанок)",
 "src": [
@@ -435879,7 +435879,7 @@
 "root": "фургон",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "фургон",
 "src": [
@@ -440288,7 +440288,7 @@
 "root": "халцедон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "халцедон; халцедоновый; халцедоновий",
 "src": [
@@ -440461,7 +440461,7 @@
 "root": "хамелеон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "хамелеон",
 "src": [
@@ -441473,7 +441473,7 @@
 "root": "харгур",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "шум; крики; суматоха",
 "src": [
@@ -443280,7 +443280,7 @@
 "root": "хезун",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= хюзюн",
 "src": [
@@ -443970,7 +443970,7 @@
 "root": "хирург",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= джеррах; хирург; хирургический",
 "src": [
@@ -445098,7 +445098,7 @@
 "root": "хот-дог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "хот-дог",
 "src": [
@@ -447763,7 +447763,7 @@
 "root": "цейлон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -447775,7 +447775,7 @@
 "root": "цейтнот",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "цейтнот",
 "src": [
@@ -447991,7 +447991,7 @@
 "root": "цензор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "цензор; цензорский; цензорський",
 "src": [
@@ -448063,7 +448063,7 @@
 "root": "центурион",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "центурион",
 "src": [
@@ -448135,7 +448135,7 @@
 "root": "цианоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "цианоз",
 "src": [
@@ -448207,7 +448207,7 @@
 "root": "циклон",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "циклон",
 "src": [
@@ -448231,7 +448231,7 @@
 "root": "циклоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "циклоп; циклопический",
 "src": [
@@ -448243,7 +448243,7 @@
 "root": "циклотрон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "циклотрон",
 "src": [
@@ -448351,7 +448351,7 @@
 "root": "цирроз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "цирроз",
 "src": [
@@ -448387,7 +448387,7 @@
 "root": "цистоскоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "цистоскоп",
 "src": [
@@ -448435,7 +448435,7 @@
 "root": "цитрус",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "цитрус; цитрусовый; цитрусовий",
 "src": [
@@ -450717,7 +450717,7 @@
 "root": "чакур",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= чукъур (диал.); яма; глубокий (диал.)",
 "src": [
@@ -450729,7 +450729,7 @@
 "root": "чакуч",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "молоток",
 "src": [
@@ -450741,7 +450741,7 @@
 "root": "чакуш",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "клюв (диал.)",
 "src": [
@@ -455298,7 +455298,7 @@
 "root": "чарльстон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "чарльстон (танец)",
 "src": [
@@ -456295,7 +456295,7 @@
 "root": "чатлаук",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "лещина (диал.); лесной орех (диал.); фундук (диал.)",
 "src": [
@@ -456834,7 +456834,7 @@
 "root": "чевермаух",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "ломонос (диал.)",
 "src": [
@@ -459288,7 +459288,7 @@
 "root": "чемпион",
 "cat": "N",
 "freq": 19,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "чемпион; чемпионський",
 "src": [
@@ -459913,7 +459913,7 @@
 "root": "черол",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "чепрак (диал.); накидка (диал.)",
 "src": [
@@ -464309,7 +464309,7 @@
 "root": "чокур",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "Озенбашск. диал. см. чёкюр (диал.)",
 "src": [
@@ -464322,7 +464322,7 @@
 "root": "чокурлу",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "Озенбашск. диал. см. чёкюрли (диал.)",
 "src": [
@@ -467106,7 +467106,7 @@
 "root": "чунку",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "цинк (диал.)",
 "src": [
@@ -478967,7 +478967,7 @@
 "root": "шиньйон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "шиньон",
 "src": [
@@ -479272,7 +479272,7 @@
 "root": "шифон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "шифон; шифоновый; шифоновий",
 "src": [
@@ -479434,7 +479434,7 @@
 "root": "шишип-кок",
 "cat": "V",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "очень (сильно) поправиться",
 "src": [
@@ -479645,7 +479645,7 @@
 "root": "шлагбаум",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "шлагбаум",
 "src": [
@@ -483052,7 +483052,7 @@
 "root": "щёлок",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= куль суву",
 "src": [
@@ -485812,7 +485812,7 @@
 "root": "эбру",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "роспись под мрамор; роспись под бровь",
 "src": [
@@ -487603,7 +487603,7 @@
 "root": "эгъу-эгъу",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -488222,7 +488222,7 @@
 "root": "эджуч-меджуч",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -489144,7 +489144,7 @@
 "root": "эзип-ёгъур",
 "cat": "V",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "раздавить; изнурять (работой); талдычить",
 "src": [
@@ -491049,7 +491049,7 @@
 "root": "экскаватор",
 "cat": "N",
 "freq": 5,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "экскаватор",
 "src": [
@@ -491157,7 +491157,7 @@
 "root": "экспедитор",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "экспедитор",
 "src": [
@@ -491242,7 +491242,7 @@
 "root": "экспорт",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "экспорт; экспортный; експортний",
 "src": [
@@ -491302,7 +491302,7 @@
 "root": "экспромт",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "экспромт",
 "src": [
@@ -491696,7 +491696,7 @@
 "root": "элеватор",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "элеватор",
 "src": [
@@ -491879,7 +491879,7 @@
 "root": "электричество",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -491903,7 +491903,7 @@
 "root": "электровоз",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "электровоз",
 "src": [
@@ -491915,7 +491915,7 @@
 "root": "электрод",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "электрод; электродный; електродний",
 "src": [
@@ -492121,7 +492121,7 @@
 "root": "электромотор",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "электромотор",
 "src": [
@@ -492133,7 +492133,7 @@
 "root": "электрон",
 "cat": "N",
 "freq": 8,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "электрон; электронный; електронний",
 "src": [
@@ -492688,7 +492688,7 @@
 "root": "эль-къол",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= эль-аякъ; конечности",
 "src": [
@@ -493502,7 +493502,7 @@
 "root": "эмбарго",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эмбарго",
 "src": [
@@ -493538,7 +493538,7 @@
 "root": "эмбрион",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эмбрион",
 "src": [
@@ -495076,7 +495076,7 @@
 "root": "эндокринолог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эндокринолог",
 "src": [
@@ -495100,7 +495100,7 @@
 "root": "эндоскоп",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эндоскоп",
 "src": [
@@ -495482,7 +495482,7 @@
 "root": "энтомолог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "энтомолог",
 "src": [
@@ -495705,7 +495705,7 @@
 "root": "эозой",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эозойский",
 "src": [
@@ -495805,7 +495805,7 @@
 "root": "эпидемиолог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эпидемиолог",
 "src": [
@@ -495853,7 +495853,7 @@
 "root": "эпидиаскоп",
 "cat": "N",
 "freq": 2,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эпидиаскоп",
 "src": [
@@ -495926,7 +495926,7 @@
 "root": "эпилог",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эпилог",
 "src": [
@@ -496498,7 +496498,7 @@
 "root": "эрзурум",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -497443,7 +497443,7 @@
 "root": "эс-ус",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "разг.: эси-усу кетмек умориться; изнемогать от усталости (от какой-л. работы); эсим-усум кетти я сильно устал (уморился)",
 "src": [
@@ -498248,7 +498248,7 @@
 "root": "эси-усу",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -498349,7 +498349,7 @@
 "root": "эскадрон",
 "cat": "N",
 "freq": 3,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эскадрон; эскадронный; ескадронний",
 "src": [
@@ -498361,7 +498361,7 @@
 "root": "эскалатор",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эскалатор; эскалаторный",
 "src": [
@@ -498615,7 +498615,7 @@
 "root": "эскорт",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эскорт; эскортный",
 "src": [
@@ -499043,7 +499043,7 @@
 "root": "эсперанто",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эсперанто",
 "src": [
@@ -499339,7 +499339,7 @@
 "root": "эталон",
 "cat": "N",
 "freq": 1,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": null,
 "src": [
@@ -499574,7 +499574,7 @@
 "root": "этимолог",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "этимолог",
 "src": [
@@ -499770,7 +499770,7 @@
 "root": "этногрф",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "этнограф",
 "src": [
@@ -500337,7 +500337,7 @@
 "root": "эхинококк",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эхинококк",
 "src": [
@@ -500488,7 +500488,7 @@
 "root": "эш-дост",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "= дост-эш; друзья; знакомые",
 "src": [
@@ -500641,7 +500641,7 @@
 "root": "эшелон",
 "cat": "N",
 "freq": 4,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эшелон",
 "src": [
@@ -500653,7 +500653,7 @@
 "root": "эшелон-эшелон",
 "cat": "N",
 "freq": 0,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "эшелон за эшелоном; эшелонами",
 "src": [

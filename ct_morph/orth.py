@@ -99,7 +99,12 @@ def back_vowel(word: str) -> bool:
         if i == 0 or w[i - 1] in VOWELS or w[i - 1] in "ъь":
             return not _front_marks(w)
         return False
-    return not _front_marks(w)  # о, у
+    # о, у. В исконных словах ö бывает только в первом слоге: «о» дальше (бутерброд, телефон, завод) —
+    # заимствование, аффиксы заднего ряда; так же «у» не в первом слоге без ь после неё (ü там пишут «ю»).
+    i = w.rfind(v)
+    if sum(ch in VOWELS for ch in w[:i]) > 0 and "ь" not in w[i:]:
+        return True
+    return not _front_marks(w)
 
 
 def _front_marks(w: str) -> bool:

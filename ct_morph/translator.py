@@ -222,12 +222,15 @@ def check_kt(text: str) -> list[str]:
     hits = nonstandard(text)
     bad = [f"{w} — ненормативно, правильно: {right} ({note})" for w, right, note in hits]
     flagged = {x for w, _, _ in hits for x in w.split()}
+    # имена: с заглавной буквы не в начале предложения (Федор, Матроскин) — не ошибка, если корня нет
+    names = {m.group(1).lower() for m in re.finditer(r"(?<![.!?…]\s)(?<!^)(?<=[\s,;:«\"(—-])([А-ЯЁ][а-яёъь]+)", text)}
     for w in dict.fromkeys(kt_words(text)):
         if w.lower() in flagged:
             continue
         res = an.analyze(w, 1)
         if not res or res[0].lemma is None:
-            bad.append(f"{w} — корня нет в словаре")
+            if not any(w.lower().startswith(n[:max(3, len(n) - 3)]) for n in names):
+                bad.append(f"{w} — корня нет в словаре")
         elif any(n.startswith(("гармония", "звонкость", "без выпадения")) or "не выпадает" in n for n in res[0].notes):
             bad.append(f"{w} — {res[0].morphs}: {'; '.join(res[0].notes)}")
     return bad

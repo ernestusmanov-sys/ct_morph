@@ -70,3 +70,16 @@ def test_soft_sign_and_relative_adjective():
         a = an.analyze(w, 1)[0]
         assert (a.lemma, a.gloss) == (lemma, gloss), w
         assert not any(n.startswith("гармония") for n in a.notes), w
+
+
+def test_loanword_backness_comparative_names():
+    from ct_morph.analyzer import default
+    from ct_morph.translator import check_kt
+    an = default()
+    for w, gloss in (("бутербродны", "бутерброд-ACC"), ("телефонда", "телефон-LOC"), ("татлыракъ", "татлы-COMPAR"),
+                     ("козюмни", "козь-POSS.1SG-ACC")):
+        a = an.analyze(w, 1)[0]
+        assert a.gloss == gloss and not a.notes, w
+    bad = " ".join(check_kt("Сен ашайсынъ, Федор дайы. Мени Матроскин деп чагъыралар. Эвде дагъа бар, бир тане."))
+    assert "федор" not in bad and "матроскин" not in bad
+    assert "дагъа" in bad and "тане" in bad
