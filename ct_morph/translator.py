@@ -110,7 +110,7 @@ def kt_context(text: str) -> str:
             if a.segments and a.segments[0].gloss == "AUX":     # эди, экен: не «эмек» (труд)
                 tr = "вспом. глагол «быть»: эди — был, экен — оказывается"
             else:
-                tr = "; ".join(d["kt2ru"].get(a.lemma or "", [])[:5]) or "в словаре нет"
+                tr = "; ".join(d["kt2ru"].get(a.lemma or "", [])[:5]) or a.root_gloss or "в словаре нет"
             parts.append(f"{a.lemma or '?'} [{affixes}] — {tr}" + (f" ⚠ {'; '.join(a.notes)}" if a.notes else ""))
             if a.lemma:
                 lemmas.add(a.lemma)

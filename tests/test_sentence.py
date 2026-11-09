@@ -83,3 +83,11 @@ def test_loanword_backness_comparative_names():
     bad = " ".join(check_kt("Сен ашайсынъ, Федор дайы. Мени Матроскин деп чагъыралар. Эвде дагъа бар, бир тане."))
     assert "федор" not in bad and "матроскин" not in bad
     assert "дагъа" in bad and "тане" in bad
+
+
+def test_names():
+    from ct_morph.analyzer import default
+    an = default()
+    a = an.analyze("Айшенинъ", 1)[0]
+    assert (a.lemma, a.gloss, a.root_gloss) == ("айше", "айше-GEN", "женское имя")
+    assert an.analyze("гульлер", 1)[0].lemma == "гуль"          # имя не вытесняет слово словаря

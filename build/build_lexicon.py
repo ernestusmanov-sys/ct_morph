@@ -196,13 +196,32 @@ def main(raw: Path, ortho_dir: Path, out: Path):
     n_qt = len(entries)
     for lemma in ortho:
         add(lemma, "imla" if lemma in imla and len(ortho[lemma]) == 1 else "orthoepic")
+    # имена (архив Усеинова, data/names.tsv): только те, что не совпадают со словом словаря
+    known = {e["lemma"] for e in entries.values()}
+    n_names = 0
+    names_path = ROOT / "data" / "names.tsv"
+    if names_path.exists():
+        for line in io.open(names_path, encoding="utf-8"):
+            if line.startswith("#") or "\t" not in line:
+                continue
+            name, g = line.rstrip("\n").split("\t")
+            low = name.lower()
+            if low in known:
+                continue
+            before = len(entries)
+            add(low, "names")
+            e = entries.get((to_internal(low), "N"))
+            if e is not None and not e["gloss"]:
+                e["gloss"] = "мужское имя" if g == "m" else "женское имя"
+            n_names += len(entries) > before
+            known.add(low)
     n_soft = soft_sign_backness(entries)
 
     out.parent.mkdir(parents=True, exist_ok=True)
     data = sorted(entries.values(), key=lambda e: (e["root"], e["cat"]))
     json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     v = sum(e["cat"] == "V" for e in data)
-    print(f"орфографический словарь: {len(imla)} слов с проверенной латиницей; ряд по корпусу у слов на ь: {n_soft}")
+    print(f"орфографический словарь: {len(imla)} слов с проверенной латиницей; имён: {n_names}; ряд по корпусу у слов на ь: {n_soft}")
     print(f"корней: {len(data)} (из Qırım Tilim {n_qt}, добавили орфоэпический и орфографический {len(data) - n_qt}); "
           f"глаголов {v}; с латиницей {sum(1 for e in data if e['lemma'] in ortho and 'latin' in ortho[e['lemma']])}; "
           f"с пометкой чередования {sum(1 for e in data if e['alt'])}; с частотой {sum(1 for e in data if e['freq'])}")
