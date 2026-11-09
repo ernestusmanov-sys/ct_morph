@@ -91,3 +91,9 @@ def test_names():
     a = an.analyze("Айшенинъ", 1)[0]
     assert (a.lemma, a.gloss, a.root_gloss) == ("айше", "айше-GEN", "женское имя")
     assert an.analyze("гульлер", 1)[0].lemma == "гуль"          # имя не вытесняет слово словаря
+
+
+def test_russian_names_not_flagged():
+    from ct_morph.translator import check_kt
+    assert check_kt("Федор дайы, сенде тек бир дане бутерброд бар эдими? Москвагъа бардыкъ.") == []
+    assert any("сенъ" in b for b in check_kt("Къайдан биле сенъ?"))

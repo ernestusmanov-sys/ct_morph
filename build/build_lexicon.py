@@ -215,13 +215,34 @@ def main(raw: Path, ortho_dir: Path, out: Path):
                 e["gloss"] = "мужское имя" if g == "m" else "женское имя"
             n_names += len(entries) > before
             known.add(low)
+    # названия сёл Крыма («Ойконимы Крыма», data/toponyms.tsv): часть дефисных — по первой части тоже
+    n_topo = 0
+    topo_path = ROOT / "data" / "toponyms.tsv"
+    if topo_path.exists():
+        gloss_topo: dict[str, list[str]] = {}
+        for line in io.open(topo_path, encoding="utf-8"):
+            if line.startswith("#") or line.count("\t") < 3:
+                continue
+            name, full, district, modern = line.rstrip("\n").split("\t")[:4]
+            g = "село" + (f" ({district})" if district else "") + (f", ныне {modern}" if modern else "")
+            gloss_topo.setdefault(name.lower(), []).append(g)
+        for low, gl in gloss_topo.items():
+            if low in known or " " in low:
+                continue
+            before = len(entries)
+            add(low, "toponyms")
+            e = entries.get((to_internal(low), "N"))
+            if e is not None and not e["gloss"]:
+                e["gloss"] = "; ".join(dict.fromkeys(gl))[:120]
+            n_topo += len(entries) > before
+            known.add(low)
     n_soft = soft_sign_backness(entries)
 
     out.parent.mkdir(parents=True, exist_ok=True)
     data = sorted(entries.values(), key=lambda e: (e["root"], e["cat"]))
     json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     v = sum(e["cat"] == "V" for e in data)
-    print(f"орфографический словарь: {len(imla)} слов с проверенной латиницей; имён: {n_names}; ряд по корпусу у слов на ь: {n_soft}")
+    print(f"орфографический словарь: {len(imla)} слов с проверенной латиницей; имён: {n_names}; сёл: {n_topo}; ряд по корпусу у слов на ь: {n_soft}")
     print(f"корней: {len(data)} (из Qırım Tilim {n_qt}, добавили орфоэпический и орфографический {len(data) - n_qt}); "
           f"глаголов {v}; с латиницей {sum(1 for e in data if e['lemma'] in ortho and 'latin' in ortho[e['lemma']])}; "
           f"с пометкой чередования {sum(1 for e in data if e['alt'])}; с частотой {sum(1 for e in data if e['freq'])}")

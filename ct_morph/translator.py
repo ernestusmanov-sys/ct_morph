@@ -26,7 +26,7 @@ import anthropic
 
 from . import grammar_index as gi
 from .analyzer import DATA, default
-from .orth import words as kt_words
+from .orth import to_surface, words as kt_words
 
 ROOT = DATA.parent
 MODEL = "claude-opus-5-5"
@@ -215,6 +215,19 @@ def nonstandard(text: str) -> list[tuple[str, str, str]]:
     return list(dict.fromkeys(hits))
 
 
+def russian_name(word: str) -> bool:
+    """Русское имя, фамилия, отчество или название места из словаря pymorphy (Фёдор, Печкин, Москва).
+    Только словарные слова: для незнакомых pymorphy достраивает «имя» к чему угодно."""
+    m = _morph()
+    w = word.lower()
+    if not m.word_is_known(w) and not m.word_is_known(w.replace("е", "ё")):
+        return False
+    for v in {w, w.replace("е", "ё")}:
+        if m.word_is_known(v) and any({"Name", "Surn", "Patr", "Geox"} & set(p.tag.grammemes) for p in m.parse(v)):
+            return True
+    return False
+
+
 def check_kt(text: str) -> list[str]:
     """Слова крымскотатарского текста: ненормативные формы (data/nonstandard.tsv), слова, которые анализатор
     не узнал или разобрал с нарушением."""
@@ -229,7 +242,10 @@ def check_kt(text: str) -> list[str]:
             continue
         res = an.analyze(w, 1)
         if not res or res[0].lemma is None:
-            if not any(w.lower().startswith(n[:max(3, len(n) - 3)]) for n in names):
+            # основа без аффиксов из разбора незнакомого слова: Москва-гъа, Печкин-нен
+            stems = [w] + [to_surface(a.root) for a in (res or []) if a.root]
+            if not any(w.lower().startswith(n[:max(3, len(n) - 3)]) for n in names) and \
+                    not any(russian_name(s) for s in stems):
                 bad.append(f"{w} — корня нет в словаре")
         elif any(n.startswith(("гармония", "звонкость", "без выпадения")) or "не выпадает" in n for n in res[0].notes):
             bad.append(f"{w} — {res[0].morphs}: {'; '.join(res[0].notes)}")
