@@ -36,7 +36,8 @@ best.lemma, best.morphs, best.gloss   # 'китап', 'китап+лар+ым+д
 | `ct_morph/sentence.py` | Разбор предложения: выбор разбора с учётом соседних слов (Витерби по модели `data/context.json`) и составные формы (яза эди, кельген эди, алып олам, бармакъ керек…) |
 | `data/lexicon.json` | 33 536 корней: слова Qırım Tilim + орфоэпический словарь (ряд гласных по латинице, пометки чередований) |
 | `data/model.json` | Выученные вероятности аффиксов (EM на корпусе) |
-| `data/corpus.tsv` | Корпус: 466 тыс. словоупотреблений, 40,6 тыс. разных слов (`data/sentences.txt` — сами строки, в git не хранится) |
+| `data/corpus.tsv` | Корпус: 715 тыс. словоупотреблений, 70 тыс. разных слов — архив Qırım Tilim, блоки уроков, учебники 1–11 класса, «Фонетика» (КФУ), «Услюбиет» (Меметова); книги — `data/raw/books` (вне git) (`data/sentences.txt` — сами строки, в git не хранится) |
+| `data/phrasebook.json` | Русско-крымскотатарский разговорник Меметова (скан → OCR Windows → `build/build_phrasebook.py`): 2728 пар, 1729 подтверждены словарём — образцы для переводчика |
 | `data/syncope.json` | Выпадение узкой гласной по словам (бурун → бурну — норма, ягъмур → ягъмуру): учебник «Фонетика» (КФУ 2020) + корпус, `build/syncope.py` |
 | `data/context.json` | Модель соседних слов: вероятности переходов между грубыми тегами (падеж, время + лицо…), EM на корпусе |
 
@@ -49,7 +50,8 @@ best.lemma, best.morphs, best.gloss   # 'китап', 'китап+лар+ым+д
 
 ```
 bash build/export_qt.sh "D:/новая темка/backups/qirim_tilim-<дата>.dump"    # таблицы из ночной копии
-python build/build_lexicon.py data/raw "D:/новая темка/phase0/parsed/orthoepic"
+python build/build_lexicon.py data/raw "D:/новая темка/phase0/parsed/orthoepic"   # + орфографический словарь Меметова (data/raw/books/other)
+python build/ocr_to_text.py         # распознанные сканы (data/raw/books/ocr) → текст
 python build/corpus.py "D:/новая темка/phase0/parsed" data/raw/content.lesson_blocks.sql
 python build/train.py 2            # обучение, 2 круга EM
 python build/syncope.py           # какие слова теряют гласную (после corpus.py)
