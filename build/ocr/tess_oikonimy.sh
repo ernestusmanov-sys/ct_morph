@@ -1,7 +1,7 @@
 #!/bin/bash
 # «Ойконимы Крыма» (архив Усеинова, PDF со шрифтом без текстового слоя) → Tesseract rus+tat, 300 dpi.
-T="/c/Program Files/Tesseract-OCR/tesseract.exe"; TD="D:/ct_morph/data/raw/tessdata"
-IN="D:/новая темка/Сейран оджа АРХИВ/Компьютер/Ойконимы Крыма"; OUT="D:/ct_morph/data/raw/books/tess/oikonimy"
+T="/c/Program Files/Tesseract-OCR/tesseract.exe"; TD="D:/Claude/ct_morph/data/raw/tessdata"
+IN="D:/новая темка/Сейран оджа АРХИВ/Компьютер/Ойконимы Крыма"; OUT="D:/Claude/ct_morph/data/raw/books/tess/oikonimy"
 mkdir -p "$OUT"
 for f in "$IN"/*.pdf; do
   b=$(basename "$f" .pdf); echo "== $b $(date +%T)"

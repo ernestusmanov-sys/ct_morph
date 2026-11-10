@@ -1,7 +1,7 @@
 #!/bin/bash
 # Любой скан PDF → Tesseract (rus+tat, 300 dpi) → data/raw/books/tess/<имя>.txt. Продолжает с места остановки.
 # bash build/ocr/tess_pdf.sh <файл.pdf> <имя> [<файл.pdf> <имя> …]
-T="/c/Program Files/Tesseract-OCR/tesseract.exe"; TD="D:/ct_morph/data/raw/tessdata"; OUT="D:/ct_morph/data/raw/books/tess"
+T="/c/Program Files/Tesseract-OCR/tesseract.exe"; TD="D:/Claude/ct_morph/data/raw/tessdata"; OUT="D:/Claude/ct_morph/data/raw/books/tess"
 while [ $# -ge 2 ]; do
   f="$1"; name="$2"; shift 2; d="$OUT/$name"; mkdir -p "$d"; echo "== $name $(date +%T)"
   python -X utf8 - "$f" "$d" <<'PY'

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Все сканы из «Новая папка»: страницы → PNG → OCR Windows (по книге), с продолжением после остановки.
 S="$(cd "$(dirname "$0")" && pwd)"
-IN="D:/ct_morph/Новая папка"; OUT="D:/ct_morph/data/raw/books/ocr"
+IN="D:/Claude/ct_morph/Новая папка"; OUT="D:/Claude/ct_morph/data/raw/books/ocr"
 declare -A NAME=(
  ["Memetov_A_Russko-Krymsko-tatarskiy_razgovornik.pdf"]=razgovornik
  ["2338_6-_.pdf"]=book_2338

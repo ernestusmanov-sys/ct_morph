@@ -1,7 +1,7 @@
 #!/bin/bash
 # Плохие сканы — Tesseract (rus+tat, 300 dpi): data/raw/books/tess/<книга>.txt. Продолжает с места остановки.
-T="/c/Program Files/Tesseract-OCR/tesseract.exe"; TD="D:/ct_morph/data/raw/tessdata"
-IN="D:/ct_morph/Новая папка"; OUT="D:/ct_morph/data/raw/books/tess"
+T="/c/Program Files/Tesseract-OCR/tesseract.exe"; TD="D:/Claude/ct_morph/data/raw/tessdata"
+IN="D:/Claude/ct_morph/Новая папка"; OUT="D:/Claude/ct_morph/data/raw/books/tess"
 declare -A NAME=(
  ["1ak_mollaev_e_k_rymtatar_tilinin_ameliyaty (1).pdf"]=akmollaev_ameliyat
  ["8724_memetov_istochniki_formirovaniya_leksiki_krimskih_tatar_1989.pdf"]=memetov_leksika_1989
