@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from ct_morph.orth import back_vowel, to_internal  # noqa: E402
 
-LATIN_BACK = set("aıou")
+LATIN_BACK = set("aıouâû")  # â, û: «а», «у» после мягкой согласной — задний ряд (evlât → эвлятлар)
 LATIN_FRONT = set("eiöü")
 
 
@@ -215,6 +215,24 @@ def main(raw: Path, ortho_dir: Path, out: Path):
                 e["gloss"] = "мужское имя" if g == "m" else "женское имя"
             n_names += len(entries) > before
             known.add(low)
+    # новые леммы из словарей Сейрана оджа (build/extra_lemmas.py)
+    n_extra = 0
+    extra_path = ROOT / "data" / "extra_lemmas.tsv"
+    if extra_path.exists():
+        for line in io.open(extra_path, encoding="utf-8"):
+            if line.startswith("#") or line.count("\t") < 2:
+                continue
+            low, g, _ = line.rstrip("\n").split("\t")[:3]
+            if low in known:
+                continue
+            before = len(entries)
+            add(low, "seyran")
+            e = entries.get((to_internal(re.sub(r"(макъ|мек)$", "", low)) if re.search(r"(макъ|мек)$", low) else to_internal(low),
+                             "V" if re.search(r"(макъ|мек)$", low) else "N"))
+            if e is not None and not e["gloss"]:
+                e["gloss"] = g
+            n_extra += len(entries) > before
+            known.add(low)
     # названия сёл Крыма («Ойконимы Крыма», data/toponyms.tsv): часть дефисных — по первой части тоже
     n_topo = 0
     topo_path = ROOT / "data" / "toponyms.tsv"
@@ -242,7 +260,7 @@ def main(raw: Path, ortho_dir: Path, out: Path):
     data = sorted(entries.values(), key=lambda e: (e["root"], e["cat"]))
     json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     v = sum(e["cat"] == "V" for e in data)
-    print(f"орфографический словарь: {len(imla)} слов с проверенной латиницей; имён: {n_names}; сёл: {n_topo}; ряд по корпусу у слов на ь: {n_soft}")
+    print(f"орфографический словарь: {len(imla)} слов с проверенной латиницей; имён: {n_names}; из словарей Сейрана оджа: {n_extra}; сёл: {n_topo}; ряд по корпусу у слов на ь: {n_soft}")
     print(f"корней: {len(data)} (из Qırım Tilim {n_qt}, добавили орфоэпический и орфографический {len(data) - n_qt}); "
           f"глаголов {v}; с латиницей {sum(1 for e in data if e['lemma'] in ortho and 'latin' in ortho[e['lemma']])}; "
           f"с пометкой чередования {sum(1 for e in data if e['alt'])}; с частотой {sum(1 for e in data if e['freq'])}")

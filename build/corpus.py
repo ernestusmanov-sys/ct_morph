@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT))
 from ct_morph.orth import words  # noqa: E402
 
 DIRS = ["library", "lessons", "speech-culture", "phraseology"]
+NOISY_WEIGHT = 0.3   # вес слов «Йылдыза» в частотах корпуса
 RU_ONLY = re.compile(r"(ться|ого|ему|ыми|ями|ость|ение|ание|ский|щий|ющ)$")
 
 
@@ -47,11 +48,29 @@ def main(parsed: Path, blocks: Path, out: Path):
         for f in glob.glob(str(parsed / d / "*.json")):
             lines.extend(s for t in strings(json.load(open(f, encoding="utf-8"))) for s in t.split("\n"))
     # книги в текстовом виде (data/raw/books/*.txt, pdftotext -layout): склеить переносы и строки, делить по точкам
-    for f in sorted((ROOT / "data" / "raw" / "books").glob("*.txt")):
-        t = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", open(f, encoding="utf-8").read())
+    # yildiz/ — журнал «Йылдыз» 1979–2019 (ana-yurt.com; текстовый слой библиотеки и наш Tesseract, после ocr_fix):
+    # распознан хуже книг, поэтому предложение берётся, только если анализатор узнаёт ≥ 75% его слов.
+    # seyran_dersleri/ — то из уроков Сейрана оджа, чего нет в phase0 (остальное уже в lessons).
+    books = ROOT / "data" / "raw" / "books"
+    noisy: list[str] = []
+    for f in sorted(books.glob("*.txt")) + sorted(books.glob("seyran_dersleri/*.txt")) + sorted(books.glob("yildiz/*.txt")):
+        t = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", open(f, encoding="utf-8", errors="replace").read())
         # старое распознавание путает ъ и ь: «кьуллан», «ялгьама» (в норме кь/гь перед буквой не пишутся)
         t = re.sub(r"([кгКГ])ь(?=[а-яё])", r"\1ъ", t)
-        lines.extend(re.split(r"(?<=[.!?])\s+", re.sub(r"\s*\n\s*", " ", t)))
+        part = re.split(r"(?<=[.!?])\s+", re.sub(r"\s*\n\s*", " ", t))
+        (noisy if f.parent.name == "yildiz" else lines).extend(part)
+    if noisy:
+        from ct_morph.analyzer import default, is_known
+        an, ok_cache = default(), {}
+
+        def ok(w):
+            if w not in ok_cache:
+                a = an.analyze(w, 1)
+                ok_cache[w] = bool(a) and is_known(a[0])
+            return ok_cache[w]
+        noisy = [line for line in noisy
+                 if len(ws := [w for w in words(line) if len(w) > 2]) >= 3 and sum(map(ok, ws)) / len(ws) >= 0.75]
+        print(f"Йылдыз: взято предложений {len(noisy)}")
     for line in io.open(blocks, encoding="utf-8"):
         if "\t" in line:
             props = line.split("\t")[5]
@@ -60,9 +79,11 @@ def main(parsed: Path, blocks: Path, out: Path):
             except json.JSONDecodeError:
                 pass
     counts: collections.Counter[str] = collections.Counter()
+    counts_noisy: collections.Counter[str] = collections.Counter()
     kept = 0
     sentences = open(out.parent / "sentences.txt", "w", encoding="utf-8")   # для модели соседних слов
-    for line in lines:
+    n_main = len(lines)
+    for i, line in enumerate(lines + noisy):
         line = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", line)
         ws = [w for w in words(line) if len(w) > 1 or w in ("о", "а")]
         if not ws:
@@ -71,9 +92,13 @@ def main(parsed: Path, blocks: Path, out: Path):
         ru = sum(1 for w in ws if RU_ONLY.search(w))
         if kt / len(ws) >= 0.4 and ru / len(ws) < 0.2:
             kept += 1
-            counts.update(w for w in ws if not RU_ONLY.search(w))
+            (counts if i < n_main else counts_noisy).update(w for w in ws if not RU_ONLY.search(w))
             sentences.write(re.sub(r"\s+", " ", line).strip() + "\n")
     sentences.close()
+    # «Йылдыз» в несколько раз больше остального корпуса и газетный: с полным весом он перетягивает частоты
+    # (2026-11-11: «башы» стало чаще отдельной леммой, проверка соседних слов упала 21 → 19 из 23). Вес 0,3.
+    for w, c in counts_noisy.items():
+        counts[w] += max(1, round(c * NOISY_WEIGHT))
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         for w, c in counts.most_common():

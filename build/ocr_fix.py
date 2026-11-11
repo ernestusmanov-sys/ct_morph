@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from ct_morph.analyzer import default  # noqa: E402
+from ct_morph.analyzer import default, is_known  # noqa: E402
 
 # что OCR пишет вместо настоящей буквы: распознано → возможные настоящие
 CONFUSE = {"н": "и", "и": "н", "е": "с", "с": "е", "з": "в", "в": "з", "ь": "ъ", "п": "лн", "т": "г", "ш": "щ",
@@ -26,7 +26,7 @@ AN = default()
 
 def known(w: str) -> bool:
     a = AN.analyze(w, 1)
-    return bool(a) and a[0].lemma is not None and not a[0].notes
+    return bool(a) and is_known(a[0])
 
 
 @lru_cache(maxsize=None)

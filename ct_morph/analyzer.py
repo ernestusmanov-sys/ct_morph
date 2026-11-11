@@ -350,3 +350,13 @@ def default() -> Analyzer:
 
 def analyze(word: str, top: int = 5) -> list[Analysis]:
     return default().analyze(word, top)
+
+
+BAD_NOTE = ("корень не найден", "гармония", "звонкость", "без выпадения")
+
+
+def is_known(a) -> bool:
+    """Разбор годится: корень из словаря и нет пометок о нарушении правил. Пояснения вроде «неправильная форма
+    местоимения», «вспомогательный глагол», «выпадение гласной» — это нормальные разборы, не ошибки."""
+    return a is not None and a.lemma is not None and not any(
+        n.startswith(BAD_NOTE) or "не выпадает" in n for n in a.notes)
