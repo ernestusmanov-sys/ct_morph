@@ -12,7 +12,10 @@ for i, page in enumerate(doc):
     if not os.path.exists(p[:-4] + ".txt"):
         page.get_pixmap(dpi=300, colorspace=pymupdf.csGRAY).save(p)
 PY
-  for p in "$d"/p*.png; do [ -e "$p" ] || continue; "$T" --tessdata-dir "$TD" "$p" "${p%.png}" -l rus+tat 2>/dev/null; rm -f "$p"; done
+  # tesseract.exe не открывает пути с символами вне кодовой страницы (ı в «Yıldız») — работаем через ASCII-копию
+  tmp="${TEMP:-/tmp}/tess_$$"; mkdir -p "$tmp"
+  for p in "$d"/p*.png; do [ -e "$p" ] || continue; mv "$p" "$tmp/x.png"; "$T" --tessdata-dir "$TD" "$tmp/x.png" "$tmp/x" -l rus+tat 2>/dev/null; mv -f "$tmp/x.txt" "${p%.png}.txt" 2>/dev/null; rm -f "$tmp/x.png"; done
+  rmdir "$tmp" 2>/dev/null
   cat "$d"/p*.txt > "$OUT/$name.txt"; echo "   страниц $(ls "$d"/p*.txt | wc -l), знаков $(wc -c < "$OUT/$name.txt")"
 done
 echo "ГОТОВО $(date +%T)"
