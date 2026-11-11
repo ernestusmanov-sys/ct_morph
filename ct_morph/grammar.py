@@ -83,6 +83,9 @@ MORPHS: list[Morph] = [
     M("abl", "ABL", "исх. падеж", "DAн", ["N0", "NPL", "NPOSS"], "NCASE"),
     M("abl.poss3", "ABL", "исх. падеж", "ндAн", ["NPOSS3"], "NCASE"),
     M("instr", "INS", "с, вместе с (-нен)", "нен V:йнен", N_ANY, "NCASE", 0.3),
+    # «до» (-гъадже/-гедже: вакъыткъадже, акъшамгъадже, сонъунадже) — вторая гласная всегда «е»
+    M("term", "TERM", "до (-гъадже)", "GAдже", ["N0", "NPL"], "NCASE", 0.5),
+    M("term.poss", "TERM", "до (-адже)", "нAдже Aдже", ["NPOSS", "NPOSS3"], "NCASE", 0.4),
     M("equ", "EQU", "как, подобно (-дай)", "DAй", ["N0", "NPL", "NPOSS", "NPOSS3"], "NCASE", 0.4),
     M("manner", "MANNER", "по-, как (-джа)", "JA", ["N0", "NPL", "NPOSS", "NPOSS3"], "NCASE", 0.6),
     # сказуемость при имени (я — …, ты — …)
@@ -108,7 +111,7 @@ MORPHS: list[Morph] = [
     M("vn.ma", "VN", "действие (-ма)", "mA", ["V0", "VVOICE", "VNEG"], "N0", 0.6),
     M("vn.uv", "VN", "действие (-ув)", "C:Iв V:в", ["V0", "VVOICE"], "N0", 0.6),
     M("vn.ysh", "VN", "действие (-ыш)", "C:Iш V:ш", ["V0", "VVOICE"], "N0", 0.4),
-    M("ptcp.pst", "PTCP.PST", "причастие прош. (-гъан)", "GAн", ["V0", "VVOICE", "VNEG"], "N0"),
+    M("ptcp.pst", "PTCP.PST", "причастие прош. (-гъан)", "GAн", ["V0", "VVOICE", "VNEG", "VPROG"], "N0"),  # кете-ят-къан
     M("ptcp.fut", "FUT", "будущее (-аджакъ)", "C:AджAK V:йджAK", ["V0", "VVOICE", "VNEG"], "N0"),
     M("fut.1sg", "FUT.1SG", "буду (-аджам)", "C:AджAм V:йджAм", ["V0", "VVOICE", "VNEG"], "END"),
     M("fut.2sg", "FUT.2SG", "будешь (-аджанъ)", "C:AджAнъ V:йджAнъ", ["V0", "VVOICE", "VNEG"], "END", 0.6),
@@ -126,7 +129,7 @@ MORPHS: list[Morph] = [
     M("cvb.madan", "CVB.WITHOUT", "не (с)делав (-мадан)", "mADAн", ["V0", "VVOICE"], "END", 0.6),
     # ---------------------------------------------------------------- глагол: личные формы
     M("prs", "PRS", "настоящее (-а)", "C:A V:й", ["V0", "VVOICE", "VNEG", "VPROG"], "VPRES"),
-    M("prog", "PROG", "длительное (-ят)", "йAт", ["VPRES"], "VPROG", 0.5),
+    M("prog", "PROG", "длительное (-ят)", "йат", ["VPRES"], "VPROG", 0.5),  # «-ят» без гармонии: келеят, кетеят
     M("prog.makta", "PROG", "длительное (-макъта)", "mAKтA", ["V0", "VVOICE", "VNEG"], "VPRES", 0.5),
     M("pst", "PST", "прошедшее (-ды)", "DI", ["V0", "VVOICE", "VNEG", "VPROG"], "VPAST"),
     M("cond", "COND", "условное (-са)", "sA", ["V0", "VVOICE", "VNEG", "N0", "NPL", "NPOSS3"], "VPAST"),

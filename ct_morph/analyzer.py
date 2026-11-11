@@ -202,6 +202,22 @@ class Analyzer:
                         bonus = UNKNOWN_AFFIX_BONUS * len(rest) + (UNKNOWN_VERB if start == "V0" else 0.0)
                         results.append(self._make(word, fake, prefix, path, PENALTY["unknown_root"] + score + bonus,
                                                   ["корень не найден в словаре"], notes))
+        if "-" in word.strip("-") and not any(is_known(a) for a in results):
+            # Слово через дефис (бири-бирине, озь-озюни, янъы-янъы, чобан-заденинъ, кечер-кечмез): аффиксы — у
+            # последней части, первая должна быть знакомым словом. Разбор последней части с приставленной первой.
+            first, last = word.rsplit("-", 1)
+            if first and last and all(any(is_known(a) for a in self._analyze(p, 1)) for p in first.split("-")) \
+                    and any(is_known(a) for a in self._analyze(last, top)):
+                results = [a for a in results if a.lemma is not None]   # «корень не найден» хуже разбора по частям
+                for a in self._analyze(last, top):
+                    if not is_known(a):
+                        continue
+                    segs = [Segment(first + "-" + a.segments[0].text, *list(a.segments[0].__dict__.values())[1:])] \
+                        + a.segments[1:]
+                    results.append(Analysis(word=word, lemma=a.lemma, root=first + "-" + a.root, cat=a.cat,
+                                            segments=segs, score=a.score + PENALTY["unknown_root"] / 4,
+                                            root_gloss=a.root_gloss, notes=a.notes + [f"через дефис: {first}-"],
+                                            path=a.path, root_key=a.root_key))
         results.sort(key=lambda a: -a.score)
         seen, uniq = set(), []
         for a in results:

@@ -121,6 +121,33 @@ def soft_sign_backness(entries: dict) -> int:
     return changed
 
 
+def corpus_backness(entries: dict) -> int:
+    """Ряд аффиксов у имени — по корпусу, если корпус уверен: заимствования, где латиница словаря обманывает
+    (tarih → по латинице передний, а пишут тарихы, тарихта, тарихында: 221 против 14). Только слова от 4 букв,
+    форм с аффиксом ≥ 10 и перевес ≥ 4:1 — иначе остаётся ряд из словаря."""
+    p = ROOT / "data" / "corpus.tsv"
+    if not p.exists():
+        return 0
+    corpus = {}
+    for line in io.open(p, encoding="utf-8"):
+        w, n = line.rstrip("\n").split("\t")
+        corpus[w] = int(n)
+    changed = 0
+    for e in entries.values():
+        lemma = e["lemma"]
+        if e["cat"] != "N" or len(lemma) < 4 or lemma.endswith("ь"):
+            continue
+        front = sum(corpus.get(lemma + x, 0) for x in FRONT_SUF)
+        back = sum(corpus.get(lemma + x, 0) for x in BACK_SUF)
+        if front + back < 10:
+            continue
+        new = False if front >= 4 * back else True if back >= 4 * front else None
+        if new is not None and new != e["back"]:
+            e["back"] = new
+            changed += 1
+    return changed
+
+
 def main(raw: Path, ortho_dir: Path, out: Path):
     # --- орфоэпический словарь: латиница и чередования
     ortho: dict[str, dict] = {}
@@ -222,11 +249,11 @@ def main(raw: Path, ortho_dir: Path, out: Path):
         for line in io.open(extra_path, encoding="utf-8"):
             if line.startswith("#") or line.count("\t") < 2:
                 continue
-            low, g, _ = line.rstrip("\n").split("\t")[:3]
+            low, g, src = line.rstrip("\n").split("\t")[:3]
             if low in known:
                 continue
             before = len(entries)
-            add(low, "seyran")
+            add(low, "places" if src == "places" else "seyran")
             e = entries.get((to_internal(re.sub(r"(макъ|мек)$", "", low)) if re.search(r"(макъ|мек)$", low) else to_internal(low),
                              "V" if re.search(r"(макъ|мек)$", low) else "N"))
             if e is not None and not e["gloss"]:
@@ -255,12 +282,13 @@ def main(raw: Path, ortho_dir: Path, out: Path):
             n_topo += len(entries) > before
             known.add(low)
     n_soft = soft_sign_backness(entries)
+    n_corpus_back = corpus_backness(entries)
 
     out.parent.mkdir(parents=True, exist_ok=True)
     data = sorted(entries.values(), key=lambda e: (e["root"], e["cat"]))
     json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     v = sum(e["cat"] == "V" for e in data)
-    print(f"орфографический словарь: {len(imla)} слов с проверенной латиницей; имён: {n_names}; из словарей Сейрана оджа: {n_extra}; сёл: {n_topo}; ряд по корпусу у слов на ь: {n_soft}")
+    print(f"орфографический словарь: {len(imla)} слов с проверенной латиницей; имён: {n_names}; из словарей Сейрана оджа: {n_extra}; сёл: {n_topo}; ряд по корпусу у слов на ь: {n_soft}, у остальных имён: {n_corpus_back}")
     print(f"корней: {len(data)} (из Qırım Tilim {n_qt}, добавили орфоэпический и орфографический {len(data) - n_qt}); "
           f"глаголов {v}; с латиницей {sum(1 for e in data if e['lemma'] in ortho and 'latin' in ortho[e['lemma']])}; "
           f"с пометкой чередования {sum(1 for e in data if e['alt'])}; с частотой {sum(1 for e in data if e['freq'])}")

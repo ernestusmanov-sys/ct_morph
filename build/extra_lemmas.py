@@ -23,11 +23,22 @@ from ct_morph.analyzer import Analyzer, is_known  # noqa: E402
 
 SRC = Path("D:/Claude/ct_mt/sources/parsed")
 FILES = ["seyran_krt_rus", "seyran_rus_krt", "seyran_terminology"]
+# названия мест вне Крыма, частые в корпусе («Йылдыз» издавался в Ташкенте): москвада, ташкентте, истанбулгъа
+PLACES = {"москва": "Москва", "ташкент": "Ташкент", "истанбул": "Стамбул", "озьбекстан": "Узбекистан",
+          "самаркъанд": "Самарканд", "фергъана": "Фергана", "анкара": "Анкара", "къазан": "Казань (город)",
+          "украина": "Украина", "ленинград": "Ленинград", "бухара": "Бухара", "андижан": "Андижан",
+          "наманган": "Наманган", "къокъанд": "Коканд", "чирчикъ": "Чирчик", "янгийол": "Янгиюль"}
 
 
 def main():
-    an = Analyzer(model_path=None)
-    lemmas = {e["lemma"] for e in json.load(open(ROOT / "data" / "lexicon.json", encoding="utf-8"))}
+    # словарь без уже добавленных этим скриптом статей — иначе при повторном запуске всё «уже есть»
+    import tempfile
+    base = [e for e in json.load(open(ROOT / "data" / "lexicon.json", encoding="utf-8"))
+            if set(e["src"]) - {"seyran", "places"}]
+    tmp = Path(tempfile.mkdtemp()) / "lexicon_base.json"
+    json.dump(base, open(tmp, "w", encoding="utf-8"), ensure_ascii=False)
+    an = Analyzer(lexicon_path=tmp, model_path=None)
+    lemmas = {e["lemma"] for e in base}
 
     def parsed(w):
         a = an.analyze(w, 1)
@@ -48,6 +59,9 @@ def main():
                 if w in lemmas or w in out or parsed(w):
                     continue
                 out[w] = (r["ru"].strip()[:80], name)
+    for w, g in PLACES.items():
+        if w not in lemmas:
+            out[w] = (g + " (топоним)", "places")
     with open(ROOT / "data" / "extra_lemmas.tsv", "w", encoding="utf-8", newline="") as f:
         f.write("# лемма\tтолкование\tисточник — build/extra_lemmas.py (словари Сейрана оджа)\n")
         for w, (g, s) in sorted(out.items()):

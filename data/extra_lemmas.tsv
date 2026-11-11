@@ -14,7 +14,6 @@
 абстракционизм	абстракционизм	seyran_rus_krt
 абстракционист	абстракционист	seyran_rus_krt
 абулия	абулия	seyran_terminology
-ава-десант	воздушно-десантный	seyran_rus_krt
 авангардта	в авангарде	seyran_rus_krt
 аванзал	аванзал	seyran_rus_krt
 аванложа	аванложа	seyran_rus_krt
@@ -143,8 +142,6 @@
 адынъыз-санынъыз	ваша репутация	seyran_krt_rus
 ажио	ажио	seyran_rus_krt
 ажитация	ажитация	seyran_rus_krt
-аза-аза	почленно	seyran_terminology
-аза-корреспондент	член-корреспондент	seyran_rus_krt
 азатлыкъсевер	свободолюбивый	seyran_terminology
 азбучукъ	небольшое количеств	seyran_rus_krt
 азимуталь	азимутальный	seyran_rus_krt
@@ -156,12 +153,10 @@
 айванасрайыджылыкъ	животноводство	seyran_krt_rus
 айгъуль	Айгульское озеро	seyran_krt_rus
 айдамакълар	гайдамаки	seyran_terminology
-айдан-ай	из месяца в месяц	seyran_rus_krt
 айдыайт	ну	seyran_krt_rus
 айланыджы	вращательный	seyran_terminology
 аймакъ	аймак	seyran_rus_krt
 айпетри	Ай-Петри	seyran_terminology
-айт-айт	ну-ну, говори	seyran_rus_krt
 айткъаламакъ	говаривать	seyran_rus_krt
 айын-оюнг	махинация	seyran_rus_krt
 айынтмакъ	отрезвлять	seyran_rus_krt
@@ -265,7 +260,6 @@
 альтиметр	альтиметр	seyran_rus_krt
 альтитуда	альтитуда	seyran_rus_krt
 альфа-радиоактивлик	альфа-радиоактивность	seyran_rus_krt
-альфа-шавле	альфа-лучи	seyran_rus_krt
 амазонка	амазонка	seyran_rus_krt
 амарилис	амарилис	seyran_krt_rus
 амбархане	амбарные помещения	seyran_rus_krt
@@ -304,6 +298,7 @@
 англиялы	англичане	seyran_terminology
 англоман	англоман	seyran_rus_krt
 англофоб	англофоб	seyran_rus_krt
+андижан	Андижан (топоним)	places
 андроген	андроген	seyran_terminology
 андрогенез	андрогенез	seyran_terminology
 андыз	девясил	seyran_terminology
@@ -314,6 +309,7 @@
 анимизм	анимизм	seyran_rus_krt
 анион	анион	seyran_rus_krt
 анифоллемек	канифолить	seyran_rus_krt
+анкара	Анкара (топоним)	places
 анкаркъояны	ангорский кролик	seyran_rus_krt
 анклав	анклав	seyran_rus_krt
 аномаль	аномальный	seyran_rus_krt
@@ -396,20 +392,12 @@
 арасыында	среди них	seyran_rus_krt
 арбалет	арбалет	seyran_rus_krt
 арбий-денъиз	военно-морской	seyran_rus_krt
-арбий-икътисадият	военно-экономический	seyran_rus_krt
-арбий-инкъиляп	военно-революционный	seyran_rus_krt
-арбий-муэндис	военно-инженерный	seyran_rus_krt
-арбий-санайы	военно-промышленный	seyran_rus_krt
-арбий-стратегик	военно-стратегический	seyran_rus_krt
-арбий-тарла	военно-полевой	seyran_rus_krt
 аргентина	аргентинский	seyran_rus_krt
-арджы-алем	доступный не каждому	seyran_krt_rus
 ардына-огюне	туда-сюда	seyran_krt_rus
 арекетлендириджи	моторный	seyran_rus_krt
 аренда	аренда	seyran_terminology
 ареопаг	ареопаг	seyran_rus_krt
 ариетта	ариетта	seyran_terminology
-ариф-ариф	по буквам	seyran_rus_krt
 арифмограф	арифмограф	seyran_rus_krt
 арифмометр	арифмометр	seyran_rus_krt
 арка	арка	seyran_rus_krt
@@ -426,7 +414,6 @@
 артисцизм	артисцизм	seyran_rus_krt
 артктъач	излишне	seyran_rus_krt
 артыджы	возрастающий	seyran_terminology
-артынадже	настежь	seyran_rus_krt
 архаизация	архаизация	seyran_rus_krt
 архаика	архаика	seyran_rus_krt
 архангел	архангел	seyran_rus_krt
@@ -437,7 +424,6 @@
 архимандрит	архимандрит	seyran_rus_krt
 архитектоника	архитектоника	seyran_rus_krt
 архитрав	архитрав	seyran_rus_krt
-арш-арш	бегом марш!	seyran_rus_krt
 арыеен	осоед	seyran_terminology
 арьергард	арьергард	seyran_rus_krt
 асабиетчи	специалист по нервным болезням	seyran_rus_krt
@@ -467,7 +453,6 @@
 асфальтбетон	асфальтбетон	seyran_rus_krt
 асцит	асцит	seyran_rus_krt
 асыкъ	свесившийся	seyran_krt_rus
-ат-араба	гужевой	seyran_rus_krt
 ат-арабанен	гужом	seyran_rus_krt
 атеросклероз	атеросклероз	seyran_rus_krt
 атлантида	Атлантида	seyran_terminology
@@ -494,7 +479,6 @@
 аффектация	аффектация	seyran_rus_krt
 аффектив	аффективный	seyran_rus_krt
 афёра	афёра	seyran_rus_krt
-аха-а	ага	seyran_krt_rus
 ахди	время	seyran_krt_rus
 ахдиджедит	Новый завет	seyran_krt_rus
 ахдыатик	Старый завет	seyran_krt_rus
@@ -502,7 +486,6 @@
 ацидофил	ацидофильные бактерии	seyran_rus_krt
 ацидофилин	ацидофилин	seyran_rus_krt
 ачылым	открытие	seyran_krt_rus
-аш-маш	жратва	seyran_rus_krt
 ашайджакъ-ичеджеги	припасы	seyran_rus_krt
 ашыкъ-машукълыкъ	интимные отношения	seyran_rus_krt
 ашыкь	ашуг	seyran_terminology
@@ -574,8 +557,6 @@
 барышня	барышня	seyran_rus_krt
 барышсевер	миролюбивый	seyran_krt_rus
 барыштырыджы	примиритель	seyran_krt_rus
-бас-бас	возьми-возьми	seyran_krt_rus
-бас-кларнет	бас-кларнет	seyran_terminology
 басамакъ-басамакъ	2 лесенкой	seyran_rus_krt
 бастилия	Бастилия	seyran_terminology
 батакълашм	заболачивание	seyran_rus_krt
@@ -811,6 +792,7 @@
 бутсылер	бутсы	seyran_krt_rus
 бутюнрусие	всероссийский	seyran_rus_krt
 буффонада	буффонада	seyran_rus_krt
+бухара	Бухара (топоним)	places
 бухгалтер	бухгалтер	seyran_rus_krt
 бухгалтерия	бухгалтерия	seyran_rus_krt
 бушприт	бушприт	seyran_rus_krt
@@ -824,12 +806,9 @@
 бьеф	бьеф	seyran_terminology
 бювар	бювар	seyran_rus_krt
 бюретка	бюретка	seyran_rus_krt
-ва-ай	ай-ай-ай, как не стыдно!	seyran_rus_krt
-ва-банк	ва-банк	seyran_rus_krt
 вааткяр	многообещающий	seyran_krt_rus
 вавилон	Вавилон	seyran_terminology
 вавилония	Вавилония	seyran_terminology
-вагон-ресторан	вагон-ресторан	seyran_rus_krt
 вагранка	вагранка	seyran_rus_krt
 вагранкаджы	вагранщик	seyran_rus_krt
 вазомотор	вазомоторный	seyran_rus_krt
@@ -853,7 +832,6 @@
 валуй	валуй	seyran_rus_krt
 вальс-бастон	вальс-бастон	seyran_terminology
 вальс-мазурка	вальс-мазурка	seyran_terminology
-вальс-фантазия	вальс-фантазия	seyran_rus_krt
 валюнтарист	волюнтарист	seyran_rus_krt
 валёк	валёк	seyran_rus_krt
 ванька	ванька	seyran_rus_krt
@@ -869,8 +847,6 @@
 ватерсызыкъ	ватерлиния	seyran_rus_krt
 ватикан	Ватикан	seyran_terminology
 ватман	ватман	seyran_rus_krt
-ватт-саат	ватт-час	seyran_rus_krt
-ватт-сание	ватт-секунда	seyran_rus_krt
 ваттметр	ваттметр	seyran_rus_krt
 вахмистр	вахмистр	seyran_rus_krt
 вахтёр	вахтёр	seyran_rus_krt
@@ -1064,8 +1040,6 @@
 гамета	гамета	seyran_terminology
 гаметогенез	гаметогенез	seyran_terminology
 гаметофит	гаметофит	seyran_terminology
-гамма-астрономия	гамма-астрономия	seyran_terminology
-гамма-шавле	гамма-лучи	seyran_terminology
 гамма-ышыкъланма	гамма-излучение	seyran_rus_krt
 гангстеризм	гангстеризм	seyran_terminology
 ганза	Ганза	seyran_terminology
@@ -1089,7 +1063,6 @@
 гезлер	гезы	seyran_terminology
 гекатомба	гекатомба	seyran_rus_krt
 гексаэдр	гексаэдр	seyran_rus_krt
-гектоватт-саат	гектоватт-час	seyran_rus_krt
 геликон	геликон	seyran_terminology
 геликоптёр	геликоптёр	seyran_krt_rus
 гелиография	гелиография	seyran_rus_krt
@@ -1104,10 +1077,7 @@
 гемма	гемма	seyran_rus_krt
 геммула	геммула	seyran_terminology
 гемопаразит	гемопаразиты	seyran_terminology
-генерал-бас	генерал-бас	seyran_terminology
-генерал-губернатор	генерал-губернатор	seyran_rus_krt
 генерал-губернаторлыкъ	генерал-губернаторорство	seyran_rus_krt
-генерал-директор	генерал-директор	seyran_rus_krt
 генерал-лейтенант	генеал-лейтенант	seyran_rus_krt
 генералиссимус	генералиссимус	seyran_rus_krt
 генералитет	генералитет	seyran_rus_krt
@@ -1241,7 +1211,6 @@
 градиент	градиент	seyran_rus_krt
 граждадаш	согражданин	seyran_rus_krt
 грамзапись	грамзапись	seyran_rus_krt
-грамм-атом	грамм-атом	seyran_terminology
 грамм-молекула	грамм-молекула	seyran_rus_krt
 грампластинка	грампластинка	seyran_rus_krt
 гран	гран	seyran_rus_krt
@@ -1271,7 +1240,6 @@
 гуано	гуано	seyran_rus_krt
 гувернантка	гувернантка	seyran_rus_krt
 гузелькъадын	белладонна	seyran_terminology
-гули-гули	гуль-гуль	seyran_rus_krt
 гульфик	гульфик	seyran_rus_krt
 гуманлыкъ	гуманность	seyran_terminology
 гумрюкчы	таможенный досмотрщик	seyran_rus_krt
@@ -1279,21 +1247,14 @@
 гунахкяр	грешник	seyran_terminology
 гунахлы	грешный	seyran_terminology
 гуннлар	гунны	seyran_terminology
-гуняхлы	греховный	seyran_rus_krt
-гуняхсыз	непорочный	seyran_rus_krt
-гуняхсызлыкъ	безгрешность	seyran_rus_krt
-гуняхтыр	грешно	seyran_rus_krt
 гургюльдемек	лопотать	seyran_rus_krt
 гурьгульди	воркотня	seyran_rus_krt
 гуцул	гуцул	seyran_rus_krt
-гъавий-сиясий	идейно-политический	seyran_rus_krt
 гъаджа	-	seyran_rus_krt
 гъаза	газават	seyran_rus_krt
 гырджва	кружево	seyran_krt_rus
 гюмф	бабах!	seyran_rus_krt
 давуд	Давид	seyran_terminology
-дагъ-таш	гористая местность	seyran_rus_krt
-дагъ-техника	горнотехнический	seyran_rus_krt
 дагъыстанлы	дагестанец	seyran_rus_krt
 дагь	гора	seyran_rus_krt
 дактилология	дактилология	seyran_rus_krt
@@ -1388,7 +1349,6 @@
 дельфинарий	дельфинарий	seyran_rus_krt
 дельфиншынас	дельфинолог	seyran_rus_krt
 делювиаль	делювиальный	seyran_rus_krt
-демир-бетон	железобетонный	seyran_rus_krt
 демиург	демиург	seyran_rus_krt
 демлем	заварка	seyran_rus_krt
 демогогия	демогогия	seyran_terminology
@@ -1474,7 +1434,6 @@
 джуз	одна из 30-ти частей Корана	seyran_terminology
 джумаакъшамлары	по четвергам	seyran_rus_krt
 джумаакъшамынадже	до четверга	seyran_rus_krt
-джумагъадже	до пятницы	seyran_rus_krt
 джумаэртесинедже	до субботы	seyran_rus_krt
 джывгъар	пристяжная лошадь	seyran_rus_krt
 джыйыштырыджы	техничка	seyran_rus_krt
@@ -1504,13 +1463,11 @@
 дизайн	дизайн	seyran_rus_krt
 дизайнджы	дизайнер	seyran_terminology
 дизайнер	дизайнер	seyran_rus_krt
-дизель-мотор	дизель-мотор	seyran_rus_krt
 дизертирлик	дизертирство	seyran_rus_krt
 диксиленд	диксиленд	seyran_terminology
 диктат	диктат	seyran_rus_krt
 дилогик	диологический	seyran_rus_krt
 дилогия	дилогия	seyran_rus_krt
-динамо-машна	динамо-машина	seyran_rus_krt
 динамометрия	динамометрия	seyran_rus_krt
 динсербестлиги	веротерпимость	seyran_krt_rus
 диоксид	двуокись	seyran_rus_krt
@@ -1566,7 +1523,6 @@
 доктринёр	доктринёр	seyran_rus_krt
 доктринёрлыкъ	доктринёрство	seyran_rus_krt
 доламдач	изгиб	seyran_rus_krt
-доландач-доландач	зигзагом, зигзагами	seyran_rus_krt
 долихоцефал	долихоцефал	seyran_rus_krt
 долихоцефалия	долихоцефалия	seyran_rus_krt
 дольник	дольник	seyran_terminology
@@ -1582,7 +1538,6 @@
 домра	домра	seyran_rus_krt
 домраджы	домрист	seyran_rus_krt
 домузтиши	клык	seyran_krt_rus
-дон-кольмекни	менять нательное бельё	seyran_rus_krt
 донг	донг	seyran_rus_krt
 донжуан	донжуан	seyran_rus_krt
 донжуанлыкъ	донжуанство	seyran_rus_krt
@@ -1635,12 +1590,10 @@
 дьяк	дьяк	seyran_terminology
 дьячок	дьячок	seyran_rus_krt
 дюйм	дюйм	seyran_rus_krt
-дюльгер-механик	столярно-механический	seyran_rus_krt
 дюльгерхане	столярная мастерская	seyran_rus_krt
 дюна	дюна	seyran_terminology
 дюнлар	дюны	seyran_krt_rus
 дюрьбе	мавзолей	seyran_terminology
-дёрдюнедже	до четвёртого числа	seyran_rus_krt
 дёртмучелик	четырёхчлен	seyran_terminology
 дёрттёпелик	четырёхвершинник	seyran_terminology
 евгеник	евгенический	seyran_rus_krt
@@ -1648,7 +1601,6 @@
 европий	европий	seyran_rus_krt
 егерь	егерь	seyran_rus_krt
 ельольчер	ветрометр	seyran_terminology
-енгиль-енгиль	с лёгкостью	seyran_rus_krt
 енъбагъ	нарукавная повязка	seyran_rus_krt
 енъильммезлик	непобедимость	seyran_rus_krt
 енъичер	янычар	seyran_rus_krt
@@ -1681,7 +1633,6 @@
 жбан	посуда в виде кувшина с крышкой	seyran_krt_rus
 жгут	жгут	seyran_rus_krt
 жезл	жезловой	seyran_rus_krt
-желе-мармелад	сладкое студёное кушанье из фруктовых соков	seyran_krt_rus
 железобетон	железобетон	seyran_rus_krt
 женшень	женшень	seyran_rus_krt
 жеода	жеода	seyran_terminology
@@ -1700,7 +1651,6 @@
 заглушка	заглушка	seyran_rus_krt
 заговорджы	заговорщик	seyran_terminology
 заготовитель	заготовитель	seyran_rus_krt
-задегянлар	благородное сословие	seyran_rus_krt
 заедание	заедание	seyran_rus_krt
 зажигалка	зажигалка	seyran_rus_krt
 заккум	олеандр	seyran_terminology
@@ -1819,10 +1769,8 @@
 илька	илька	seyran_rus_krt
 илькбаарьде	весной	seyran_krt_rus
 ильм	ильм	seyran_rus_krt
-ильмий-техник	научно-технический	seyran_rus_krt
 ильмий-фантастик	научно-фантастический	seyran_rus_krt
 ильхамдырыджы	вдохновляющий	seyran_rus_krt
-илячлар	лекарства	seyran_krt_rus
 имарировкаламакъ	маркировать	seyran_rus_krt
 именина	именины	seyran_rus_krt
 имесинде	под покровительством	seyran_rus_krt
@@ -1873,7 +1821,6 @@
 инебалыкъ	рыба-игла	seyran_terminology
 инепракъ	хвоя	seyran_terminology
 инерцион	инерционный	seyran_rus_krt
-инженер-технолог	инженер-технолог	seyran_rus_krt
 инжнер	инженер	seyran_rus_krt
 инициализация	инициализация	seyran_terminology
 инкассо	инкассо	seyran_rus_krt
@@ -1901,16 +1848,9 @@
 интернационалистджесине	интернационалистский	seyran_rus_krt
 интернационалистик	интернационалистический	seyran_rus_krt
 интернет-адикция	интернет-аддикция	seyran_terminology
-интернет-аукцион	интернет-аукцион	seyran_terminology
-интернет-банк	интернет-банк	seyran_terminology
 интернет-брокер	интернет-брокер	seyran_terminology
-интернет-инкубатор	интернет-инкубатор	seyran_terminology
-интернет-консультация	интернет-консультации	seyran_terminology
 интернет-провайдер	интернет-провайдер	seyran_terminology
-интернет-протокол	интернет-протокол	seyran_terminology
-интернет-сервер	интернет-сервер	seyran_terminology
 интернет-телефония	интернет-телефония	seyran_terminology
-интернет-тюкян	интернет-магазин	seyran_terminology
 интерполяция	интерполяция	seyran_rus_krt
 интерпретация	интерпретация	seyran_rus_krt
 интерфейс	интерфейс	seyran_terminology
@@ -1952,7 +1892,6 @@
 исексизлик	отсутствие охоты	seyran_rus_krt
 исимек	потеплеть	seyran_rus_krt
 исландия	Исландия	seyran_rus_krt
-ислямджы	исламист	seyran_rus_krt
 ислямтерек	Ислям-Терек	seyran_terminology
 испания	испанский	seyran_rus_krt
 испанка	испанка	seyran_rus_krt
@@ -1960,6 +1899,7 @@
 исраилли	израильтяне	seyran_rus_krt
 исраиль	израильский	seyran_rus_krt
 иставроз	крестное знамение	seyran_rus_krt
+истанбул	Стамбул (топоним)	places
 истеблишмент	истеблишмент	seyran_rus_krt
 истеген-истеген	кто хочет	seyran_rus_krt
 истекнеп	охотно	seyran_krt_rus
@@ -1993,7 +1933,6 @@
 ишаныжы	доверитель	seyran_terminology
 ишлем	конструирование самолёт	seyran_rus_krt
 ишрет	кутёж	seyran_krt_rus
-ишчи-койлю	рабоче-крестьянский	seyran_terminology
 йинетерапия	иглотерапия	seyran_terminology
 йога	йога	seyran_rus_krt
 йоркширли	йоркширы	seyran_rus_krt
@@ -2004,7 +1943,6 @@
 йылдызсаяр	звездочёт	seyran_rus_krt
 йылдызчичеги	георгин	seyran_terminology
 йылдырымсавар	молниеотвод	seyran_rus_krt
-йымырта-худжейре	яйцеклетка	seyran_rus_krt
 йырлам	пение	seyran_terminology
 йытмакъ	заквашивать	seyran_krt_rus
 кабала	кабала	seyran_rus_krt
@@ -2166,7 +2104,6 @@
 кеииш	широкий	seyran_krt_rus
 кекик	чебрец	seyran_rus_krt
 келарь	келарь	seyran_rus_krt
-келин-киев	2 молодожёны	seyran_rus_krt
 келип-кечкен	проезжий	seyran_rus_krt
 келирли-гидерли	взбалмошный	seyran_rus_krt
 кельчи	прийди-ка	seyran_krt_rus
@@ -2185,7 +2122,6 @@
 кескинсес	громкие крики	seyran_rus_krt
 кетамасанъ	если не сможешь уехать	seyran_krt_rus
 кетмеккъачмакъ	покинуть	seyran_krt_rus
-кефегедже	до Феодосии	seyran_rus_krt
 кечиктиртмек	вынудить опоздать	seyran_rus_krt
 кечирьмек	проводить	seyran_terminology
 кечисагъан	козлодой	seyran_rus_krt
@@ -2304,7 +2240,6 @@
 кодлангъан	закодированный	seyran_rus_krt
 коечник	коечник	seyran_rus_krt
 кожимит	кожимит	seyran_rus_krt
-козенек-козенек	клетчатый	seyran_rus_krt
 козетка	козетка	seyran_rus_krt
 козь-козьге	с глазу на глаз	seyran_rus_krt
 козькозь	бути	seyran_krt_rus
@@ -2363,7 +2298,6 @@
 коммуникабелли	коммуникабельный	seyran_rus_krt
 коммуникатор	коммуникатор	seyran_terminology
 коммуникацион	коммуникационный	seyran_terminology
-компакт-диск	компакт-диск	seyran_terminology
 компандирлеме	компандирование	seyran_terminology
 компартия	компартия	seyran_rus_krt
 компилятив	компилятивный	seyran_rus_krt
@@ -2561,7 +2495,6 @@
 культурист	культурист	seyran_rus_krt
 культуртрегер	культуртрегер	seyran_rus_krt
 культуртрегерлик	культуртрегерство	seyran_rus_krt
-куляхчы	мастер	seyran_krt_rus
 куманика	куманика	seyran_rus_krt
 кумир	кумир	seyran_krt_rus
 кумуляция	кумуляция	seyran_rus_krt
@@ -2627,7 +2560,6 @@
 къапалм	закрытие	seyran_rus_krt
 къапатм	заделка бир шейнен	seyran_rus_krt
 къапкан	капкан	seyran_rus_krt
-къара-къумрал	караковый	seyran_rus_krt
 къарабалыкъ	маринка	seyran_rus_krt
 къарабатакъ	нырок	seyran_krt_rus
 къарабогъаз	Карабугаз	seyran_terminology
@@ -2665,12 +2597,9 @@
 къатмек	что делать	seyran_krt_rus
 къатьмек	что делать	seyran_krt_rus
 къафатассыз	бесчерепные	seyran_terminology
-къач-тут	кошки-мышки	seyran_rus_krt
 къачамаз	ему не уйти	seyran_rus_krt
 къачангъаще	до каких пор	seyran_krt_rus
-къачар-кочер	отъезжающие и им подобные	seyran_krt_rus
 къачылы	жгутиковые	seyran_rus_krt
-къашы-козю	черты лица	seyran_rus_krt
 къаягъанташ	аспид	seyran_terminology
 къкумач	кумач	seyran_rus_krt
 къобзаджы	кобзарь	seyran_rus_krt
@@ -2679,6 +2608,7 @@
 къозулялеси	горицвет	seyran_terminology
 къозумантары	сморчок	seyran_terminology
 къокъакълыкъ	боязливость	seyran_rus_krt
+къокъанд	Коканд (топоним)	places
 къокъулымерьем	дряква	seyran_terminology
 къоркъа-къоркъа	боязливо	seyran_rus_krt
 къоркъакънынъ-къоркъагъы	жалкий трус	seyran_rus_krt
@@ -2897,6 +2827,7 @@
 лемур	лемур	seyran_krt_rus
 ленд	лендлер	seyran_terminology
 лендлорд	лендлорд	seyran_rus_krt
+ленинград	Ленинград (топоним)	places
 лениниана	лениниана	seyran_rus_krt
 ленок	ленок	seyran_rus_krt
 лента	лента	seyran_krt_rus
@@ -3117,7 +3048,6 @@
 магъбуб	любимый	seyran_krt_rus
 магъбуп	ненаглядная дочь 3. ненаглядный, ненаглядная	seyran_rus_krt
 магъдоноз	петрушка	seyran_terminology
-маддий-техника	материально-технический	seyran_rus_krt
 маденжи	шахтёр	seyran_terminology
 маденшынаслыкъ	металловедение	seyran_rus_krt
 маджераперест	любитель авантюр	seyran_rus_krt
@@ -3140,7 +3070,6 @@
 максималист	максималист	seyran_rus_krt
 макъбер	могила	seyran_krt_rus
 макъбуллик	приемлемость	seyran_rus_krt
-мал-мелялымсынъ	!” всё мое богатство – это ты	seyran_krt_rus
 малага	малага	seyran_rus_krt
 малика	королева	seyran_krt_rus
 малица	малица	seyran_rus_krt
@@ -3179,7 +3108,6 @@
 мартчёрт	пришёл март	seyran_krt_rus
 марул	латук	seyran_rus_krt
 марципан	марципан	seyran_rus_krt
-марш-манёвр	марш-манёвр	seyran_rus_krt
 марш-парад	марш-парад	seyran_rus_krt
 маршбросок	маршбросок	seyran_rus_krt
 маршрутизатор	маршрутизатор	seyran_terminology
@@ -3192,7 +3120,6 @@
 материалшынаслыкъ	мтериаловедение	seyran_rus_krt
 матрона	матрона	seyran_rus_krt
 матрёшка	матрёшка	seyran_rus_krt
-матч-турнир	матч-турнир	seyran_rus_krt
 матэ	матэ	seyran_terminology
 маузер	маузер	seyran_rus_krt
 махараджа	магараджа	seyran_rus_krt
@@ -3202,7 +3129,6 @@
 махновщина	махновщина	seyran_terminology
 мачта	мачта	seyran_rus_krt
 машинизация	машинизация	seyran_rus_krt
-машна-трактор	машино-тракторный	seyran_rus_krt
 маюскул	2.	seyran_rus_krt
 маяксалын	Маяк-Салынь	seyran_terminology
 меали	смысл	seyran_krt_rus
@@ -3270,6 +3196,7 @@
 метеоролог	метеоролог	seyran_rus_krt
 метеостанция	метеостанция	seyran_terminology
 метизация	метизация	seyran_rus_krt
+метили	метиловый	seyran_rus_krt
 метка	метка	seyran_terminology
 метрдотель	метрдотель	seyran_rus_krt
 метрика	метрика	seyran_rus_krt
@@ -3416,6 +3343,7 @@
 морула	морула	seyran_terminology
 морфинизм	морфинизм	seyran_rus_krt
 морфолог	морфолог	seyran_rus_krt
+москва	Москва (топоним)	places
 мосье	мсье	seyran_rus_krt
 мотет	мотет	seyran_terminology
 мотивация	мотивация	seyran_terminology
@@ -3443,7 +3371,6 @@
 мужик	мужик	seyran_rus_krt
 мужикке	мужицкий	seyran_rus_krt
 муза	муза	seyran_rus_krt
-музей-квартира	музей-квартира	seyran_rus_krt
 музейшынас	музеевед	seyran_rus_krt
 музейшынаслыкъ	музееведение	seyran_rus_krt
 мукеммелештирмек	усовершенствовать	seyran_rus_krt
@@ -3469,10 +3396,8 @@
 муцин	муцин	seyran_terminology
 мушкет	мушкет	seyran_rus_krt
 мушкулят	затруднения	seyran_rus_krt
-муштери-сервер	клиент-сервер	seyran_terminology
 муштра	муштра	seyran_rus_krt
 муэндис-маденджи	инженерметаллург	seyran_rus_krt
-муэндис-технолог	инженер-технолог	seyran_rus_krt
 муэссиселерара	междуведомственый	seyran_rus_krt
 муюзлешм	ороговение	seyran_rus_krt
 мыйыкъаякъ	усоногие	seyran_terminology
@@ -3483,12 +3408,12 @@
 мысырбогъдайыджылыкъ	кукурузоводство	seyran_rus_krt
 мысыршынас	египтолог	seyran_rus_krt
 мысыршынаслыкъ	египтология	seyran_rus_krt
-мышыкъ-сычан	кошки-мышки	seyran_rus_krt
 мэрия	мэрия	seyran_rus_krt
 мюзик-холл	мюзик-холл	seyran_rus_krt
 мюзикл	мюзикл	seyran_terminology
 мюрид	мюрид	seyran_rus_krt
 мюридизм	мюридизм	seyran_rus_krt
+набзы	пульс	seyran_rus_krt
 навага	навага	seyran_rus_krt
 навалоотбойка	навалоотбойка	seyran_rus_krt
 навалоотбойщик	навалоотбойщик	seyran_rus_krt
@@ -3503,6 +3428,7 @@
 нактоуз	нактоуз	seyran_rus_krt
 налим	налим	seyran_rus_krt
 намалюмлыкъ	безвестность	seyran_rus_krt
+наманган	Наманган (топоним)	places
 наместничество	наместничество	seyran_terminology
 напалм	напалм	seyran_rus_krt
 напалмлы	напалмовый	seyran_rus_krt
@@ -3674,6 +3600,7 @@
 озена	озена	seyran_terminology
 озонация	озонация	seyran_rus_krt
 озьбашынджылыкъ	самоволие	seyran_krt_rus
+озьбекстан	Узбекистан (топоним)	places
 озьлериндже	по-своему	seyran_krt_rus
 озюндже	по-своему	seyran_krt_rus
 озюнджесине	по-своему	seyran_krt_rus
@@ -3694,24 +3621,19 @@
 оксит	окись	seyran_terminology
 октябрист	октябристы	seyran_terminology
 октябрят	октябрёнок	seyran_terminology
-окъув-язув	грамота	seyran_rus_krt
 окюне-окюне	перенося обиду	seyran_krt_rus
 олдюрмек	выпустить кишки	seyran_rus_krt
 олелер	мрут как мухи	seyran_rus_krt
 олерим	я разобьюсь в лепёшку, а добьюсь своего	seyran_rus_krt
 олигархик	олигархический	seyran_rus_krt
 олигофрения	олигофрения	seyran_terminology
-олля-я	вот тебе на!, вот те раз!, вот тебе и раз!	seyran_rus_krt
 олмайджакънынъ-олмайджагъы	законченный негодяй	seyran_rus_krt
-олса-олды	как бы там ни было	seyran_krt_rus
 олсенген	в обрез	seyran_rus_krt
 ольчем	замер	seyran_rus_krt
 ольчене-бильмек	возможность измерения	seyran_krt_rus
 ольченип-бичильмек	всесторонне обдумывать	seyran_krt_rus
 олюхане	мертвецкая	seyran_rus_krt
-оля-я	Эка важность! велика важност!	seyran_rus_krt
 омограф	омограф	seyran_rus_krt
-онгъадже	до десяти	seyran_krt_rus
 онкуреш	десятиборье	seyran_terminology
 онлайн	онлайн	seyran_terminology
 онтогенез	онтогенез	seyran_terminology
@@ -3721,11 +3643,9 @@
 онъаякъ	коновод	seyran_krt_rus
 онынъджасына	он считает, что этого мало	seyran_rus_krt
 оогоний	оогоний	seyran_terminology
-опера-балет	опера-балет	seyran_terminology
 опера-буфф	опера-буфф	seyran_terminology
 опера-сериа	опера-сериа	seyran_terminology
 оператив	оперативный	seyran_rus_krt
-оппала-а	вот тебе на!, вот те раз!, вот тебе и раз!	seyran_rus_krt
 оппозицион	оппозиционный	seyran_rus_krt
 оппортунизм	оппортунизм	seyran_rus_krt
 опричина	опричина	seyran_terminology
@@ -3744,11 +3664,9 @@
 орнаментика	орнаментика	seyran_terminology
 орнтитолог	орнитолог	seyran_rus_krt
 орталанкъуш	овсянка	seyran_terminology
-ортасынадже	до середины	seyran_krt_rus
 ортаэльчи	посланник	seyran_terminology
 ортюк	покрытый	seyran_krt_rus
 орфограмма	орфограмма	seyran_terminology
-орч-орч	возглас	seyran_krt_rus
 орьм	плетение	seyran_rus_krt
 орьмечифт	витая пара	seyran_terminology
 осетия	Осетия	seyran_terminology
@@ -3890,7 +3808,6 @@
 петроль	чёрное золото	seyran_rus_krt
 петунья	петуния	seyran_terminology
 печенег	печенег	seyran_rus_krt
-пи-сайы	пи-число	seyran_terminology
 пианино	пианино	seyran_rus_krt
 пигментация	пигментация	seyran_rus_krt
 пижма	пижма	seyran_rus_krt
@@ -3989,9 +3906,6 @@
 предпарламент	предпарламент	seyran_terminology
 прелиминарии	прелиминарии	seyran_terminology
 прерогатива	прерогатива	seyran_terminology
-пресс-атташе	пресс-атташе	seyran_terminology
-пресс-бюро	пресс-бюро	seyran_terminology
-пресс-конференция	пресс-конференция	seyran_terminology
 престиж	престиж	seyran_terminology
 преториан	преторианцы	seyran_terminology
 преференция	преференции	seyran_terminology
@@ -4046,7 +3960,6 @@
 путёака	путёвка	seyran_rus_krt
 пушкиннинъ	поэзия Пушкина, крымскотатарских поэтов Шевкъи Бекторе, Амди Герайбая, Бекира Чо	seyran_rus_krt
 пятидесятник	пятидесятники	seyran_terminology
-раат-раат	спокойно	seyran_rus_krt
 рабфак	рабфак	seyran_terminology
 раввин	раввин	seyran_rus_krt
 рагъбетлендирм	поощрение	seyran_rus_krt
@@ -4064,7 +3977,6 @@
 развёртка	развёртка	seyran_rus_krt
 разг	застудиться	seyran_rus_krt
 разминка	разминка	seyran_terminology
-разряд-разряд	порязрядно	seyran_terminology
 районларара	межрайонный	seyran_rus_krt
 ракетка	ракетка	seyran_rus_krt
 рамакъ	брызгать	seyran_krt_rus
@@ -4218,10 +4130,9 @@
 салпыкъулакъ	лопоухий	seyran_rus_krt
 салтыкъие	абсолютизм	seyran_krt_rus
 салфетка	салфетка	seyran_rus_krt
-салыгъадже	до вторника	seyran_krt_rus
 сальмонеллёз	сальмонеллёз	seyran_rus_krt
+самаркъанд	Самарканд (топоним)	places
 санаткяране	искусный	seyran_krt_rus
-санаторий-курорт	санаторно-курортный	seyran_rus_krt
 сангвин	сангвин	seyran_terminology
 санинструктор	санинструктор	seyran_rus_krt
 сановник	сановник	seyran_rus_krt
@@ -4282,7 +4193,6 @@
 сепаратист	сепаратист	seyran_terminology
 септтаккорд	квинтсекстаккорд	seyran_terminology
 серб	серб	seyran_rus_krt
-сербест-сербест	беспрепятственно	seyran_rus_krt
 сербия	Сербия	seyran_terminology
 сербиялы	сербы	seyran_terminology
 сервант	сервант	seyran_rus_krt
@@ -4481,7 +4391,6 @@
 счетовод	счетовод	seyran_rus_krt
 съёмка	съёмка	seyran_rus_krt
 сыворотка	сыворотка	seyran_rus_krt
-сызыкъ-сызыкъ	бороздчатый	seyran_rus_krt
 сызынты	выпот	seyran_rus_krt
 сыклыкъ	частота	seyran_terminology
 сыкъыкъ	сжатый	seyran_krt_rus
@@ -4539,7 +4448,6 @@
 танплощадка	танцплощадка	seyran_rus_krt
 тантьема	тантьема	seyran_terminology
 танытувтанытмакъ	представление	seyran_krt_rus
-тап-таз	совершенно лысый	seyran_rus_krt
 тапылм	находка	seyran_rus_krt
 тапёр	тапёр	seyran_terminology
 тар-тар	тар-тар	seyran_terminology
@@ -4550,10 +4458,9 @@
 тарихий-революцион	иторико-революционный	seyran_rus_krt
 тарихий-фельсефий	историко-философский	seyran_rus_krt
 тарихий-филологик	историко-филологический	seyran_rus_krt
-тарихий-эдебий	историко-литературный	seyran_rus_krt
 тасавуф	суфизм	seyran_terminology
 тасыр-тусыр	со стуком	seyran_rus_krt
-тафсилятсыз	необстоятельный	seyran_rus_krt
+ташкент	Ташкент (топоним)	places
 ташкомюр	каменоугольный	seyran_rus_krt
 таянч	опорный	seyran_terminology
 теаинленмеген	необеспеченный	seyran_rus_krt
@@ -4569,10 +4476,8 @@
 телевидение	телевидение	seyran_rus_krt
 телекоммуникация	телекоммуникации	seyran_terminology
 телефильм	телефильм	seyran_rus_krt
-телефон-автомат	телефон-автомат	seyran_krt_rus
 телечат	телечат	seyran_krt_rus
 тельняшка	тельняшка	seyran_rus_krt
-теляшлыкъ	тревожность	seyran_rus_krt
 тематика	тематика	seyran_rus_krt
 тембел	ленивцы	seyran_terminology
 темел	начала	seyran_rus_krt
@@ -4619,7 +4524,6 @@
 техкъикъат	следственный	seyran_rus_krt
 техминимум	техминимум	seyran_rus_krt
 технократия	технократия	seyran_rus_krt
-тешеббюскярлыкъ	инициативность	seyran_terminology
 тибет	Тибет	seyran_terminology
 тиверли	тиверцы	seyran_terminology
 тигъ	вязальный крючок	seyran_rus_krt
@@ -4634,7 +4538,6 @@
 тирилейин	живьём	seyran_rus_krt
 тирильттильген	оживлённый	seyran_rus_krt
 тиркельмек	прицепиться	seyran_rus_krt
-тирсегинедже	по локоть	seyran_rus_krt
 тиртремек	вострепетать	seyran_rus_krt
 титул	титул	seyran_rus_krt
 тишлме	укус	seyran_rus_krt
@@ -4700,7 +4603,6 @@
 турюзоту	глициния	seyran_terminology
 тутемек	задымить	seyran_rus_krt
 тутти	тутти	seyran_terminology
-тутып-тутып	наощупь	seyran_rus_krt
 туфелька	туфелька	seyran_terminology
 туяман	я чувствую	seyran_krt_rus
 тымавнынъ-тымавы	жуткий насморк	seyran_rus_krt
@@ -4711,7 +4613,6 @@
 тэсис	учреждение	seyran_terminology
 тюбю-тамырындан	в корне	seyran_krt_rus
 тюетабан	мать-и-мачеха	seyran_terminology
-тюневингедже	до вчерашнего дня	seyran_rus_krt
 тюрколог	тюрколог	seyran_rus_krt
 тюркология	тюркологический	seyran_rus_krt
 тюркперест	туркофил	seyran_terminology
@@ -4722,7 +4623,6 @@
 тягло	тягло	seyran_terminology
 тёгереклем	закругление	seyran_rus_krt
 тёкти-сачты	он всё поразливал и пораскидал	seyran_krt_rus
-тёпесинедже	доверху	seyran_rus_krt
 уджейрелерара	межклеточный	seyran_rus_krt
 уджюзгъа	задёшево	seyran_rus_krt
 уджюмлар	нападки	seyran_krt_rus
@@ -4734,7 +4634,6 @@
 узурпатор	узурпатор	seyran_terminology
 узурпация	узурпация	seyran_terminology
 уйгур	уйгур	seyran_rus_krt
-уйлегедже	до полудня до обеда	seyran_rus_krt
 уймакъ	приспособиться	seyran_rus_krt
 укъ-укъсызлыкъ	бесправное положение	seyran_rus_krt
 укюметлерара	межправительственный	seyran_rus_krt
@@ -4768,7 +4667,6 @@
 урьметлейиджи	уважительный	seyran_rus_krt
 урядник	урядник	seyran_terminology
 уснюкъабул	горячий приём	seyran_rus_krt
-усулу-джедит	новый метод	seyran_rus_krt
 усьню-тесаддуф	счастливое стечение обстоятельств	seyran_rus_krt
 утанм	смущение	seyran_rus_krt
 утилита	утилита	seyran_terminology
@@ -4812,6 +4710,7 @@
 фенотип	фенотип	seyran_terminology
 фенхель	фенхель	seyran_terminology
 феодаль	феодальный	seyran_rus_krt
+фергъана	Фергана (топоним)	places
 ферд	особь	seyran_terminology
 фермата	фермата	seyran_terminology
 ферула	ферула	seyran_terminology
@@ -4908,7 +4807,6 @@
 хаддехане	металлопрокатный цех	seyran_rus_krt
 хаинликджесине	изменнический	seyran_rus_krt
 хактивизм	хактивизм	seyran_terminology
-халкъ-демократик	народно-демократический	seyran_rus_krt
 ханибалыкъ	ёрш	seyran_terminology
 ханымэли	жимолость	seyran_rus_krt
 характеристик	характеристический	seyran_terminology
@@ -4919,7 +4817,6 @@
 хедер	хедер	seyran_terminology
 хезаде	резеда	seyran_terminology
 химер	химеры	seyran_terminology
-хинд-авропа	индоевропейский	seyran_rus_krt
 хинд-авропалы	Индо-европейцы	seyran_terminology
 хиндокитай	Индокитай	seyran_terminology
 хиндшынас	индолог	seyran_rus_krt
@@ -4949,7 +4846,6 @@
 хрымчах	крымчаки	seyran_terminology
 хунлар	гунны	seyran_rus_krt
 хунта	хунта	seyran_terminology
-хызметкярлыкъ	лакейство	seyran_rus_krt
 хыначичек	бальзамин	seyran_rus_krt
 хырлымыдыр	я с ним не знаком, что он за человек	seyran_krt_rus
 хырсызмыдыр	я с ним не знаком, что он за человек	seyran_krt_rus
@@ -4987,7 +4883,6 @@
 чапып-чапкъалап	обега всех своих друзей	seyran_rus_krt
 чартизм	чартизм	seyran_terminology
 чарчартавукъ	цесарка	seyran_terminology
-чаршенбегедже	до среды	seyran_krt_rus
 частушка	частушка	seyran_rus_krt
 чатламаяз	трескучий мороз	seyran_krt_rus
 чатырдагъ	Чатыр-Даг	seyran_terminology
@@ -5009,6 +4904,7 @@
 чиллебурун	аистник	seyran_terminology
 чиновник	чиновник	seyran_terminology
 чипсет	чипсет	seyran_terminology
+чирчикъ	Чирчик (топоним)	places
 чокъакимиетчилик	многвластие	seyran_rus_krt
 чокъашамакъ	пресытиться едой	seyran_rus_krt
 чокъкошелик	многоугольник	seyran_rus_krt
@@ -5050,7 +4946,6 @@
 шарик	шарик	seyran_rus_krt
 шарлатан	шарлатан	seyran_rus_krt
 шахмат	шахматы	seyran_terminology
-шашкъын-шашкъын	с недоумением	seyran_rus_krt
 швед	швед	seyran_rus_krt
 швейцар	швейцар	seyran_rus_krt
 швейцария	Швейцария	seyran_rus_krt
@@ -5068,14 +4963,12 @@
 шерефлем	восхваление	seyran_rus_krt
 шест	шест	seyran_rus_krt
 шефаф	лунный камень	seyran_rus_krt
-шеэргедже	до города	seyran_krt_rus
 шеэрлерара	междугородный	seyran_rus_krt
 шииршынаслыкъ	стиховедение	seyran_rus_krt
 шииршынаслыкь	стиховедение	seyran_terminology
 шиит	шииты	seyran_terminology
 шиитлик	шиизм	seyran_terminology
 шималь-атлантик	северо-атлантический	seyran_terminology
-шимдигедже	доныне	seyran_rus_krt
 шифоньер	шифоньер	seyran_rus_krt
 шифр	шифр	seyran_terminology
 шифрлеме	шифрование	seyran_terminology
@@ -5098,7 +4991,6 @@
 шпунтгебель	шпунтгебель	seyran_terminology
 шпунтубель	шпунтубель	seyran_terminology
 шраф	штраф	seyran_rus_krt
-штаб-квартира	штаб-квартира	seyran_terminology
 штапель	штапель	seyran_rus_krt
 штапик	штапик	seyran_terminology
 штора	штора	seyran_rus_krt
@@ -5116,7 +5008,6 @@
 ынтылм	устремление	seyran_rus_krt
 ынтылыджы	взыскующий	seyran_rus_krt
 эбертист	эбертисты	seyran_terminology
-эвгедже	до дома	seyran_krt_rus
 эвдемонизм	эвдемонизм	seyran_terminology
 эволюцион	эволюционный	seyran_rus_krt
 эволюционизм	эволюционизм	seyran_terminology
@@ -5128,7 +5019,6 @@
 эгрельтиоту	папоротник	seyran_terminology
 эдебнятшынаслыкъ	литературоведение	seyran_terminology
 эдематоз	эдематозный	seyran_terminology
-эдеп-ахлякъ	политика, мораль, религия, философия, искусство – явления надстроечные	seyran_rus_krt
 эйдетизм	эйдетизм	seyran_terminology
 эйзенах	эйзенахцы	seyran_terminology
 эйфория	эйфория	seyran_rus_krt
@@ -5173,7 +5063,6 @@
 эллинг	эллинг	seyran_rus_krt
 эллишер-эллишер	по пятьдесят	seyran_rus_krt
 элодея	элодея	seyran_terminology
-эль-фатиха	фатиха	seyran_terminology
 эльчыпма	аплодисменты	seyran_terminology
 эмансипация	эмансипация	seyran_terminology
 эменмантары	дубовик	seyran_terminology
@@ -5184,7 +5073,6 @@
 эмпириокритицизм	эмпириокритицизм	seyran_terminology
 эмуляция	эмуляция	seyran_terminology
 энгинар	артишок	seyran_rus_krt
-эндигедже	до сих пор	seyran_krt_rus
 эндодерма	эндодерма	seyran_terminology
 энотера	ослинник	seyran_terminology
 энтелехия	энтелехия	seyran_terminology
@@ -5201,7 +5089,6 @@
 эратема	эратема	seyran_terminology
 эргономика	эргономика	seyran_terminology
 эрджаймелевше	анютины глазки	seyran_terminology
-эркянында	в составе	seyran_krt_rus
 эрмитаж	эрмитаж	seyran_terminology
 эрозия	эрозия	seyran_terminology
 эсаплам	счётный	seyran_terminology
@@ -5218,7 +5105,6 @@
 эстониялы	эстонец	seyran_rus_krt
 эстроген	эстроген	seyran_terminology
 эсэсчи	эсэсовец	seyran_terminology
-эт-сют	мясомолочный	seyran_rus_krt
 этиология	этиология	seyran_terminology
 этногенез	этногенез	seyran_terminology
 этнопсихология	этнопсихология	seyran_terminology
@@ -5240,7 +5126,6 @@
 ювелир	ювелир	seyran_rus_krt
 юздели	сотые	seyran_terminology
 юзьлем	упрёк	seyran_rus_krt
-юзю-къоюн	ничком	seyran_rus_krt
 юзю-юзюне	лицом к лицу	seyran_krt_rus
 юзюкоту	наперстянка	seyran_rus_krt
 юзюнджи	сотенный	seyran_rus_krt
@@ -5269,9 +5154,9 @@
 ялпакъмыйыкълы	пластинчатоусые	seyran_terminology
 ямьям	людоед	seyran_rus_krt
 ямьямлыкъ	каннибализм	seyran_rus_krt
+янгийол	Янгиюль (топоним)	places
 янмакъ-языкъсынмакъ	испытывать переживание и жалость	seyran_krt_rus
 янъгьыравукълыкь	звучность	seyran_terminology
-янъыдан-янъы	совершенно новый	seyran_rus_krt
 янъыджасына	на новый лад	seyran_rus_krt
 янъылыкьчылыкъ	новаторство	seyran_terminology
 янычер	янычары	seyran_terminology
@@ -5294,7 +5179,6 @@
 ярымтюзлюк	полуплоскость	seyran_terminology
 ярымтёгерек	полукруг	seyran_terminology
 ярымчевре	полуокружность	seyran_terminology
-ярынгъадже	до завтра	seyran_rus_krt
 ярысахра	полупустыня	seyran_terminology
 ярысозукъ	полугласные	seyran_terminology
 ярытон	полутон	seyran_terminology
@@ -5308,7 +5192,6 @@
 ящур	ящур	seyran_rus_krt
 ёдоформ	йодоформ	seyran_rus_krt
 ёксузлыкъ	недостатки	seyran_rus_krt
-ёкъ-ёкъ	не думаю	seyran_rus_krt
 ёлкостергич	путеводитель	seyran_rus_krt
 ёнетиджи	отправитель	seyran_terminology
 ёнъулмагъан	неотёсаный	seyran_rus_krt
