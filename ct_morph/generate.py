@@ -74,7 +74,7 @@ def _by_lemma() -> dict[str, list[dict]]:
 
 def _parse_feats(feats: str | list[str]) -> list[str]:
     if isinstance(feats, str):
-        feats = [f for f in re.split(r"[\s+\-]+(?=[A-Za-zА-Яа-я])", feats.strip()) if f]
+        feats = [f for f in re.split(r"[\s+\-]+", feats.strip()) if f]   # в глоссах дефиса нет: 1SG, POSS.3
     return [f.strip() for f in feats if f.strip()]
 
 
