@@ -3,6 +3,7 @@
 
   python eval/ctx_tool.py ctx  <файл реплик> <с> <по>     справка к репликам [с, по] (номера с 1)
   python eval/ctx_tool.py check <файл перевода>           замечания анализатора по каждой реплике
+  python eval/ctx_tool.py gen <лемма> <признаки…>        синтез формы: бармакъ FUT COP.1PL → бараджакъмыз
 
 Файл реплик — строки «NNN. чч:мм:сс.ммм --> чч:мм:сс.ммм | текст» (или «начало --> конец | текст»).
 Справка компактная: словарные кандидаты (3 на слово, без служебных), параграфы пособия (только названия),
@@ -75,5 +76,9 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     if sys.argv[1] == "ctx":
         ctx(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
+    elif sys.argv[1] == "gen":      # gen <лемма> <признаки…> — синтез формы (ct_morph/generate.py)
+        from ct_morph.generate import generate
+        for f in generate(sys.argv[2], sys.argv[3:], top=3):
+            print(f.form, f.morphs, f"(в корпусе {f.freq})" if f.freq else "")
     else:
         check(sys.argv[2])

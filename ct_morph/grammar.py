@@ -139,7 +139,7 @@ MORPHS: list[Morph] = [
     M("imp.3", "IMP.3", "пусть (-сын)", "sIн", ["V0", "VVOICE", "VNEG"], "VIMP3"),
     M("imp.2pl", "IMP.2PL", "(сделайте) (-ынъыз)", "C:IнъIz V:нъIz", ["V0", "VVOICE", "VNEG"], "END"),
     # окончания лица: после настоящего (-а)
-    M("prs.1sg", "1SG", "я", "м C:Iм", ["VPRES"], "END"),
+    M("prs.1sg", "1SG", "я", "V:м C:Iм", ["VPRES"], "END"),   # бара-м, окъу-й-ым
     M("prs.2sg", "2SG", "ты", "sIнъ", ["VPRES"], "END"),
     M("prs.1pl", "1PL", "мы", "mIz", ["VPRES"], "END"),
     M("prs.2pl", "2PL", "вы", "sIнъIz", ["VPRES"], "END"),

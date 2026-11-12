@@ -255,8 +255,29 @@ def check_kt(text: str) -> list[str]:
                     not any(russian_name(s) for s in stems):
                 bad.append(f"{w} — корня нет в словаре")
         elif any(n.startswith(("гармония", "звонкость", "без выпадения")) or "не выпадает" in n for n in res[0].notes):
-            bad.append(f"{w} — {res[0].morphs}: {'; '.join(res[0].notes)}")
+            fix = _better_form(w, res[0], any_form=True)
+            bad.append(f"{w} — {res[0].morphs}: {'; '.join(res[0].notes)}" + (f" → правильно: {fix}" if fix else ""))
+        elif len(res[0].segments) > 1 and (fix := _better_form(w, res[0])):
+            bad.append(f"{w} — {res[0].lemma} {res[0].gloss.split('-', 1)[-1]}: обычно пишется {fix}")
     return bad
+
+
+def _better_form(w: str, a, any_form: bool = False) -> str | None:
+    """Синтез той же формы (лемма + те же аффиксы). any_form — для слов с нарушением: лучший синтез, если он
+    другой; иначе — только когда синтезированная форма встречается в корпусе, а исходная нет (аякъы → аягъы)."""
+    from .generate import _corpus_freq, generate
+    if a.lemma is None or any(s.id in ("irr", "") or s.id.startswith("aux") for s in a.segments[1:]):
+        return None
+    try:
+        g = generate(a.lemma, [i for _, i in a.path], top=1)
+    except Exception:
+        return None
+    if not g or g[0].form == w.lower():
+        return None
+    if any_form:
+        return g[0].form
+    freq = _corpus_freq()
+    return g[0].form if g[0].freq >= 3 and freq.get(w.lower(), 0) == 0 else None
 
 
 # ------------------------------------------------------------------ вызов Claude
