@@ -171,6 +171,13 @@ def materials(text: str, direction: str) -> tuple[str, list[str]]:
     ex = phrase_examples(text, direction)
     if ex:
         out += "<примеры из разговорника>\n" + "\n".join(ex) + "\n</примеры из разговорника>\n\n"
+    try:
+        from . import tm
+        tm_ex = tm.format_examples(tm.search(text, direction, k=8), direction)
+    except FileNotFoundError:          # нет файла пар ct_mt — работаем без памяти переводов
+        tm_ex = []
+    if tm_ex:
+        out += "<похожие пары из корпуса>\n" + "\n".join(tm_ex) + "\n</похожие пары из корпуса>\n\n"
     return out, [s["key"] for s in secs]
 
 

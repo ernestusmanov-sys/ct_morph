@@ -6,7 +6,7 @@
 
 Файл реплик — строки «NNN. чч:мм:сс.ммм --> чч:мм:сс.ммм | текст» (или «начало --> конец | текст»).
 Справка компактная: словарные кандидаты (3 на слово, без служебных), параграфы пособия (только названия),
-строки разбора ошибок, примеры разговорника.
+строки разбора ошибок, примеры разговорника, похожие пары из корпуса ct_mt (ct_morph/tm.py) — к каждой реплике.
 """
 from __future__ import annotations
 
@@ -17,8 +17,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from ct_morph import grammar_index as gi  # noqa: E402
+from ct_morph import tm  # noqa: E402
 from ct_morph.translator import _dict, _morph, check_kt, phrase_examples, ru_lemma_set  # noqa: E402
 
+TM_K = 4   # образцов из памяти переводов на реплику
 LINE = re.compile(r"^\s*(?:\d+\.\s*)?([\d:.]+\s*-->\s*[\d:.]+)\s*\|\s*(.*)$")
 STOP = {"и", "а", "но", "в", "на", "с", "к", "у", "о", "по", "за", "из", "от", "до", "не", "ни", "же", "ли", "бы",
         "то", "что", "как", "это", "так", "вот", "ну", "я", "ты", "он", "она", "мы", "вы", "они", "быть", "да", "нет"}
@@ -52,6 +54,11 @@ def ctx(path, a, b):
         print("\n# разбор ошибок:\n" + "\n".join(corr))
     if ex:
         print("\n# разговорник:\n" + "\n".join(ex))
+    print("\n# похожие пары (память переводов, по репликам):")
+    for i, (_, t) in enumerate(rs, a):
+        tm_ex = tm.search(t, "ru-kt", k=TM_K)
+        if tm_ex:
+            print(f"{i}| " + "\n   ".join(tm.format_examples(tm_ex)))
 
 
 def check(path):

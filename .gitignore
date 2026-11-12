@@ -5,3 +5,4 @@ __pycache__/
 .env
 data/sentences.txt
 Новая папка/
+data/tm_index.pkl
