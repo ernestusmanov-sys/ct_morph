@@ -1,0 +1,702 @@
+[
+ {
+  "kt": "ишни сонъуна чыкъмакъ",
+  "ru": "довести дело до конца",
+  "source": "lugat_examples",
+  "group": "lugat:45892",
+  "split": "test"
+ },
+ {
+  "kt": "баре оджа олгъай эди",
+  "ru": "лучше бы стала она учителем",
+  "source": "lugat_examples",
+  "group": "lugat:57193",
+  "split": "test"
+ },
+ {
+  "kt": "каминге даа одун къоймакъ",
+  "ru": "подложить дров в камин",
+  "source": "lugat_examples",
+  "group": "lugat:63965",
+  "split": "test"
+ },
+ {
+  "kt": "баланы мектепкедже алып бармакъ",
+  "ru": "довести ребёнка до школы",
+  "source": "lugat_examples",
+  "group": "lugat:45892",
+  "split": "test"
+ },
+ {
+  "kt": "ишнинъ муим вакъты",
+  "ru": "важный момент работы",
+  "source": "lugat_examples",
+  "group": "lugat:59002",
+  "split": "test"
+ },
+ {
+  "kt": "бабадан оксюз къалмакъ",
+  "ru": "осиротеть, остаться без отца",
+  "source": "lugat_examples",
+  "group": "lugat:32953",
+  "split": "test"
+ },
+ {
+  "kt": "шиирлерни эзберден пек яхшы окъумакъ",
+  "ru": "замечательно читать стихи наизусть",
+  "source": "lugat_examples",
+  "group": "lugat:48828",
+  "split": "test"
+ },
+ {
+  "kt": "сарана, сары занбакъ",
+  "ru": "царские кудри, царский скипетр",
+  "source": "lugat_examples",
+  "group": "lugat:79970",
+  "split": "test"
+ },
+ {
+  "kt": "бореклер быкъыр-быкъыр ягъ ичинде къайнай эди",
+  "ru": "пирожки жарятся в кипящем масле",
+  "source": "lugat_examples",
+  "group": "lugat:34828",
+  "split": "test"
+ },
+ {
+  "kt": "ондан яхшы кимсе йырлап оламаз",
+  "ru": "лучше его никто не споёт",
+  "source": "lugat_examples",
+  "group": "lugat:57193",
+  "split": "test"
+ },
+ {
+  "kt": "ресимнинъ боялары агъаргъан, ресимдеки бояларнынъ тюсю къачкъан",
+  "ru": "краски на картине зажухли",
+  "source": "lugat_examples",
+  "group": "lugat:48261",
+  "split": "test"
+ },
+ {
+  "kt": "ошекнен къулагъы толгъан",
+  "ru": "он напичкан сплетнями",
+  "source": "lugat_examples",
+  "group": "lugat:60684",
+  "split": "test"
+ },
+ {
+  "kt": "ельден сачлар чыбала",
+  "ru": "волосы от ветра лохматятся",
+  "source": "lugat_examples",
+  "group": "lugat:57098",
+  "split": "test"
+ },
+ {
+  "kt": "озь адыны ойып язмакъ",
+  "ru": "вырезать своё имя",
+  "source": "lugat_examples",
+  "group": "lugat:42516",
+  "split": "test"
+ },
+ {
+  "kt": "бу яланджыны онынъ кореджек козю ёкъ",
+  "ru": "он ненавидит этого лгуна",
+  "source": "lugat_examples",
+  "group": "lugat:61558",
+  "split": "test"
+ },
+ {
+  "kt": "бутюн ишлерни манъа юкледи",
+  "ru": "он свалил все дела на меня",
+  "source": "lugat_examples",
+  "group": "lugat:66876",
+  "split": "test"
+ },
+ {
+  "kt": "Топлашувлар залы биринджи къаттадыр.",
+  "ru": "Где зал заседаний?",
+  "source": "phrasebook",
+  "group": "pb:топлашувлар залы биринджи (экинджи) къаттадыр.",
+  "split": "test"
+ },
+ {
+  "kt": "бала багъчасынынъ мудири олмакъ",
+  "ru": "заведовать детским садом",
+  "source": "lugat_examples",
+  "group": "lugat:47745",
+  "split": "test"
+ },
+ {
+  "kt": "масрафкъа алты юз рубле къалды",
+  "ru": "на расходы осталось шестьсот рублей",
+  "source": "lugat_examples",
+  "group": "lugat:62776",
+  "split": "test"
+ },
+ {
+  "kt": "къапыны омузынен итермек",
+  "ru": "напереть на дверь плечом",
+  "source": "lugat_examples",
+  "group": "lugat:60652",
+  "split": "test"
+ },
+ {
+  "kt": "бугуньки тавукъ ярынки къаздан яхшыдыр",
+  "ru": "лучше синица в руки, чем журавль в небе",
+  "source": "lugat_examples",
+  "group": "lugat:57193",
+  "split": "test"
+ },
+ {
+  "kt": "аскерий итирам косьтермек",
+  "ru": "оказывать воинские почести",
+  "source": "lugat_examples",
+  "group": "lugat:9412",
+  "split": "test"
+ },
+ {
+  "kt": "бир къараргъа кельмек",
+  "ru": "прийти к решению",
+  "source": "lugat_examples",
+  "group": "lugat:66527",
+  "split": "test"
+ },
+ {
+  "kt": "етишмемезликлер яваш-яваш ёкъ ола",
+  "ru": "недостатки постепенно изживаются",
+  "source": "lugat_examples",
+  "group": "lugat:50985",
+  "split": "test"
+ },
+ {
+  "kt": "шукюрлер олсун, сагъ-селяметмиз",
+  "ru": "слава Богу, мы все живы, здоровы",
+  "source": "lugat_examples",
+  "group": "lugat:30734",
+  "split": "test"
+ },
+ {
+  "kt": "озюни кимсин-ким беллеген адам",
+  "ru": "очень уж он самоуверенный человек",
+  "source": "lugat_examples",
+  "group": "lugat:66806",
+  "split": "test"
+ },
+ {
+  "kt": "Сув шатыр-шатыр къайнай",
+  "ru": "вода с шумом кипит",
+  "source": "lugat_examples",
+  "group": "lugat:21916",
+  "split": "test"
+ },
+ {
+  "kt": "озюни къабаатсыз этип косьтермек",
+  "ru": "разыгрывать невинного ягнёнка",
+  "source": "phrases",
+  "group": "lemma:гъарипчик",
+  "split": "test"
+ },
+ {
+  "kt": "сув сыкъынтысы чекмек",
+  "ru": "испытывать недостаток в воде",
+  "source": "lugat_examples",
+  "group": "lugat:21916",
+  "split": "test"
+ },
+ {
+  "kt": "атлетик пичимли йигит",
+  "ru": "парень атлетического телосложения",
+  "source": "lugat_examples",
+  "group": "lugat:36023",
+  "split": "test"
+ },
+ {
+  "kt": "о къайдадыр кетти",
+  "ru": "он куда-то ушёл",
+  "source": "lugat_examples",
+  "group": "lugat:55690",
+  "split": "test"
+ },
+ {
+  "kt": "бугунь ава яхшыджа",
+  "ru": "сегодня погода лучше",
+  "source": "lugat_examples",
+  "group": "lugat:57193",
+  "split": "test"
+ },
+ {
+  "kt": "кокреги гъыж-гъыж, лаф этамай",
+  "ru": "в груди всё хрипит, не может говорить",
+  "source": "lugat_examples",
+  "group": "lugat:5928",
+  "split": "test"
+ },
+ {
+  "kt": "эвнинъ юкъары къаты",
+  "ru": "верхний этаж дома",
+  "source": "lugat_examples",
+  "group": "lugat:32139",
+  "split": "test"
+ },
+ {
+  "kt": "мен тандырнынъ отында къалдым",
+  "ru": "я попал в огонь тандыра",
+  "source": "lugat_examples",
+  "group": "lugat:17718",
+  "split": "test"
+ },
+ {
+  "kt": "лугъат устюнде тырышып ишлемек",
+  "ru": "коптеть над словарём",
+  "source": "lugat_examples",
+  "group": "lugat:54616",
+  "split": "test"
+ },
+ {
+  "kt": "базар кунюнден сонъ",
+  "ru": "после выходного дня",
+  "source": "lugat_examples",
+  "group": "lugat:42941",
+  "split": "test"
+ },
+ {
+  "kt": "шалны омузларына ташламакъ",
+  "ru": "набросить на себя шаль",
+  "source": "lugat_examples",
+  "group": "lugat:59627",
+  "split": "test"
+ },
+ {
+  "kt": "о кеткенинден берли",
+  "ru": "с того момента, как он уехал",
+  "source": "lugat_examples",
+  "group": "lugat:59002",
+  "split": "test"
+ },
+ {
+  "kt": "сормакъ айып олмасын",
+  "ru": "извините за нескромный вопрос",
+  "source": "lugat_examples",
+  "group": "lugat:50870",
+  "split": "test"
+ },
+ {
+  "kt": "терен бир муаббет беслемек",
+  "ru": "чувствовать глубокую любовь",
+  "source": "lugat_examples",
+  "group": "lugat:15477",
+  "split": "test"
+ },
+ {
+  "kt": "бу бала назарлангъан",
+  "ru": "этого ребёнка сглазили",
+  "source": "lugat_examples",
+  "group": "lugat:16080",
+  "split": "test"
+ },
+ {
+  "kt": "бала тиш чыкъара",
+  "ru": "у ребёнка стали расти зубы",
+  "source": "lugat_examples",
+  "group": "lugat:24851",
+  "split": "test"
+ },
+ {
+  "kt": "фрезаджы детальни ишлей",
+  "ru": "фрезеровщик обрабатывает деталь",
+  "source": "lugat_examples",
+  "group": "lugat:27706",
+  "split": "test"
+ },
+ {
+  "kt": "хошсузлыкъ олмасын деп, хошсузлыкъкъа ёл бермемек ичюн, хошсузлыкътан къачынмакъ ичюн",
+  "ru": "во избежание неприятности",
+  "source": "lugat_examples",
+  "group": "lugat:50799",
+  "split": "test"
+ },
+ {
+  "kt": "о эр вакъыт бизге келип тура",
+  "ru": "он вхожий в наш дом",
+  "source": "lugat_examples",
+  "group": "lugat:41563",
+  "split": "test"
+ },
+ {
+  "kt": "бир шейнинъ оладжагъына инанмакъ",
+  "ru": "верить в возможность чего-л.",
+  "source": "lugat_examples",
+  "group": "lugat:40364",
+  "split": "test"
+ },
+ {
+  "kt": "о озь баласыны севгенде-севе",
+  "ru": "она очень любит своих детей",
+  "source": "lugat_examples",
+  "group": "lugat:20677",
+  "split": "test"
+ },
+ {
+  "kt": "кошегедже алып бармакъ",
+  "ru": "довести до угла",
+  "source": "lugat_examples",
+  "group": "lugat:45892",
+  "split": "test"
+ },
+ {
+  "kt": "окъутма усулларыны мукеммеллештирмек",
+  "ru": "совершенствовать методы обучения",
+  "source": "lugat_examples",
+  "group": "lugat:67765",
+  "split": "test"
+ },
+ {
+  "kt": "терекке тырмашып чыкъмакъ",
+  "ru": "взобраться на дерево",
+  "source": "lugat_examples",
+  "group": "lugat:25923",
+  "split": "test"
+ },
+ {
+  "kt": "бир ерге барылса яхшы олур эди",
+  "ru": "поехать бы куда-нибудь",
+  "source": "lugat_examples",
+  "group": "lugat:55689",
+  "split": "test"
+ },
+ {
+  "kt": "автоматлаштырылгъан информация системалары ве оларнынъ технологияларыны теминлеген васталар",
+  "ru": "средства обеспечения автоматизированных информационных систем и их технологий",
+  "source": "lugat_examples",
+  "group": "lugat:79069",
+  "split": "test"
+ },
+ {
+  "kt": "къуюдан сув чекмек",
+  "ru": "брать воду из колодца",
+  "source": "lugat_examples",
+  "group": "lugat:21916",
+  "split": "test"
+ },
+ {
+  "kt": "оны нефрет атеши сарып алды, шиддетли бир нефретке къапылды",
+  "ru": "его захлестнула ненависть",
+  "source": "lugat_examples",
+  "group": "lugat:49983",
+  "split": "test"
+ },
+ {
+  "kt": "талебенинъ куньделик дефтерине эр кунь язылгъан къайд",
+  "ru": "ежедневные записи в ученический дневник",
+  "source": "lugat_examples",
+  "group": "lugat:47044",
+  "split": "test"
+ },
+ {
+  "kt": "усталыкънен джевап берип къуртулмакъ",
+  "ru": "извернуться при ответе",
+  "source": "lugat_examples",
+  "group": "lugat:50842",
+  "split": "test"
+ },
+ {
+  "kt": "эски антерни ипранып къалгъандже киймек",
+  "ru": "доносить старое платье",
+  "source": "lugat_examples",
+  "group": "lugat:46286",
+  "split": "test"
+ },
+ {
+  "kt": "о, гъайып олды",
+  "ru": "он бесследно исчез",
+  "source": "lugat_examples",
+  "group": "lugat:37211",
+  "split": "test"
+ },
+ {
+  "kt": "авалап устюне атылмакъ",
+  "ru": "набрасываться с лаем",
+  "source": "lugat_examples",
+  "group": "lugat:148",
+  "split": "test"
+ },
+ {
+  "kt": "онынъ къыяфети пек ярамай эди",
+  "ru": "он выглядел безобразно",
+  "source": "lugat_examples",
+  "group": "lugat:36754",
+  "split": "test"
+ },
+ {
+  "kt": "халкъара вазиеттен хабердар олып турмакъ",
+  "ru": "следить за международным положением",
+  "source": "lugat_examples",
+  "group": "lugat:67394",
+  "split": "test"
+ },
+ {
+  "kt": "эски исарны йыкъмакъ",
+  "ru": "свалить старый забор",
+  "source": "lugat_examples",
+  "group": "lugat:66876",
+  "split": "test"
+ },
+ {
+  "kt": "кечкен куннен къайд этмек",
+  "ru": "пометить задним числом",
+  "source": "lugat_examples",
+  "group": "lugat:48140",
+  "split": "test"
+ },
+ {
+  "kt": "джемиданны къоймагъа ер ёкъ",
+  "ru": "некуда положить чемодан",
+  "source": "lugat_examples",
+  "group": "lugat:61535",
+  "split": "test"
+ },
+ {
+  "kt": "акъыл оджасы эдасынен айтмакъ",
+  "ru": "говорить наставительным тоном",
+  "source": "lugat_examples",
+  "group": "lugat:61082",
+  "split": "test"
+ },
+ {
+  "kt": "илячны ич, енгиллеширсинъ",
+  "ru": "прими лекарство, тебе станет лучше",
+  "source": "lugat_examples",
+  "group": "lugat:57193",
+  "split": "test"
+ },
+ {
+  "kt": "пельван киби пек къуветли",
+  "ru": "очень сильный, как богатырь",
+  "source": "lugat_examples",
+  "group": "lugat:13352",
+  "split": "test"
+ },
+ {
+  "kt": "агърыдан бетини бурюштирмек",
+  "ru": "наморщиться от боли",
+  "source": "lugat_examples",
+  "group": "lugat:60547",
+  "split": "test"
+ },
+ {
+  "kt": "мен сизге айткъан эдим де",
+  "ru": "ведь я вам говорил",
+  "source": "lugat_examples",
+  "group": "lugat:38864",
+  "split": "test"
+ },
+ {
+  "kt": "нурнынъ кольгеси олмаз",
+  "ru": "у луча нет тени",
+  "source": "lugat_examples",
+  "group": "lugat:16785",
+  "split": "test"
+ },
+ {
+  "kt": "патлавукъ патласа, ичинден сары сув чыкъа",
+  "ru": "когда водянка лопает, выступает сукровица",
+  "source": "lugat_examples",
+  "group": "lugat:21916",
+  "split": "test"
+ },
+ {
+  "kt": "манъа пелля къабургъа бер",
+  "ru": "дай мне мясистые рёбра",
+  "source": "lugat_examples",
+  "group": "lugat:18295",
+  "split": "test"
+ },
+ {
+  "kt": "юз культе богъдай ормакъ",
+  "ru": "нажать сотню снопов пшеницы",
+  "source": "lugat_examples",
+  "group": "lugat:60137",
+  "split": "test"
+ },
+ {
+  "kt": "бала бирден тынды",
+  "ru": "ребёнок вдруг умолкнуть",
+  "source": "lugat_examples",
+  "group": "lugat:70289",
+  "split": "test"
+ },
+ {
+  "kt": "баягъы йыллыкъ иш теджрибеси",
+  "ru": "солидный опыт работы",
+  "source": "lugat_examples",
+  "group": "lugat:67918",
+  "split": "test"
+ },
+ {
+  "kt": "ирмакъ озенге акъа",
+  "ru": "ручей стекает в речку",
+  "source": "lugat_examples",
+  "group": "lugat:66688",
+  "split": "test"
+ },
+ {
+  "kt": "елькесинден тутмакъ, елькесине япышмакъ",
+  "ru": "взять за загривок",
+  "source": "lugat_examples",
+  "group": "lugat:48036",
+  "split": "test"
+ },
+ {
+  "kt": "денъизнинъ тарифке кельмеген дюльберлиги",
+  "ru": "неописуемая красота моря",
+  "source": "lugat_examples",
+  "group": "lugat:61590",
+  "split": "test"
+ },
+ {
+  "kt": "леке чыкъаргъан васта",
+  "ru": "средство для выведения пятен",
+  "source": "lugat_examples",
+  "group": "lugat:41674",
+  "split": "test"
+ },
+ {
+  "kt": "сагълыгъына дикъкъат этмек",
+  "ru": "следить за своим здоровьем",
+  "source": "lugat_examples",
+  "group": "lugat:67394",
+  "split": "test"
+ },
+ {
+  "kt": "эр эвден экишер адам чыкъты",
+  "ru": "с каждого дома по два человека вышло",
+  "source": "lugat_examples",
+  "group": "lugat:31296",
+  "split": "test"
+ },
+ {
+  "kt": "устраны къайышкъа урмакъ",
+  "ru": "править бритву на ремне",
+  "source": "lugat_examples",
+  "group": "lugat:12353",
+  "split": "test"
+ },
+ {
+  "kt": "нафле вакъыт джоймакъ",
+  "ru": "зря тратить время",
+  "source": "lugat_examples",
+  "group": "lugat:50598",
+  "split": "test"
+ },
+ {
+  "kt": "къуванчы ичине сыгъмай",
+  "ru": "его радости нет границ",
+  "source": "lugat_examples",
+  "group": "lugat:13336",
+  "split": "test"
+ },
+ {
+  "kt": "ягъмурчыкъ ёлчыкъны сув сепильген киби этти",
+  "ru": "мелкий дождик испестрил дорожку",
+  "source": "lugat_examples",
+  "group": "lugat:20995",
+  "split": "test"
+ },
+ {
+  "kt": "уфюртменинъ энъ айнорлы сою",
+  "ru": "надувательство высшей степени",
+  "source": "lugat_examples",
+  "group": "lugat:903",
+  "split": "test"
+ },
+ {
+  "kt": "акъча арттырып оламаймыз",
+  "ru": "не можем скопить деньги",
+  "source": "lugat_examples",
+  "group": "lugat:2165",
+  "split": "test"
+ },
+ {
+  "kt": "байырлардан тюшкен къар",
+  "ru": "сходящий с гор снег",
+  "source": "lugat_examples",
+  "group": "lugat:69129",
+  "split": "test"
+ },
+ {
+  "kt": "«Шу къаршу ки дагъда бир къуш авазы»",
+  "ru": "В лесу напротив слышен крик птицы",
+  "source": "lugat_examples",
+  "group": "lugat:12791",
+  "split": "test"
+ },
+ {
+  "kt": "сув синъирмеген токъума",
+  "ru": "не впитывающая воду ткань",
+  "source": "lugat_examples",
+  "group": "lugat:21916",
+  "split": "test"
+ },
+ {
+  "kt": "бу даа достумыз сайыла",
+  "ru": "а ведь он наш друг",
+  "source": "lugat_examples",
+  "group": "lugat:38864",
+  "split": "test"
+ },
+ {
+  "kt": "мен пек болдурдым",
+  "ru": "я дьявольски устал",
+  "source": "lugat_examples",
+  "group": "lugat:46935",
+  "split": "test"
+ },
+ {
+  "kt": "хаста кунь-куньден тюзеле",
+  "ru": "больной с каждым днём чувствует себя лучше",
+  "source": "lugat_examples",
+  "group": "lugat:57193",
+  "split": "test"
+ },
+ {
+  "kt": "онынъ юзю чиркин олса да, юреги темиз",
+  "ru": "он нехороший собой, но душа у него прекрасная",
+  "source": "lugat_examples",
+  "group": "lugat:61778",
+  "split": "test"
+ },
+ {
+  "kt": "бильгенинъиз киби япа билесинъиз",
+  "ru": "вы вольны поступать по-своему",
+  "source": "lugat_examples",
+  "group": "lugat:40550",
+  "split": "test"
+ },
+ {
+  "kt": "инджи киби тишлер",
+  "ru": "зубы, что жемчужины",
+  "source": "lugat_examples",
+  "group": "lugat:24851",
+  "split": "test"
+ },
+ {
+  "kt": "тишлери эрте чыкъты",
+  "ru": "зубы рано прорезались",
+  "source": "lugat_examples",
+  "group": "lugat:24851",
+  "split": "test"
+ },
+ {
+  "kt": "баланы чокъ сёгип яхшы япмайсынъ",
+  "ru": "ты нехорошо поступаешь, когда часто бранишь ребёнка",
+  "source": "lugat_examples",
+  "group": "lugat:32677",
+  "split": "test"
+ },
+ {
+  "kt": "энъ яхшысы бизде къалынъыз",
+  "ru": "лучше всего останьтесь у нас",
+  "source": "lugat_examples",
+  "group": "lugat:57193",
+  "split": "test"
+ }
+]
