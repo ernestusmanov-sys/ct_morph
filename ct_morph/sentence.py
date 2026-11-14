@@ -217,6 +217,45 @@ def compounds(tokens: list[Token]) -> list[Compound]:
 
 # ------------------------------------------------------------------ разбор
 
+AUX_AFTER = {"эди", "эдим", "эдинъ", "эдик", "эдинъиз", "эдилер", "экен", "экенсинъ", "экенмен"}
+HORT_CUES = {"айды", "айдынъыз", "айдийнъиз"}
+
+
+def _prefer(tok: Token, pick) -> None:
+    """Поставить первым кандидата, для которого pick(a) истинно (если такой есть)."""
+    for k, a in enumerate(tok.analyses):
+        if pick(a):
+            if k:
+                tok.analyses = [a] + tok.analyses[:k] + tok.analyses[k + 1:]
+                tok.changed = True
+            return
+
+
+def _rules(toks: list[Token]) -> None:
+    """Правила для частых омонимов, которые статистика соседей не разводит (оценка 14.11).
+
+    * биле — частица «даже» после падежной формы или условного (-са): «такъдирде биле», «десе биле»;
+      глагол «знает / может» после именительного, деепричастия и перед эди/экен: «алла биле», «яза биле».
+    * -майым / -йым: настоящее 1 л. ед. («анъламайым» — не понимаю) против побудительного («давай не…»):
+      формы совпадают, побудительное выбирается только после «айды».
+    """
+    for i, t in enumerate(toks):
+        prev = toks[i - 1].best if i else None
+        nxt = toks[i + 1].word.lower() if i + 1 < len(toks) else ""
+        b = t.best
+        if t.word.lower() == "биле" and prev is not None and nxt not in AUX_AFTER:
+            ids = [s.gloss for s in prev.segments[1:]]
+            if ids and (ids[-1] in CASES or ids[-1] == "COND"):
+                _prefer(t, lambda a: a.lemma == "биле" and len(a.segments) == 1)
+        elif b is not None and b.segments and b.segments[-1].gloss in ("HORT.1SG", "1SG"):
+            lemma, cue = b.lemma, bool(i and toks[i - 1].word.lower() in HORT_CUES)
+            if cue:
+                _prefer(t, lambda a: a.lemma == lemma and a.segments[-1].gloss == "HORT.1SG")
+            elif b.segments[-1].gloss == "HORT.1SG":
+                _prefer(t, lambda a: a.lemma == lemma and a.segments[-1].gloss == "1SG"
+                        and any(s.gloss == "PRS" for s in a.segments))
+
+
 def analyze_sentence(text: str, lam: float | None = None) -> Sentence:
     an, m = default(), model()
     tokens: list[Token] = []
@@ -237,6 +276,7 @@ def analyze_sentence(text: str, lam: float | None = None) -> Sentence:
                 if j:
                     toks[i].analyses = [cands[i][j]] + [a for k, a in enumerate(cands[i]) if k != j]
                     toks[i].changed = True
+        _rules(toks)
         for c in compounds(toks):       # составные формы — только внутри отрезка между знаками препинания
             c.start += len(tokens)
             c.end += len(tokens)
