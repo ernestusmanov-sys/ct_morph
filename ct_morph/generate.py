@@ -26,7 +26,7 @@ import sys
 from dataclasses import dataclass
 from functools import lru_cache
 
-from .analyzer import ALTERNATIONS, DATA, default, is_known
+from .analyzer import ALTERNATIONS, DATA, corpus_freq, default, is_known
 from .grammar import MORPHS
 from .orth import VOWELS, ends_voiceless, ends_vowel, to_surface, vowel_backness
 
@@ -43,16 +43,7 @@ class Form:
     freq: int            # сколько раз форма встретилась в корпусе
 
 
-@lru_cache(maxsize=1)
-def _corpus_freq() -> dict[str, int]:
-    out = {}
-    p = DATA / "corpus.tsv"
-    if p.exists():
-        for line in open(p, encoding="utf-8"):
-            w, _, c = line.rstrip("\n").partition("\t")
-            if c.isdigit():
-                out[w] = int(c)
-    return out
+_corpus_freq = corpus_freq   # частоты корпуса — общие с анализатором
 
 
 @lru_cache(maxsize=1)

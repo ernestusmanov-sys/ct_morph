@@ -112,3 +112,17 @@ def test_unknown_words_marked():
     assert an.analyze("балай", 1)[0].lemma is not None                 # словарные слова не задеты
     toks = analyze_sentence("Эншгмеди деди.").tokens
     assert toks[0].best.root_gloss == UNK_NOISE                         # большая буква в начале — не имя
+
+
+def test_hyphen_pairs():
+    """Слова через дефис: рифмованный повтор, незнакомая первая часть, русские слова (оценка 14.11)."""
+    from ct_morph.analyzer import UNK_RUSSIAN, default, echo_pair
+    an = default()
+    a = an.analyze("союм-сопум", 1)[0]
+    assert (a.lemma, a.segments[-1].gloss) == ("сой", "ECHO")
+    assert an.analyze("акъча-макъча", 1)[0].lemma == "акъча"
+    assert not echo_pair("сени", "мени") and not echo_pair("баба", "бала")    # два настоящих слова
+    a = an.analyze("ага-къардашлыкънынъ", 1)[0]
+    assert (a.lemma, a.segments[-1].gloss) == ("къардашлыкъ", "GEN")
+    assert an.analyze("что-либо", 1)[0].root_gloss == UNK_RUSSIAN
+    assert an.analyze("бири-бирине", 1)[0].lemma == "бир"

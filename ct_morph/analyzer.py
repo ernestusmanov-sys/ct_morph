@@ -215,17 +215,35 @@ class Analyzer:
             # Слово через дефис (бири-бирине, озь-озюни, янъы-янъы, чобан-заденинъ, кечер-кечмез): аффиксы — у
             # последней части, первая должна быть знакомым словом. Разбор последней части с приставленной первой.
             first, last = word.rsplit("-", 1)
-            if first and last and all(any(is_known(a) for a in self._analyze(p, 1)) for p in first.split("-")) \
-                    and any(is_known(a) for a in self._analyze(last, top)):
+            known_first = bool(first) and all(any(is_known(a) for a in self._analyze(p, 1)) for p in first.split("-"))
+            if echo_pair(first, last) and known_first:
+                # Парное слово с рифмованным повтором (союм-сопум, чой-чопур): вторая часть смысла не несёт,
+                # разбор — по первой части, корень — всё слово.
+                results = [a for a in results if a.lemma is not None]
+                for a in self._analyze(first, top):
+                    if not is_known(a):
+                        continue
+                    segs = [Segment(a.segments[0].text, *list(a.segments[0].__dict__.values())[1:])] + a.segments[1:]
+                    segs.append(Segment("-" + last, "affix", "ECHO", "парное слово (повтор)", "echo"))
+                    results.append(Analysis(word=word, lemma=a.lemma, root=a.root, cat=a.cat, segments=segs,
+                                            score=a.score + PENALTY["unknown_root"] / 4, root_gloss=a.root_gloss,
+                                            notes=a.notes + [f"парное слово: {first}-{last}"], path=a.path,
+                                            root_key=a.root_key))
+            # Первая часть может быть не в словаре (ага-къардашлыкъ, тембельнинъ-тембели): тогда разбор по второй
+            # части с бóльшим штрафом — если первая часть правдоподобна (не мусор, от 3 букв).
+            elif first and last and any(is_known(a) for a in self._analyze(last, top)) and (known_first or (
+                    len(first) >= 3 and not implausible(first) and "-" not in first)):
                 results = [a for a in results if a.lemma is not None]   # «корень не найден» хуже разбора по частям
+                pen = PENALTY["unknown_root"] / (4 if known_first else 2)
+                note = f"через дефис: {first}-" if known_first else f"через дефис (первая часть не в словаре): {first}-"
                 for a in self._analyze(last, top):
                     if not is_known(a):
                         continue
                     segs = [Segment(first + "-" + a.segments[0].text, *list(a.segments[0].__dict__.values())[1:])] \
                         + a.segments[1:]
                     results.append(Analysis(word=word, lemma=a.lemma, root=first + "-" + a.root, cat=a.cat,
-                                            segments=segs, score=a.score + PENALTY["unknown_root"] / 4,
-                                            root_gloss=a.root_gloss, notes=a.notes + [f"через дефис: {first}-"],
+                                            segments=segs, score=a.score + pen,
+                                            root_gloss=a.root_gloss, notes=a.notes + [note],
                                             path=a.path, root_key=a.root_key))
         if not any(a.lemma for a in results):
             results = self._unknown(word, results)
@@ -443,6 +461,45 @@ def implausible(word: str) -> bool:
     return any(s[i:i + 3] not in tri for i in range(len(s) - 2) if "-" not in s[i:i + 3])
 
 
+def _edits(a: str, b: str) -> int:
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+@lru_cache(maxsize=1)
+def corpus_freq() -> dict[str, int]:
+    """Частоты слов корпуса (data/corpus.tsv); пусто, если файла нет."""
+    out = {}
+    p = DATA / "corpus.tsv"
+    if p.exists():
+        for line in open(p, encoding="utf-8"):
+            w, _, c = line.rstrip("\n").partition("\t")
+            if c.isdigit():
+                out[w] = int(c)
+    return out
+
+
+def echo_pair(first: str, last: str) -> bool:
+    """Рифмованный повтор: вторая часть — эхо первой, смысла не несёт.
+    * на м-: китап-митап, отьмек-мотьмек (вторая часть = «м» + первая или первая без начальной согласной);
+    * близкое созвучие: союм-сопум, парча-пурча — та же первая и последняя буква, отличие в 1–2 буквах в середине.
+    Эхо-часть отдельно почти не встречается: в корпусе она не чаще всей пары (иначе это два слова:
+    баба-бала, сени-мени, акъай-апай, тавны-ташны). Не повтор: одинаковые части (янъы-янъы)."""
+    if first == last or "-" in first or len(first) < 3:
+        return False
+    if not (last.startswith("м") and last[1:] in (first, first[1:])) and not (
+            first[0] == last[0] and first[-1] == last[-1] and abs(len(first) - len(last)) <= 1
+            and len(first) >= 4 and _edits(first[1:-1], last[1:-1]) <= 2):
+        return False
+    freq = corpus_freq()
+    return freq.get(last, 0) <= freq.get(f"{first}-{last}", 0) if freq else True
+
+
 @lru_cache(maxsize=1)
 def _ru_morph():
     try:
@@ -458,7 +515,7 @@ def russian_word(word: str) -> str | None:
     остальные (обширный, свинью, потоп). Вызывается только для слов без крымскотатарского корня."""
     m = _ru_morph()
     w = word.lower()
-    if m is None or len(w) < 4 or "-" in w:
+    if m is None or len(w) < 4:
         return None
     for v in dict.fromkeys((w, w.replace("е", "ё"))):
         if m.word_is_known(v):
