@@ -18,7 +18,7 @@ import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from .analyzer import DATA, Analysis, default
+from .analyzer import DATA, Analysis, default, is_known
 from .orth import words
 
 TOP = 5            # разборов на слово
@@ -121,14 +121,34 @@ def _lp_trans(m: dict, prev: str, t: str) -> float:
     return math.log((row.get(t, 0.0) + ALPHA * pu) / (n + ALPHA)) - math.log(pu)
 
 
-def segments(text: str) -> list[list[str]]:
-    """Текст → отрезки слов между знаками препинания (через границу предложения соседство не учитывается)."""
+_WORD_CASED = re.compile(r"[а-яёъьА-ЯЁЪЬ]+(?:-[а-яёъьА-ЯЁЪЬ]+)*")
+
+
+def segments(text: str, cased: bool = False) -> list[list[str]]:
+    """Текст → отрезки слов между знаками препинания (через границу предложения соседство не учитывается).
+    cased=True — слова в исходном регистре (те же границы, что у words())."""
     out = []
     for part in re.split(r"[.!?;:…–—«»\"()\[\]]+|\s-\s", text):
-        ws = words(part)
+        ws = _WORD_CASED.findall(part) if cased else words(part)
         if ws:
             out.append(ws)
     return out
+
+
+def _names(toks: list[Token], cased: list[str]) -> None:
+    """Слово с большой буквы не в начале отрезка, без словарного разбора → имя собственное (Гога, Мерджан):
+    не переводится, аффиксы после имени отделяются (Гогагъа → Гога + DAT)."""
+    an = default()
+    for i, (t, cw) in enumerate(zip(toks, cased)):
+        if not cw[:1].isupper() or (t.best is not None and is_known(t.best)):
+            continue
+        if i == 0 and t.best is not None and t.best.lemma is not None:
+            continue   # в начале отрезка большая буква ничего не значит: имя — только вместо выдуманного корня
+        names = an.name_analyses(cw)
+        if names:
+            names.sort(key=lambda a: -a.score)
+            t.analyses = [names[0]] + [a for a in t.analyses if a.lemma is not None]
+            t.changed = True
 
 
 def viterbi(cands: list[list[Analysis]], m: dict, lam: float) -> list[int]:
@@ -260,7 +280,7 @@ def analyze_sentence(text: str, lam: float | None = None) -> Sentence:
     an, m = default(), model()
     tokens: list[Token] = []
     comps: list[Compound] = []
-    for seg in segments(text):
+    for seg, seg_cased in zip(segments(text), segments(text, cased=True)):
         cands = [an.analyze(w, TOP) for w in seg]
         toks = [Token(w, list(c)) for w, c in zip(seg, cands)]
         for i, (w, c) in enumerate(zip(seg, cands)):
@@ -277,6 +297,7 @@ def analyze_sentence(text: str, lam: float | None = None) -> Sentence:
                     toks[i].analyses = [cands[i][j]] + [a for k, a in enumerate(cands[i]) if k != j]
                     toks[i].changed = True
         _rules(toks)
+        _names(toks, seg_cased)
         for c in compounds(toks):       # составные формы — только внутри отрезка между знаками препинания
             c.start += len(tokens)
             c.end += len(tokens)

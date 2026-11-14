@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -32,6 +33,12 @@ ALTERNATIONS = {"гъ": "къ", "г": "к", "б": "п", "д": "т", "дж": "ч"
 ALPHA = 2.0
 UNKNOWN_AFFIX_BONUS = 2.5   # за каждую букву, объяснённую аффиксами, когда корня нет в словаре
 UNKNOWN_VERB = -2.0         # незнакомый корень — скорее имя (собственное, заимствование), чем глагол
+# Имена собственные без словаря: русские окончания фамилий и отчеств (Аббасова, Хасабов, Гиреевна, Сеитович).
+# Только когда корня нет в словаре; после имени — обычные крымскотатарские аффиксы (Аббасовагъа, Хасабовнынъ).
+NAME_RE = re.compile(r"^[а-яё]{2,}(?:ов|ев|ёв|ова|ева|ёва|ин|ина|ын|ына|ский|ская|цкий|цкая|"
+                     r"овна|евна|ична|ович|евич|ич)$")
+NAME_GLOSS = "имя собственное (фамилия, отчество)"
+NAME_SCORE = -12.0          # выше разборов с выдуманным корнем (≈ −14 и ниже), ниже любого словарного
 
 PENALTY = {
     "harmony": -3.0,        # ряд гласных аффикса не совпал с основой
@@ -191,6 +198,8 @@ class Analyzer:
                 for path, score, notes in self._parse(rest, start, prefix, entry["back"], 0):
                     results.append(self._make(word, entry, prefix, path, base + score, [note] if note else [], notes))
         if not results:
+            results.extend(self.name_analyses(word, pattern=True))
+        if not any(a.lemma for a in results):
             # Корня нет в словаре (имя, редкое слово): перебор всех делений; аффиксы, объясняющие больше букв,
             # поощряются (иначе выигрывал бы самый короткий хвост: «мустафагъ-а» вместо «мустафа-гъа»).
             for i in range(len(w) - 1, 1, -1):
@@ -303,6 +312,27 @@ class Analyzer:
             lp = self.lp_morph[(state, a.morph.id)] + pen
             for path, score, more in self._parse(rest[len(t):], a.morph.to, left + t, root_back, depth + 1):
                 yield [(state, a, t)] + path, lp + score, notes + more
+
+    def name_analyses(self, word: str, pattern: bool = False) -> list[Analysis]:
+        """Слово как имя собственное + аффиксы имени (падежи, принадлежность, сказуемость).
+
+        pattern=True — только основы с окончанием фамилии/отчества (NAME_RE); иначе любая основа от 2 букв
+        (для слов с большой буквы внутри предложения, см. sentence.py). Имя не переводится — лемма = основа."""
+        w = to_internal(word.lower())
+        out = []
+        for i in range(len(w), 1, -1):
+            prefix, rest = w[:i], w[i:]
+            surf = to_surface(prefix)
+            if pattern and not NAME_RE.match(surf):
+                continue
+            entry = {"lemma": surf, "root": prefix, "cat": "N", "back": back_vowel(prefix), "freq": 0,
+                     "gloss": NAME_GLOSS if pattern else "имя собственное"}
+            for path, score, notes in ([([], 0.0, [])] if not rest else self._parse(rest, "N0", prefix, entry["back"], 0)):
+                if any(n.startswith(BAD_NOTE) for n in notes):
+                    continue
+                out.append(self._make(word.lower(), entry, prefix, path, NAME_SCORE + score,
+                                      ["имя собственное"], notes))
+        return out
 
     def _make(self, word, entry, prefix, path, score, notes0, notes) -> Analysis:
         segs = [Segment(to_surface(prefix), "root", entry["cat"], entry.get("gloss") or "", "root")]
