@@ -143,6 +143,7 @@ MORPHS: list[Morph] = [
     M("prs.2sg", "2SG", "ты", "sIнъ", ["VPRES"], "END"),
     M("prs.1pl", "1PL", "мы", "mIz", ["VPRES"], "END"),
     M("prs.2pl", "2PL", "вы", "sIнъIz", ["VPRES"], "END"),
+    M("prs.2pl.short", "2PL", "вы (разг. -сыз)", "sIz", ["VPRES"], "END", 0.5),   # билесиз, истемейсиз
     M("prs.3pl", "3PL", "они", "lAр", ["VPRES"], "END"),
     # после прошедшего (-ды) и условного (-са)
     M("pst.1sg", "1SG", "я", "м", ["VPAST"], "END"),
