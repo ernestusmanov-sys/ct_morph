@@ -227,6 +227,8 @@ class Analyzer:
                                             segments=segs, score=a.score + PENALTY["unknown_root"] / 4,
                                             root_gloss=a.root_gloss, notes=a.notes + [f"через дефис: {first}-"],
                                             path=a.path, root_key=a.root_key))
+        if not any(a.lemma for a in results):
+            results = self._unknown(word, results)
         results.sort(key=lambda a: -a.score)
         seen, uniq = set(), []
         for a in results:
@@ -312,6 +314,26 @@ class Analyzer:
             lp = self.lp_morph[(state, a.morph.id)] + pen
             for path, score, more in self._parse(rest[len(t):], a.morph.to, left + t, root_back, depth + 1):
                 yield [(state, a, t)] + path, lp + score, notes + more
+
+    def _unknown(self, word: str, results: list[Analysis]) -> list[Analysis]:
+        """Корня нет в словаре: честная пометка вместо выдуманного корня, если слово — русское или мусор
+        распознавания. Русское имя (Печкин, Москва) — имя собственное. Разборы с выдуманным корнем остаются
+        запасными (ниже)."""
+        top = max((a.score for a in results), default=PENALTY["unknown_root"]) + 1.0
+        kind = russian_word(word)
+        if kind == "name":
+            names = self.name_analyses(word)
+            full = [a for a in names if len(a.segments) == 1]
+            if full:
+                full[0].score = top
+                full[0].root_gloss = "имя собственное (русское)"
+                return [full[0]] + results
+        note = UNK_RUSSIAN if kind == "word" else UNK_NOISE if implausible(word) or not results else None
+        if note is None:
+            return results
+        unk = Analysis(word=word, lemma=None, root=word, cat="N", segments=[Segment(word, "root", "UNK", note, "root")],
+                       score=top, root_gloss=note, notes=[note])
+        return [unk] + results
 
     def name_analyses(self, word: str, pattern: bool = False) -> list[Analysis]:
         """Слово как имя собственное + аффиксы имени (падежи, принадлежность, сказуемость).
@@ -399,6 +421,53 @@ def analyze(word: str, top: int = 5) -> list[Analysis]:
 
 
 BAD_NOTE = ("корень не найден", "гармония", "звонкость", "без выпадения")
+
+
+UNK_RUSSIAN = "русское слово (не крымскотатарское)"
+UNK_NOISE = "незнакомое слово, вероятно ошибка распознавания"
+
+
+@lru_cache(maxsize=1)
+def _trigrams() -> dict:
+    p = DATA / "trigrams.json"
+    return json.load(open(p, encoding="utf-8")) if p.exists() else {}
+
+
+def implausible(word: str) -> bool:
+    """В слове есть буквенная тройка, которой нет ни в одном надёжном слове корпуса (build/build_trigrams.py):
+    «къарьпш», «манасьшда», «эншгмеди». Тройки через дефис не проверяются."""
+    tri = _trigrams()
+    if not tri:
+        return False
+    s = "^" + word.lower() + "$"
+    return any(s[i:i + 3] not in tri for i in range(len(s) - 2) if "-" not in s[i:i + 3])
+
+
+@lru_cache(maxsize=1)
+def _ru_morph():
+    try:
+        import pymorphy3
+        return pymorphy3.MorphAnalyzer()
+    except Exception:       # анализатору pymorphy3 не обязателен: без него русские слова не распознаются
+        return None
+
+
+@lru_cache(maxsize=50_000)
+def russian_word(word: str) -> str | None:
+    """Словарное русское слово: "name" — имя, фамилия, отчество, название места (Печкин, Москва); "word" —
+    остальные (обширный, свинью, потоп). Вызывается только для слов без крымскотатарского корня."""
+    m = _ru_morph()
+    w = word.lower()
+    if m is None or len(w) < 4 or "-" in w:
+        return None
+    for v in dict.fromkeys((w, w.replace("е", "ё"))):
+        if m.word_is_known(v):
+            # имя — только в начальной форме и от 4 букв («лер» — не форма имени Лера, «оренбурга» — русский текст)
+            if len(w) >= 4 and any({"Name", "Surn", "Patr", "Geox"} & set(p.tag.grammemes) and "nomn" in p.tag
+                                   and p.normal_form == v for p in m.parse(v)):
+                return "name"
+            return "word"
+    return None
 
 
 def is_known(a) -> bool:

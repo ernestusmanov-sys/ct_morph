@@ -18,7 +18,7 @@ import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from .analyzer import DATA, Analysis, default, is_known
+from .analyzer import DATA, UNK_NOISE, UNK_RUSSIAN, Analysis, default, is_known
 from .orth import words
 
 TOP = 5            # разборов на слово
@@ -142,7 +142,7 @@ def _names(toks: list[Token], cased: list[str]) -> None:
     for i, (t, cw) in enumerate(zip(toks, cased)):
         if not cw[:1].isupper() or (t.best is not None and is_known(t.best)):
             continue
-        if i == 0 and t.best is not None and t.best.lemma is not None:
+        if i == 0 and t.best is not None and (t.best.lemma is not None or t.best.root_gloss in (UNK_NOISE, UNK_RUSSIAN)):
             continue   # в начале отрезка большая буква ничего не значит: имя — только вместо выдуманного корня
         names = an.name_analyses(cw)
         if names:

@@ -97,3 +97,18 @@ def test_russian_names_not_flagged():
     from ct_morph.translator import check_kt
     assert check_kt("Федор дайы, сенде тек бир дане бутерброд бар эдими? Москвагъа бардыкъ.") == []
     assert any("сенъ" in b for b in check_kt("Къайдан биле сенъ?"))
+
+
+def test_unknown_words_marked():
+    """Мусор распознавания и русские слова — честная пометка, а не выдуманный корень (оценка 14.11)."""
+    from ct_morph.analyzer import UNK_NOISE, UNK_RUSSIAN, default
+    an = default()
+    for w in ("манасьшда", "эншгмеди", "къарьпш"):
+        a = an.analyze(w, 1)[0]
+        assert (a.lemma, a.morphs, a.root_gloss) == (None, w, UNK_NOISE), w
+    a = an.analyze("обширный", 1)[0]
+    assert (a.lemma, a.root_gloss) == (None, UNK_RUSSIAN)
+    assert an.analyze("вячеслав", 1)[0].lemma == "вячеслав"            # русское имя — имя собственное
+    assert an.analyze("балай", 1)[0].lemma is not None                 # словарные слова не задеты
+    toks = analyze_sentence("Эншгмеди деди.").tokens
+    assert toks[0].best.root_gloss == UNK_NOISE                         # большая буква в начале — не имя
