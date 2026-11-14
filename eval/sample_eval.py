@@ -19,6 +19,14 @@ from ct_morph.sentence import analyze_sentence  # noqa: E402
 
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 100
 SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+# третий аргумент — только редкие слова: частота в data/corpus.tsv не больше этого числа (проверка незнакомых форм)
+MAXFREQ = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+FREQ = {}
+if MAXFREQ:
+    for ln in Path(__file__).resolve().parents[1].joinpath("data/corpus.tsv").open(encoding="utf-8"):
+        p = ln.rstrip("\n").split("\t")
+        if len(p) > 1 and p[1].isdigit():
+            FREQ[p[0]] = int(p[1])
 WORD = re.compile(r"^[а-яёА-ЯЁ]+(?:-[а-яёА-ЯЁ]+)*$")
 
 lines = Path(__file__).resolve().parents[1].joinpath("data/sentences.txt").read_text(encoding="utf-8").splitlines()
@@ -30,7 +38,8 @@ while done < N:
     if not 3 <= len(words) <= 40 or sum(len(w) == 1 for w in words) > 3:
         continue
     sent = analyze_sentence(s)
-    idx = [i for i, t in enumerate(sent.tokens) if WORD.match(t.word) and len(t.word) >= 2]
+    idx = [i for i, t in enumerate(sent.tokens) if WORD.match(t.word) and len(t.word) >= 2
+           and (not MAXFREQ or 0 < FREQ.get(t.word.lower(), 0) <= MAXFREQ)]
     if not idx:
         continue
     i = rnd.choice(idx)
