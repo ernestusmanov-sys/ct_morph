@@ -253,7 +253,7 @@ def main(raw: Path, ortho_dir: Path, out: Path):
             if low in known:
                 continue
             before = len(entries)
-            add(low, "places" if src == "places" else "seyran")
+            add(low, src if src in ("places", "manual") else "seyran")
             e = entries.get((to_internal(re.sub(r"(макъ|мек)$", "", low)) if re.search(r"(макъ|мек)$", low) else to_internal(low),
                              "V" if re.search(r"(макъ|мек)$", low) else "N"))
             if e is not None and not e["gloss"]:

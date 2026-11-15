@@ -142,7 +142,7 @@ def _names(toks: list[Token], cased: list[str]) -> None:
     for i, (t, cw) in enumerate(zip(toks, cased)):
         if not cw[:1].isupper() or (t.best is not None and is_known(t.best)):
             continue
-        if i == 0 and t.best is not None and (t.best.lemma is not None or t.best.root_gloss in (UNK_NOISE, UNK_RUSSIAN)):
+        if i == 0 and t.best is not None and (t.best.lemma is not None or (t.best.root_gloss or "").startswith((UNK_NOISE, UNK_RUSSIAN))):
             continue   # в начале отрезка большая буква ничего не значит: имя — только вместо выдуманного корня
         names = an.name_analyses(cw)
         if names:
@@ -289,7 +289,7 @@ def analyze_sentence(text: str, lam: float | None = None) -> Sentence:
                 if bare:
                     toks[i].analyses = bare + [a for a in c if a is not bare[0]]
                     cands[i] = (bare[0],)
-            elif c and c[0].lemma is None and c[0].root_gloss in (UNK_NOISE, UNK_RUSSIAN):
+            elif c and c[0].lemma is None and (c[0].root_gloss or "").startswith((UNK_NOISE, UNK_RUSSIAN)):
                 # честная пометка (мусор распознавания, русское слово) не заменяется соседями на выдуманный корень
                 cands[i] = (c[0],)
         idx = [i for i, c in enumerate(cands) if c]

@@ -391422,6 +391422,18 @@
 ]
 },
 {
+"lemma": "ок",
+"root": "ок",
+"cat": "N",
+"freq": 0,
+"back": false,
+"alt": null,
+"gloss": "же, именно (частица усиления: ярын ок — завтра же)",
+"src": [
+"manual"
+]
+},
+{
 "lemma": "оказ",
 "root": "оказ",
 "cat": "N",
@@ -589335,6 +589347,18 @@
 ]
 },
 {
+"lemma": "фу",
+"root": "фу",
+"cat": "N",
+"freq": 0,
+"back": true,
+"alt": null,
+"gloss": "фу (междометие)",
+"src": [
+"manual"
+]
+},
+{
 "lemma": "фуат",
 "root": "фуат",
 "cat": "N",
@@ -591458,6 +591482,18 @@
 "gloss": null,
 "src": [
 "orthoepic"
+]
+},
+{
+"lemma": "ха",
+"root": "ха",
+"cat": "N",
+"freq": 0,
+"back": true,
+"alt": null,
+"gloss": "ха (междометие)",
+"src": [
+"manual"
 ]
 },
 {
@@ -600372,6 +600408,18 @@
 "gloss": "хлорпикрин",
 "src": [
 "qt"
+]
+},
+{
+"lemma": "хм",
+"root": "хм",
+"cat": "N",
+"freq": 0,
+"back": true,
+"alt": null,
+"gloss": "хм (междометие)",
+"src": [
+"manual"
 ]
 },
 {
@@ -649975,6 +650023,18 @@
 ]
 },
 {
+"lemma": "ыхы",
+"root": "ыхы",
+"cat": "N",
+"freq": 0,
+"back": true,
+"alt": null,
+"gloss": "угу, ага (междометие)",
+"src": [
+"manual"
+]
+},
+{
 "lemma": "ычкъыр",
 "root": "ычкъыр",
 "cat": "N",
@@ -670138,6 +670198,18 @@
 "gloss": "эффузия",
 "src": [
 "qt"
+]
+},
+{
+"lemma": "эх",
+"root": "эх",
+"cat": "N",
+"freq": 0,
+"back": false,
+"alt": null,
+"gloss": "эх (междометие)",
+"src": [
+"manual"
 ]
 },
 {

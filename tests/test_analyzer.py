@@ -72,3 +72,22 @@ def an_model():
 def test_fixes_15_11(an_model, word, lemma, gloss):
     a = an_model.analyze(word, 1)[0]
     assert ((a.lemma or a.root), a.gloss) == (lemma, gloss)
+
+
+@pytest.mark.parametrize("word,lemma,gloss", [
+    ("конфетлерни", "конфет", "конфет-PL-ACC"),          # заимствование + КТ аффиксы
+    ("чемодандан", "чемодан", "чемодан-ABL"),
+    ("юзюнъни", "юзь", "юзь-POSS.2SG-ACC"),              # «твоё лицо», не «твоя сотня»
+    ("ок", "ок", "ок"),                                  # частица: ярын ок
+])
+def test_fixes_15_11_b(an_model, word, lemma, gloss):
+    a = an_model.analyze(word, 1)[0]
+    assert (a.lemma, a.gloss) == (lemma, gloss)
+
+
+def test_russian_text_not_loan(an_model):
+    from ct_morph.analyzer import LOAN_GLOSS, UNK_NOISE
+    for w in ("трещит", "летом", "художники"):           # русский текст, а не заимствование
+        assert an_model.analyze(w, 1)[0].root_gloss != LOAN_GLOSS, w
+    a = an_model.analyze("къардышым", 1)[0]               # одна буква от частого слова — ошибка распознавания
+    assert a.root_gloss.startswith(UNK_NOISE) and "къардашым" in a.root_gloss
