@@ -25,6 +25,7 @@ from ct_morph.orth import words  # noqa: E402
 
 DIRS = ["library", "lessons", "speech-culture", "phraseology"]
 NOISY_WEIGHT = 0.3   # вес слов «Йылдыза» в частотах корпуса
+CT_TEXT = Path("D:/Claude/ct_mt/sources/text")   # текстовый слой PDF Ана Юрт (второй заход)
 RU_ONLY = re.compile(r"(ться|ого|ему|ыми|ями|ость|ение|ание|ский|щий|ющ)$")
 
 
@@ -53,12 +54,18 @@ def main(parsed: Path, blocks: Path, out: Path):
     # seyran_dersleri/ — то из уроков Сейрана оджа, чего нет в phase0 (остальное уже в lessons).
     books = ROOT / "data" / "raw" / "books"
     noisy: list[str] = []
-    for f in sorted(books.glob("*.txt")) + sorted(books.glob("seyran_dersleri/*.txt")) + sorted(books.glob("yildiz/*.txt")):
+    # Шумные источники (как «Йылдыз»: фильтр 75% и вес 0,3), добавлены 2026-11-15 после конца распознавания:
+    # tess/ — наш Tesseract по сканам Ана Юрт (второй заход, номера «Йылдыза»; латинские книги отсеет фильтр);
+    # ct_mt/sources/text — текстовый слой PDF второго захода (номера, уже лежащие в yildiz/, пропускаются).
+    have = {f.name for f in books.glob("yildiz/*.txt")}
+    extra = sorted(books.glob("tess/*.txt")) + sorted(f for f in CT_TEXT.glob("*.txt") if f.name not in have)
+    for f in sorted(books.glob("*.txt")) + sorted(books.glob("seyran_dersleri/*.txt")) + sorted(books.glob("yildiz/*.txt")) \
+            + extra:
         t = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", open(f, encoding="utf-8", errors="replace").read())
         # старое распознавание путает ъ и ь: «кьуллан», «ялгьама» (в норме кь/гь перед буквой не пишутся)
         t = re.sub(r"([кгКГ])ь(?=[а-яё])", r"\1ъ", t)
         part = re.split(r"(?<=[.!?])\s+", re.sub(r"\s*\n\s*", " ", t))
-        (noisy if f.parent.name == "yildiz" else lines).extend(part)
+        (noisy if f.parent.name == "yildiz" or f in extra else lines).extend(part)
     if noisy:
         from ct_morph.analyzer import default, is_known
         an, ok_cache = default(), {}
