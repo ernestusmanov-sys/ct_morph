@@ -36,10 +36,16 @@ UNKNOWN_VERB = -2.0         # незнакомый корень — скорее
 UNKNOWN_LY_POSS = -1.5      # незнакомый корень на -л + POSS.3 (ливиял-ы) против X + -лы (ливия-лы)
 # Имена собственные без словаря: русские окончания фамилий и отчеств (Аббасова, Хасабов, Гиреевна, Сеитович).
 # Только когда корня нет в словаре; после имени — обычные крымскотатарские аффиксы (Аббасовагъа, Хасабовнынъ).
-NAME_RE = re.compile(r"^[а-яё]{2,}(?:ов|ев|ёв|ова|ева|ёва|ин|ина|ын|ына|ский|ская|цкий|цкая|"
+# -ин/-ын не берутся: так кончаются и обычные слова с мусором распознавания (джыйынтыгъын-ы, бильдирин-инъ);
+# русские фамилии на -ин (Печкин) узнаёт pymorphy (russian_word)
+NAME_RE = re.compile(r"^[а-яё]{2,}(?:ов|ев|ёв|ова|ева|ёва|ский|ская|цкий|цкая|"
                      r"овна|евна|ична|ович|евич|ич)$")
 NAME_GLOSS = "имя собственное (фамилия, отчество)"
 LOAN_GLOSS = "заимствование из русского"
+# вторые элементы сложных слов (оценка 15.11: акъикъатсевер; в корпусе сотни форм на -хане, -наме, -заде, -кяр)
+COMPOUND_ELEMENTS = {"север": "любящий", "перевер": "покровительствующий, любящий", "перест": "поклоняющийся",
+                     "шынас": "знаток, -вед", "хане": "дом, помещение", "наме": "книга, грамота, послание",
+                     "заде": "сын, потомок (в фамилиях)", "кяр": "делающий, деятель"}
 COMPOUND_PREFIXES = ("фото", "авто", "радио", "теле", "кино", "электро", "аэро", "гидро", "микро", "мото")
 NUMERALS = {"бир", "эки", "учь", "дёрт", "беш", "алты", "еди", "секиз", "докъуз", "он", "йигирми", "отуз", "къыркъ",
             "элли", "алтмыш", "етмиш", "сексен", "докъсан", "юз", "бинъ"}
@@ -387,6 +393,10 @@ class Analyzer:
                 full[0].score = top
                 full[0].root_gloss = "имя собственное (русское)"
                 return [full[0]] + results
+        comp = self.compound_analyses(word)
+        if comp:
+            comp[0].score = top
+            return comp + results
         # сложное слово с интернациональной приставкой: фото-тюфек, фото-ав-нен, радио-комитет
         for pre in COMPOUND_PREFIXES:
             if word.startswith(pre) and len(word) > len(pre) + 2:
@@ -402,13 +412,59 @@ class Analyzer:
             loans[0].score = top
             return loans + results
         note = UNK_RUSSIAN if kind == "word" else UNK_NOISE if implausible(word) or not results else None
-        if note is None and (fix := self.ocr_suggest(word)):
+        if note is None and (fix := self.ocr_suggest(word) or self.split_suggest(word)):
             note = f"{UNK_NOISE} (вероятно: {fix})"
         if note is None:
             return results
         unk = Analysis(word=word, lemma=None, root=word, cat="N", segments=[Segment(word, "root", "UNK", note, "root")],
                        score=top, root_gloss=note, notes=[note])
         return [unk] + results
+
+    def compound_analyses(self, word: str) -> list[Analysis]:
+        """Сложное слово: известное слово + второй элемент персидского типа + аффиксы: акъикъат-север,
+        тюрк-шынас-лыкъ, такъдим-наме-ни, чобан-заде-нинъ, давет-кяр. Лемма — первая часть + элемент."""
+        w = to_internal(word.lower())
+        out = []
+        if "-" in word:
+            return out   # через дефис — правило для дефиса (ки-тапхане, алимлер-тюркшынас)
+        for el, el_gloss in COMPOUND_ELEMENTS.items():
+            e = to_internal(el)
+            i = w.find(e, 3)
+            if i < 3:
+                continue
+            first = w[:i]
+            if len(to_surface(first)) < 4:
+                continue   # бую-кяр-дым ← слитое «буюк ярдым»
+            fa = [a for a in self._analyze(to_surface(first), 3) if is_known(a) and len(a.segments) == 1]
+            if not fa:
+                continue
+            stem, rest = w[:i + len(e)], w[i + len(e):]
+            lemma = to_surface(stem)
+            entry = {"lemma": lemma, "root": stem, "cat": "N", "back": back_vowel(e), "freq": 0,
+                     "gloss": f"{fa[0].lemma} ({(fa[0].root_gloss or '').split(';')[0]}) + -{el}: {el_gloss}"}
+            for path, score, notes in ([([], 0.0, [])] if not rest else self._parse(rest, "N0", stem, entry["back"], 0)):
+                if any(n.startswith(BAD_NOTE) for n in notes):
+                    continue
+                out.append(self._make(word.lower(), entry, stem, path, NAME_SCORE + score, [f"сложное слово: -{el}"], notes))
+        out.sort(key=lambda a: -a.score)
+        return out
+
+    def split_suggest(self, word: str, min_freq: int = 20) -> str | None:
+        """Два слова, склеенные при распознавании: джемааттназарында → «джемаат назарында». Обе части — частые
+        слова корпуса (от 3 букв) с разбором; из нескольких делений — с самыми частыми частями."""
+        freq = corpus_freq()
+        w = word.lower()
+        if len(w) < 7 or "-" in w:
+            return None
+        best, best_f = None, 0
+        for i in range(4, len(w) - 3):   # обе части от 4 букв: иначе режутся обрывки (учты-гъы, рап-ларыны)
+            a, b = w[:i], w[i:]
+            f = min(freq.get(a, 0), freq.get(b, 0))
+            if f >= min_freq and f > best_f:
+                ka, kb = self.analyze(a, 1), self.analyze(b, 1)
+                if ka and kb and is_known(ka[0]) and is_known(kb[0]):
+                    best, best_f = f"{a} {b}", f
+        return best
 
     def ocr_suggest(self, word: str, min_freq: int = 20) -> str | None:
         """Слово без корня, которое одной правкой (замена, пропуск, лишняя буква) становится частым словом корпуса
@@ -442,14 +498,18 @@ class Analyzer:
                 continue
             # основа — начальная форма существительного (взвод, чемодан, кровать) или без конечного -а (конфет ←
             # конфета); косвенные русские формы (душо-ю, ягод-ки, знаком-ы) — нет
-            if not any("NOUN" in p.tag and (p.normal_form == stem or p.normal_form == stem + "а") for p in m.parse(stem)):
+            # туфле ← туфля (я → е на конце, как в крымскотатарском написании заимствований)
+            ps = [p for p in m.parse(stem) if "NOUN" in p.tag and p.normal_form in (stem, stem + "а", stem[:-1] + "я")]
+            if not ps:
                 continue
-            entry = {"lemma": stem, "root": prefix, "cat": "N", "back": back_vowel(prefix), "freq": 0, "gloss": LOAN_GLOSS}
+            name = any({"Name", "Surn", "Patr", "Geox"} & set(p.tag.grammemes) for p in ps)
+            gloss = "имя собственное (русское)" if name else LOAN_GLOSS
+            entry = {"lemma": stem, "root": prefix, "cat": "N", "back": back_vowel(prefix), "freq": 0, "gloss": gloss}
             for path, score, notes in ([([], 0.0, [])] if not rest else self._parse(rest, "N0", prefix, entry["back"], 0)):
                 # глагол от заимствования (парт-ла-в ← партламакъ, абат-ла-ды) — скорее незнакомое КТ слово
                 if any(n.startswith(BAD_NOTE) for n in notes) or any(a.morph.id in ("der.la", "der.ay") for _, a, _ in path):
                     continue
-                out.append(self._make(word.lower(), entry, prefix, path, NAME_SCORE + score, [LOAN_GLOSS], notes))
+                out.append(self._make(word.lower(), entry, prefix, path, NAME_SCORE + score, [gloss], notes))
             if out:
                 break   # самая длинная русская основа
         out.sort(key=lambda a: -a.score)

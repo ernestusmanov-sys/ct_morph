@@ -27,6 +27,9 @@ TOP = 5            # разборов на слово
 FUNCTION = frozenset("""ичюн киби сонъ эвель акъкъында иле къадар ве амма лякин я да де даа ёкъ керек дегиль бу шу
 эм эр бир эгер исе чюнки башкъа къаршы бойле шойле ойле кене эп пек чокъ аз энди шимди эбет тек ялынъыз деп
 бугунь ярын дюнь эле эки учь бутюн эбедий ич""".split())
+# служебное слово, которое само — форма другой леммы: «деп» — деепричастие от демек («говоря»), а не диалектное
+# существительное «деп» из словаря (оценка 15.11: «юрт деп тиль»)
+FUNCTION_LEMMA = {"деп": "демек"}
 ALPHA = 5.0        # сглаживание вероятностей соседства
 
 
@@ -142,6 +145,8 @@ def _names(toks: list[Token], cased: list[str]) -> None:
     for i, (t, cw) in enumerate(zip(toks, cased)):
         if not cw[:1].isupper() or (t.best is not None and is_known(t.best)):
             continue
+        if t.best is not None and (t.best.root_gloss or "").startswith(UNK_NOISE):
+            continue   # мусор распознавания: в распознанных текстах большая буква бывает где попало (юрегнме)
         if i == 0 and t.best is not None and (t.best.lemma is not None or (t.best.root_gloss or "").startswith((UNK_NOISE, UNK_RUSSIAN))):
             continue   # в начале отрезка большая буква ничего не значит: имя — только вместо выдуманного корня
         names = an.name_analyses(cw)
@@ -285,7 +290,8 @@ def analyze_sentence(text: str, lam: float | None = None) -> Sentence:
         toks = [Token(w, list(c)) for w, c in zip(seg, cands)]
         for i, (w, c) in enumerate(zip(seg, cands)):
             if w in FUNCTION:
-                bare = [a for a in c if a.lemma == w and len(a.segments) == 1]
+                lemma = FUNCTION_LEMMA.get(w, w)
+                bare = [a for a in c if a.lemma == lemma and (len(a.segments) == 1 or w in FUNCTION_LEMMA)]
                 if bare:
                     toks[i].analyses = bare + [a for a in c if a is not bare[0]]
                     cands[i] = (bare[0],)
