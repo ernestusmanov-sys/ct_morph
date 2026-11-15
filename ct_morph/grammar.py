@@ -95,7 +95,8 @@ MORPHS: list[Morph] = [
     M("pred.1pl", "COP.1PL", "мы (есть)", "mIz", N_ANY, "NPRED"),
     M("pred.2pl", "COP.2PL", "вы (есть)", "sIнъIz", N_ANY, "NPRED"),
     M("pred.3", "COP.3", "есть (-дыр)", "DIр", N_ANY, "NPRED", 0.7),
-    M("cop.pst", "COP.PST", "был (-ды)", "DI", N_ANY, "VPAST", 0.6),
+    # после гласной — стяжение с «эди»: кунеши эди → кунешийди, бала эди → балайды
+    M("cop.pst", "COP.PST", "был (-ды)", "DI V:йдI", N_ANY, "VPAST", 0.6),
     # ---------------------------------------------------------------- глагол: залоги (повторяются)
     M("refl", "REFL", "возвратный", "C:Iн V:н", ["V0", "VVOICE"], "VVOICE"),
     M("recip", "RECP", "взаимный", "C:Iш V:ш", ["V0", "VVOICE"], "VVOICE"),
@@ -118,6 +119,7 @@ MORPHS: list[Morph] = [
     M("aor", "AOR", "обычное (-ыр)", "C:Iр C:Aр V:р", ["V0", "VVOICE"], "N0"),
     M("aor.neg", "AOR.NEG", "не (бывает) (-маз)", "mAз", ["V0", "VVOICE"], "N0"),
     M("aor.neg.1sg", "AOR.NEG.1SG", "не буду (-мам)", "mAм", ["V0", "VVOICE"], "END", 0.6),
+    M("aor.neg.1pl", "AOR.NEG.1PL", "не будем (-мамыз)", "mAmIz", ["V0", "VVOICE"], "END", 0.6),  # аямамыз, бармамыз
     M("evid", "EVID", "оказывается (-мыш)", "mIш", ["V0", "VVOICE", "VNEG"], "N0", 0.4),
     M("necess", "NECESS", "должен (-малы)", "mAlI", ["V0", "VVOICE", "VNEG"], "N0"),
     M("cvb.ip", "CVB", "деепр. (-ып)", "C:Iп V:п", ["V0", "VVOICE", "VNEG"], "END"),

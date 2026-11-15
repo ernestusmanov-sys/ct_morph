@@ -289,6 +289,9 @@ def analyze_sentence(text: str, lam: float | None = None) -> Sentence:
                 if bare:
                     toks[i].analyses = bare + [a for a in c if a is not bare[0]]
                     cands[i] = (bare[0],)
+            elif c and c[0].lemma is None and c[0].root_gloss in (UNK_NOISE, UNK_RUSSIAN):
+                # честная пометка (мусор распознавания, русское слово) не заменяется соседями на выдуманный корень
+                cands[i] = (c[0],)
         idx = [i for i, c in enumerate(cands) if c]
         if m and len(idx) > 1:
             path = viterbi([cands[i] for i in idx], m, m.get("lambda", 1.0) if lam is None else lam)

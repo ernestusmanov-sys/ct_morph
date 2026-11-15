@@ -54,3 +54,21 @@ def test_segments_cover_word(an):
 def test_unknown_root_still_shows_affixes(an):
     best = an.analyze("мустафагъа", 1)[0]
     assert best.segments[-1].gloss == "DAT"
+
+
+@pytest.fixture(scope="module")
+def an_model():
+    return Analyzer()
+
+
+@pytest.mark.parametrize("word,lemma,gloss", [
+    ("къапымны", "къапы", "къапы-POSS.1SG-ACC"),        # къапы «дверь» — отдельное слово, не къап + POSS.3
+    ("кунешийди", "кунеш", "кунеш-POSS.3-COP.PST"),      # кунеши эди → кунешийди
+    ("аямамыз", "аямакъ", "ая-AOR.NEG.1PL"),             # отрицательный аорист 1 л. мн. ч.
+    ("бармамыз", "бармакъ", "бар-AOR.NEG.1PL"),
+    ("ливиялы", "ливия", "ливия-ADJ.HAVING"),            # незнакомый корень: X + -лы, а не X-л + POSS.3
+    ("яшатмаз", "яшатмакъ", "яшат-AOR.NEG"),             # словарный понудительный глагол лучше яша-т
+])
+def test_fixes_15_11(an_model, word, lemma, gloss):
+    a = an_model.analyze(word, 1)[0]
+    assert ((a.lemma or a.root), a.gloss) == (lemma, gloss)

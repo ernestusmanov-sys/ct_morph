@@ -88364,18 +88364,6 @@
 ]
 },
 {
-"lemma": "богатство",
-"root": "богатство",
-"cat": "N",
-"freq": 0,
-"back": true,
-"alt": null,
-"gloss": "изобилие в труде",
-"src": [
-"seyran"
-]
-},
-{
 "lemma": "богатча",
 "root": "богатча",
 "cat": "N",
@@ -208866,18 +208854,6 @@
 ]
 },
 {
-"lemma": "язык",
-"root": "йазык",
-"cat": "N",
-"freq": 0,
-"back": true,
-"alt": null,
-"gloss": "диктант",
-"src": [
-"seyran"
-]
-},
-{
 "lemma": "языкъ",
 "root": "йазыкъ",
 "cat": "N",
@@ -259700,18 +259676,6 @@
 "gloss": "= алабаш къапыста",
 "src": [
 "qt"
-]
-},
-{
-"lemma": "кольца",
-"root": "кольца",
-"cat": "N",
-"freq": 0,
-"back": true,
-"alt": null,
-"gloss": "предохранительное ~а",
-"src": [
-"seyran"
 ]
 },
 {
@@ -325947,18 +325911,6 @@
 ]
 },
 {
-"lemma": "лосина",
-"root": "лосина",
-"cat": "N",
-"freq": 0,
-"back": true,
-"alt": null,
-"gloss": "ы",
-"src": [
-"seyran"
-]
-},
-{
 "lemma": "лосось",
 "root": "лосось",
 "cat": "N",
@@ -369957,18 +369909,6 @@
 "src": [
 "qt",
 "orthoepic"
-]
-},
-{
-"lemma": "надо",
-"root": "надо",
-"cat": "N",
-"freq": 0,
-"back": true,
-"alt": null,
-"gloss": "заговорами",
-"src": [
-"seyran"
 ]
 },
 {
@@ -466276,18 +466216,6 @@
 "gloss": "село (Нижн.)",
 "src": [
 "toponyms"
-]
-},
-{
-"lemma": "семен",
-"root": "семен",
-"cat": "N",
-"freq": 0,
-"back": false,
-"alt": null,
-"gloss": "саврасый",
-"src": [
-"seyran"
 ]
 },
 {

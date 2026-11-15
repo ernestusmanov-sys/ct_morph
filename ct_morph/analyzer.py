@@ -33,6 +33,7 @@ ALTERNATIONS = {"гъ": "къ", "г": "к", "б": "п", "д": "т", "дж": "ч"
 ALPHA = 2.0
 UNKNOWN_AFFIX_BONUS = 2.5   # за каждую букву, объяснённую аффиксами, когда корня нет в словаре
 UNKNOWN_VERB = -2.0         # незнакомый корень — скорее имя (собственное, заимствование), чем глагол
+UNKNOWN_LY_POSS = -1.5      # незнакомый корень на -л + POSS.3 (ливиял-ы) против X + -лы (ливия-лы)
 # Имена собственные без словаря: русские окончания фамилий и отчеств (Аббасова, Хасабов, Гиреевна, Сеитович).
 # Только когда корня нет в словаре; после имени — обычные крымскотатарские аффиксы (Аббасовагъа, Хасабовнынъ).
 NAME_RE = re.compile(r"^[а-яё]{2,}(?:ов|ев|ёв|ова|ева|ёва|ин|ина|ын|ына|ский|ская|цкий|цкая|"
@@ -52,6 +53,7 @@ PENALTY = {
     "unknown_root": -14.0,  # корня нет в словаре
     "short_root": -2.0,     # корень из одной буквы
     "inflected_lemma": -2.0,  # статья словаря, которая сама — форма глагола из словаря (кельген, деп, олур)
+    "lexical_derivative": -2.0,  # корень + словообразование, когда производное есть в словаре (бостан-лыкъ ← бостанлыкъ)
 }
 
 
@@ -136,6 +138,10 @@ class Analyzer:
             for _, entry, pen, _ in self._roots(prefix, rest):
                 if entry is own or pen < -1.5 or (allow_der and entry.get("src") == ["imla"]):
                     continue
+                # слово со своим переводом, которое встречается чаще «корня», — отдельное слово, а не форма:
+                # къапы «дверь» (321) ≠ къап «футляр» (114) + POSS.3
+                if own.get("gloss") and entry["freq"] < own["freq"]:
+                    continue
                 start = "V0" if entry["cat"] == "V" else "N0"
                 for path, _, notes in self._parse(rest, start, prefix, entry["back"], 0):
                     if not notes and path and all((allow_der or not a.morph.id.startswith("der."))
@@ -209,6 +215,9 @@ class Analyzer:
                             "back": back_vowel(prefix), "freq": 0, "gloss": None}
                     for path, score, notes in self._parse(rest, start, prefix, fake["back"], 0):
                         bonus = UNKNOWN_AFFIX_BONUS * len(rest) + (UNKNOWN_VERB if start == "V0" else 0.0)
+                        # незнакомое слово на -лы/-ли: скорее X + -лы (ливия-лы, силях-лы), чем корень на -л + POSS.3
+                        if prefix.endswith("л") and len(rest) == 1 and rest in "ыиую" and len(prefix) > 3:
+                            bonus += UNKNOWN_LY_POSS
                         results.append(self._make(word, fake, prefix, path, PENALTY["unknown_root"] + score + bonus,
                                                   ["корень не найден в словаре"], notes))
         if "-" in word.strip("-") and not any(is_known(a) for a in results):
@@ -247,6 +256,7 @@ class Analyzer:
                                             path=a.path, root_key=a.root_key))
         if not any(a.lemma for a in results):
             results = self._unknown(word, results)
+        self._prefer_lexical_derivatives(results)
         results.sort(key=lambda a: -a.score)
         seen, uniq = set(), []
         for a in results:
@@ -332,6 +342,26 @@ class Analyzer:
             lp = self.lp_morph[(state, a.morph.id)] + pen
             for path, score, more in self._parse(rest[len(t):], a.morph.to, left + t, root_back, depth + 1):
                 yield [(state, a, t)] + path, lp + score, notes + more
+
+    def _prefer_lexical_derivatives(self, results: list[Analysis]):
+        """Слово, которое есть в словаре отдельной статьёй с переводом (къырымджа «по-крымскотатарски», базыда
+        «иногда», адла- «именовать»), лучше разбора через корень + аффиксы (къырым-джа): у статьи своё значение.
+        Статьи-формы (онынъ = о-нынъ, помечены inflected) и статьи без перевода не в счёт."""
+        lexical = {}
+        for b in results:
+            if b.lemma and b.root_gloss and not any(e.get("inflected") for e in self.lex.get(b.root_key.split("|")[0], ())
+                                                    if e["cat"] == b.cat):
+                lexical[(b.segments[0].text, tuple(s.gloss for s in b.segments[1:]))] = b
+        for a in results:
+            stem, i = a.segments[0].text, 1
+            # только словообразование и залоги (яша-т → яшат-, чыкъ-ыл → чыкъыл-); словоизменение (къыз-гъан) — нет
+            while i < len(a.segments) and (a.segments[i].id.startswith("der.") or
+                                           a.segments[i].id in ("refl", "recip", "caus", "pass")):
+                stem += a.segments[i].text
+                i += 1
+                if (stem, tuple(s.gloss for s in a.segments[i:])) in lexical:
+                    a.score += PENALTY["lexical_derivative"]
+                    break
 
     def _unknown(self, word: str, results: list[Analysis]) -> list[Analysis]:
         """Корня нет в словаре: честная пометка вместо выдуманного корня, если слово — русское или мусор
