@@ -6,7 +6,11 @@
   python eval/ctx_tool.py gen <лемма> <признаки…>        синтез формы: бармакъ FUT COP.1PL → бараджакъмыз
   python eval/ctx_tool.py verify <перевод.tsv> <оригинал.tsv> каждое слово: написание по словарям основы (check_kt)
                                                           и значение против русской реплики (check_meaning);
-                                                          строки сопоставляются по порядку, текст — последний столбец
+                                                          строки сопоставляются по порядку, текст — последний столбец;
+                                                          ◇ — выбор слова по корпусу (ct_morph/corpus_choice.py):
+                                                          есть вариант с нужным смыслом первым значением / чаще
+                                                          рядом с теми же словами — с примерами из корпуса
+  python eval/ctx_tool.py choose "<кт>" "<рус>"           то же для одной реплики, по всем словам
 
 Файл реплик — строки «NNN. чч:мм:сс.ммм --> чч:мм:сс.ммм | текст» (или «начало --> конец | текст»).
 Справка компактная: словарные кандидаты (3 на слово, без служебных), параграфы пособия (только названия),
@@ -83,23 +87,29 @@ if __name__ == "__main__":
         from ct_morph.generate import generate
         for f in generate(sys.argv[2], sys.argv[3:], top=3):
             print(f.form, f.morphs, f"(в корпусе {f.freq})" if f.freq else "")
+    elif sys.argv[1] == "choose":   # choose "<кт реплика>" "<рус. оригинал>" — выбор слов по корпусу, все слова
+        from ct_morph.corpus_choice import choices, format_choice
+        for c in choices(sys.argv[2], sys.argv[3]):
+            print("\n".join(format_choice(c)) if c.flag else
+                  f"  {c.word} ({c.lemma} ← «{c.ru}»): ок; " + ", ".join(f"{x} {f}/{co}{'¹' if fs else ''}" for x, f, co, fs in c.stats))
     elif sys.argv[1] == "verify":
+        from ct_morph.corpus_choice import choices, format_choice
         from ct_morph.translator import check_meaning
-        kt = [ln.rstrip("
-").split("	")[-1] for ln in open(sys.argv[2], encoding="utf-8") if ln.strip()]
-        ru = [ln.rstrip("
-").split("	")[-1] for ln in open(sys.argv[3], encoding="utf-8") if ln.strip()]
-        n_sp = n_mn = 0
+        kt = [ln.rstrip("\r\n").split("\t")[-1] for ln in open(sys.argv[2], encoding="utf-8") if ln.strip()]
+        ru = [ln.rstrip("\r\n").split("\t")[-1] for ln in open(sys.argv[3], encoding="utf-8") if ln.strip()]
+        n_sp = n_mn = n_ch = 0
         for k, (t, r) in enumerate(zip(kt, ru), 1):
             sp, mn = check_kt(t), check_meaning(t, r)
-            n_sp, n_mn = n_sp + len(sp), n_mn + len(mn)
-            if sp or mn:
-                print(f"{k}. RU: {r}
-   KT: {t}")
+            ch = [c for c in choices(t, r) if c.flag]
+            n_sp, n_mn, n_ch = n_sp + len(sp), n_mn + len(mn), n_ch + len(ch)
+            if sp or mn or ch:
+                print(f"{k}. RU: {r}\n   KT: {t}")
                 for b in sp:
                     print("   ✗ " + b)
                 for b in mn:
                     print("   ? " + b)
-        print(f"написание: {n_sp}; проверить значение: {n_mn}")
+                for c in ch:
+                    print("   " + "\n   ".join(format_choice(c)))
+        print(f"написание: {n_sp}; проверить значение: {n_mn}; выбор слова по корпусу: {n_ch}")
     else:
         check(sys.argv[2])
