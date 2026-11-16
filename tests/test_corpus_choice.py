@@ -32,7 +32,7 @@ def test_index_lemmatized():
 
 @need_index
 def test_rare_form_flagged():
-    if cc.index().get("form_n") is None:
-        pytest.skip("индекс без счётчика словоформ — пересобрать")
-    ch = cc.choices("Бар артыкъ, бахытсыз спаниель.", "Иди уж, спаниель несчастный.")
-    assert any(c.word == "бахытсыз" and "бахтсыз" in c.flag for c in ch)
+    # быйыкълар — 0 в корпусе (мыйыкълар 7); «бахытсыз» сюда не годится: это живое старое написание (159 раз)
+    ch = cc.choices("Иште быйыкълар, панджалар ве къуйрукъ.", "Вот усы, лапы и хвост.")
+    assert any(c.word == "быйыкълар" and "корпусе" in c.flag for c in ch)
+    assert not any("корпусе" in c.flag for c in cc.choices("Печкин келе.", "Печкин идёт."))   # имя

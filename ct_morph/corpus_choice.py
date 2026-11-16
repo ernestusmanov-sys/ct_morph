@@ -196,6 +196,14 @@ def _first_sense(lemma: str) -> frozenset:
     return frozenset(m.parse(w)[0].normal_form.replace("ё", "е") for w in ws) - RU_STOP - GLOSS_LABELS
 
 
+@lru_cache(maxsize=1)
+def in_dicts() -> frozenset:
+    """Все слова КТ-рус. словарей и все КТ соответствия рус.-КТ (огъланчыкъ — «мальчик», гуталин): слово из словаря
+    не помечается как «редкое», даже если разборщик считает его формы под другой леммой."""
+    fs = _first_sense_dict()
+    return frozenset(fs["kt"]) | frozenset(w for v in fs["ru"].values() for w in v)
+
+
 def _ru_first(r: str) -> set[str]:
     """Головное КТ соответствие русского слова по рус.-КТ словарю — первое слово первого значения (мороз → сувукъ,
     вкусный → лезетли). Только первое: у «вкусный» дальше в перечне стоит и татлы, а оно здесь не годится."""
@@ -230,18 +238,19 @@ def choices(kt: str, ru: str, n_alt: int = 6, n_ex: int = 2) -> list[Choice]:
     ru_l = sorted(_ru_lemmas(ru))
     toks = []
     out = []
-    form_n = index().get("form_n")
+    lower_words = set(WORD.findall(kt))           # слова, написанные в реплике со строчной (не имена)
     for t in analyze_sentence(kt).tokens:
         a = t.best
-        # словоформа, которой в корпусе почти нет (бахытсыз — 0, бахтсыз — 206): выдумано или ошибка
+        # слово (лемма), которого в корпусе почти нет (быйыкъ — 1, мыйыкъ — 480): выдумано или ошибка. Смотрим
+        # лемму, не словоформу: длинные формы (къуйругъынъызда) редки сами по себе. Имена (с заглавной) — мимо.
         w = t.word.lower()
-        if (form_n is not None and t.word[:1].islower() and len(w) > 3 and form_n.get(w, 0) <= RARE
+        lem0 = a.lemma if a is not None and a.lemma else w
+        if (len(w) > 3 and w in lower_words and freq(lem0) <= RARE and lem0 not in in_dicts()
                 and not (a is not None and a.lemma in MEANING_SKIP | KT_PRON)):
-            leads = sorted({x for r in ru_l for x in _ru_first(r) if x[:3] == w[:3]}
-                           | {x for r in ru_l for x in d.get(r, ())[:4] if x[:3] == w[:3]})
-            out.append(Choice(t.word, (a.lemma if a is not None and a.lemma else w), "", False,
-                              [(x, freq(x), 0, True) for x in leads],
-                              f"словоформа в корпусе {form_n.get(w, 0)} раз"
+            leads = sorted({x for r in ru_l for x in _ru_first(r) if x[:2] == lem0[:2]}
+                           | {x for r in ru_l for x in d.get(r, ())[:4] if x[:2] == lem0[:2] and x != lem0})
+            out.append(Choice(t.word, lem0, "", False, [(x, freq(x), 0, True) for x in leads],
+                              f"слово «{lem0}» в корпусе {freq(lem0)} раз"
                               + (f"; словарные слова с тем же началом: {', '.join(leads)}" if leads else "")))
         if a is None or not a.lemma or a.lemma in MEANING_SKIP | KT_PRON or (a.root_gloss or "") == "местоимение":
             continue
