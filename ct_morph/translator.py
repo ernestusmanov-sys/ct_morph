@@ -235,30 +235,153 @@ def russian_name(word: str) -> bool:
     return False
 
 
-def check_kt(text: str) -> list[str]:
-    """Слова крымскотатарского текста: ненормативные формы (data/nonstandard.tsv), слова, которые анализатор
-    не узнал или разобрал с нарушением."""
+# Словари основы проекта: Qırım Tilim (и его варианты написания), орфографический (imla) и орфоэпический словари,
+# словари Сейрана оджа. Имена, топонимы и ручные добавки — вспомогательные списки, не словари: слово с такой леммой
+# проходит только с заглавной буквы.
+BASE_SRC = frozenset({"qt", "qt-variant", "imla", "orthoepic", "seyran"})
+NAME_SRC = frozenset({"names", "toponyms", "places"})
+# буквы соседних алфавитов, которых нет в крымскотатарской кириллице, → как пишется у нас
+FOREIGN = {"қ": "къ", "ғ": "гъ", "ң": "нъ", "ә": "е", "ө": "ё", "ү": "ю", "ұ": "у", "һ": "х", "і": "и", "ї": "и",
+           "є": "е", "ў": "у", "ҡ": "къ", "ҫ": "с", "ӓ": "е", "ӧ": "ё", "ӱ": "ю", "ҙ": "з", "ҹ": "дж", "ӊ": "нъ"}
+# латиница, похожая на кириллицу (печать с подменой букв)
+HOMO = {"a": "а", "e": "е", "o": "о", "p": "р", "c": "с", "x": "х", "y": "у", "k": "к", "m": "м", "h": "н", "t": "т",
+        "b": "в", "i": "і"}
+_TOKEN = re.compile(r"[A-Za-zА-Яа-яЁё" + "".join(FOREIGN) + "".join(FOREIGN).upper() + r"]+(?:-[A-Za-zА-Яа-яЁё"
+                    + "".join(FOREIGN) + "".join(FOREIGN).upper() + r"]+)*")
+
+
+@lru_cache(maxsize=1)
+def base_lexicon() -> dict[str, tuple[set, int, str]]:
+    """лемма → (источники, частота в корпусе, толкование) по data/lexicon.json."""
+    out = {}
+    for e in json.loads((DATA / "lexicon.json").read_text(encoding="utf-8")):
+        src = set(e.get("src") or [])
+        old = out.get(e["lemma"])
+        if old:
+            src |= old[0]
+        out[e["lemma"]] = (src, max(e.get("freq") or 0, old[1] if old else 0), e.get("gloss") or (old[2] if old else ""))
+    return out
+
+
+def in_base(lemma: str | None) -> bool:
+    """Лемма есть в словарях основы. Ручные междометия (эх, ха, фу — в словарях их нет) тоже проходят."""
+    e = base_lexicon().get(lemma or "")
+    return bool(e and (e[0] & BASE_SRC or ("manual" in e[0] and "междометие" in (e[2] or ""))))
+
+
+def _lev(a: str, b: str, cap: int) -> int:
+    """Расстояние Левенштейна с отсечкой: больше cap → cap + 1."""
+    if abs(len(a) - len(b)) > cap:
+        return cap + 1
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        if min(cur) > cap:
+            return cap + 1
+        prev = cur
+    return prev[-1]
+
+
+@lru_cache(maxsize=1)
+def _base_by_len() -> dict[int, list[tuple[str, int]]]:
+    out: dict[int, list[tuple[str, int]]] = {}
+    for lemma, (src, freq, _) in base_lexicon().items():
+        if src & BASE_SRC and not lemma.startswith("-"):
+            out.setdefault(len(lemma), []).append((lemma, freq))
+    return out
+
+
+def nearest_base(word: str, k: int = 3, cap: int | None = None) -> list[str]:
+    """Ближайшие леммы словарей основы к слову: сначала по расстоянию, потом по частоте. Ищется и само слово,
+    и его начала (слово с аффиксами: пенджереден → пенджере) — у начала расстояние считается до леммы целиком."""
+    word = word.lower()
+    cap = cap if cap is not None else (1 if len(word) <= 4 else 2 if len(word) <= 7 else 3)
+    by_len = _base_by_len()
+    best: dict[str, tuple] = {}
+    probes = [word] + [word[:i] for i in range(len(word) - 1, 3, -1)]
+    for n, probe in enumerate(probes):
+        for L in range(len(probe) - cap, len(probe) + cap + 1):
+            for lemma, freq in by_len.get(L, ()):
+                d = _lev(probe, lemma, cap)
+                if d <= cap:
+                    key = (d + (1 if n else 0), -freq)       # отрезанный хвост — чуть дальше
+                    if lemma not in best or key < best[lemma]:
+                        best[lemma] = key
+        if n >= 3:
+            break
+    return [l for l, _ in sorted(best.items(), key=lambda x: x[1])[:k]]
+
+
+def _gloss(lemma: str) -> str:
+    g = (base_lexicon().get(lemma) or (set(), 0, ""))[2] or ""
+    return g.split(";")[0].strip()[:40]
+
+
+def _foreign_fix(w: str) -> str | None:
+    """Слово с буквами чужого алфавита или латиницей вперемешку с кириллицей → исправленное написание."""
+    low = w.lower()
+    has_cyr = any("а" <= c <= "я" or c == "ё" for c in low)
+    if not any(c in FOREIGN for c in low) and not (has_cyr and any("a" <= c <= "z" for c in low)):
+        return None
+    out = "".join(FOREIGN.get(c, HOMO.get(c, c) if has_cyr else c) for c in low)
+    return out
+
+
+def check_kt(text: str, strict: bool = True) -> list[str]:
+    """Слова крымскотатарского текста, которые надо проверить: ненормативные формы (data/nonstandard.tsv), буквы
+    чужих алфавитов, слова, чьей леммы нет в словарях основы (strict; без strict — только без корня вовсе), и формы
+    с нарушением гармонии/чередований. Догадки анализатора о незнакомых словах (сложное слово, заимствование,
+    ошибка распознавания, склейка) при strict словарным словом не считаются — переводчик их выдумывает чаще всего."""
     an = default()
     hits = nonstandard(text)
     bad = [f"{w} — ненормативно, правильно: {right} ({note})" for w, right, note in hits]
     flagged = {x for w, _, _ in hits for x in w.split()}
+    seen = set()
     # имена: с заглавной буквы не в начале предложения (Федор, Матроскин) — не ошибка, если корня нет
-    names = {m.group(1).lower() for m in re.finditer(r"(?<![.!?…]\s)(?<!^)(?<=[\s,;:«\"(—-])([А-ЯЁ][а-яёъь]+)", text)}
-    for w in dict.fromkeys(kt_words(text)):
-        if w.lower() in flagged:
+    mid_caps = {m.group(1) for m in re.finditer(r"(?<=[\s,;:«\"(—-])([А-ЯЁ][а-яёъь]+)", text)
+                if not re.search(r"(^|[.!?…]\s*[«\"—-]?\s*)$", text[:m.start(1)])}
+    for w in _TOKEN.findall(text):
+        if w.lower() in flagged or w in seen:
             continue
-        res = an.analyze(w, 1)
-        if not res or res[0].lemma is None:
-            # основа без аффиксов из разбора незнакомого слова: Москва-гъа, Печкин-нен
-            stems = [w] + [to_surface(a.root) for a in (res or []) if a.root]
-            if not any(w.lower().startswith(n[:max(3, len(n) - 3)]) for n in names) and \
-                    not any(russian_name(s) for s in stems):
-                bad.append(f"{w} — корня нет в словаре")
-        elif any(n.startswith(("гармония", "звонкость", "без выпадения")) or "не выпадает" in n for n in res[0].notes):
-            fix = _better_form(w, res[0], any_form=True)
-            bad.append(f"{w} — {res[0].morphs}: {'; '.join(res[0].notes)}" + (f" → правильно: {fix}" if fix else ""))
-        elif len(res[0].segments) > 1 and (fix := _better_form(w, res[0])):
-            bad.append(f"{w} — {res[0].lemma} {res[0].gloss.split('-', 1)[-1]}: обычно пишется {fix}")
+        seen.add(w)
+        fix = _foreign_fix(w)
+        if fix is not None:
+            bad.append(f"{w} — буквы не из крымскотатарского алфавита → {fix}")
+            continue
+        if not any("а" <= c <= "я" or c == "ё" for c in w.lower()):
+            continue                                   # латинское слово целиком — не наша забота
+        capital = w[0].isupper()
+        res = an.analyze(w, 5)
+        top = res[0] if res else None
+        if top and top.lemma is not None and any(
+                n.startswith(("гармония", "звонкость", "без выпадения")) or "не выпадает" in n for n in top.notes):
+            fx = _better_form(w, top, any_form=True)
+            bad.append(f"{w} — {top.morphs}: {'; '.join(top.notes)}" + (f" → правильно: {fx}" if fx else ""))
+            continue
+        ok = [a for a in res[:3] if a.lemma is not None and (in_base(a.lemma) if strict else True)
+              and not (strict and any("вероятно" in n or "сложное слово" in n or "склейка" in n for n in a.notes))]
+        if ok:
+            a = ok[0]
+            if len(a.segments) > 1 and (fx := _better_form(w, a)):
+                bad.append(f"{w} — {a.lemma} {a.gloss.split('-', 1)[-1]}: обычно пишется {fx}")
+            continue
+        # имена: только с заглавной буквы — само слово или основа перед аффиксом (Печкин-нен, Москвагъа)
+        if capital and w in mid_caps:
+            continue
+        if capital:
+            stems = [w.split("-")[0]] + [to_surface(a.root) for a in res if a.root]
+            if any((base_lexicon().get(s.lower()) or (set(),))[0] & NAME_SRC or russian_name(s) for s in stems):
+                continue
+            if any((base_lexicon().get(a.lemma or "") or (set(),))[0] & NAME_SRC for a in res):
+                continue
+        sugg = []
+        if (o := an.ocr_suggest(w, min_freq=3)) and (oa := an.analyze(o, 1)) and in_base(oa[0].lemma):
+            sugg.append(o)
+        sugg += [f"{l} ({g})" if (g := _gloss(l)) else l for l in nearest_base(w, k=4)]
+        why = "корня нет в словаре" if not top or top.lemma is None else             f"разобрано как «{top.lemma}», но этого слова нет в словарях основы"
+        bad.append(f"{w} — {why}" + (f"; ближе всего: {', '.join(dict.fromkeys(sugg))}" if sugg else ""))
     return bad
 
 
