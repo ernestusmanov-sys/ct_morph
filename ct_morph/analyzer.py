@@ -65,6 +65,8 @@ PENALTY = {
     "inflected_lemma": -2.0,  # статья словаря, которая сама — форма глагола из словаря (кельген, деп, олур)
     "numeral_poss": -2.0,   # числительное + принадлежность 1/2 лица (юз-юнъ «твоя сотня» против юзь-юнъ «твоё лицо»)
     "lexical_derivative": -2.0,  # корень + словообразование, когда производное есть в словаре (бостан-лыкъ ← бостанлыкъ)
+    "aor_poss1sg": -10.0,    # обычное время + «мой» (барыр-ым «моё хождение») против 1 л. ед. (барырым «пойду»)
+    "name_poss12": -5.0,    # имя из списка имён + «мой/твой» (къайтар-ым) — почти всегда это глагол (къайт-арым)
 }
 
 
@@ -190,6 +192,13 @@ class Analyzer:
         return math.log(c / self._root_total)
 
     # ------------------------------------------------------------------ разбор
+    def _names_only(self, lemma: str | None) -> bool:
+        """Лемма есть в лексиконе только как имя/топоним (не словарное слово)."""
+        if not lemma:
+            return False
+        es = [e for e in self.lex.get(to_internal(lemma), ()) if e.get("lemma") == lemma]
+        return bool(es) and all(set(e.get("src") or ()) <= {"names", "toponyms", "places"} for e in es)
+
     def analyze(self, word: str, top: int = 5) -> list[Analysis]:
         return list(self._analyze(word.lower().strip(), top))
 
@@ -284,6 +293,12 @@ class Analyzer:
                     s.id in ("poss.1sg", "poss.2sg", "poss.1pl", "poss.2pl") or (s.id == "poss.3" and a.lemma == "юз")
                     for s in a.segments[1:]):
                 a.score += PENALTY["numeral_poss"]
+        for a in results:
+            ids = [s.id for s in a.segments[1:]]
+            if len(ids) >= 2 and ids[-2] == "aor" and ids[-1] == "poss.1sg":
+                a.score += PENALTY["aor_poss1sg"]
+            if any(i in ("poss.1sg", "poss.2sg", "poss.1pl", "poss.2pl") for i in ids) and self._names_only(a.lemma):
+                a.score += PENALTY["name_poss12"]
         results.sort(key=lambda a: -a.score)
         seen, uniq = set(), []
         for a in results:
