@@ -54,6 +54,7 @@ def test_meaning_against_original():
     ru = "И не жалко тебе зверюшек стрелять?"
     bad = " ".join(check_meaning("Айванчыкъларны урмагъа ачынмайсынъмы?", ru))
     assert "урмакъ" in bad and "ачмакъ" in bad
-    assert not any("атмакъ" in b for b in check_meaning("Айванчыкъларны атмагъа языгъынъ кельмейми?", ru))
+    flagged = [b.split(" ")[0] for b in check_meaning("Айванчыкъларны атмагъа языгъынъ кельмейми?", ru)]
+    assert "атмагъа" not in flagged
     assert check_meaning("мени орман къоркъунчлы бир кучьнен чекип алса?",
                          "и меня в лес потянуло со страшной силой?") == []
