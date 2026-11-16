@@ -126,3 +126,15 @@ def test_hyphen_pairs():
     assert (a.lemma, a.segments[-1].gloss) == ("къардашлыкъ", "GEN")
     assert an.analyze("что-либо", 1)[0].root_gloss == UNK_RUSSIAN
     assert an.analyze("бири-бирине", 1)[0].lemma == "бир"
+
+
+def test_bar_var_existential_vs_imperative():
+    # оценка 16.11: «вар» в корпусе почти всегда «есть»; «иди» — только после дательного падежа
+    from ct_morph.sentence import analyze_sentence
+
+    def lemma(text, word):
+        return next(t.best.lemma for t in analyze_sentence(text).tokens if t.word.lower() == word)
+    assert lemma("Меним эки къардашым вар эди.", "вар") == "вар"
+    assert lemma("Бизим койде бир мектеп бар.", "бар") == "бар"
+    assert lemma("Мектепке вар, оджанъа айт.", "вар") == "вармакъ"
+    assert lemma("Эвге бар!", "бар") == "бармакъ"

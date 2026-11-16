@@ -38,3 +38,11 @@ def test_suggestions_from_base():
 
 def test_non_strict_keeps_old_behaviour():
     assert check_kt("сувукъхане", strict=False) == []
+
+
+def test_detached_affix():
+    from ct_morph.analyzer import default
+    a = default().analyze("нынъ", 1)[0]
+    assert a.lemma is None and a.segments[0].id == "detached"
+    assert default().analyze("тен", 1)[0].lemma == "тен"          # «тело» — словарное слово, не аффикс
+    assert "слитно" in first("Арман нынъ колоннасы келди.")

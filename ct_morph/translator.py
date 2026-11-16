@@ -355,6 +355,9 @@ def check_kt(text: str, strict: bool = True) -> list[str]:
         capital = w[0].isupper()
         res = an.analyze(w, 5)
         top = res[0] if res else None
+        if top and top.segments and top.segments[0].id == "detached":
+            bad.append(f"{w} — аффикс отдельно от слова ({top.segments[0].ru}): пишется слитно с предыдущим словом")
+            continue
         if top and top.lemma is not None and any(
                 n.startswith(("гармония", "звонкость", "без выпадения")) or "не выпадает" in n for n in top.notes):
             fx = _better_form(w, top, any_form=True)

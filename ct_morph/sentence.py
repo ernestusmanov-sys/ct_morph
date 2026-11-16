@@ -261,6 +261,8 @@ def _rules(toks: list[Token]) -> None:
 
     * биле — частица «даже» после падежной формы или условного (-са): «такъдирде биле», «десе биле»;
       глагол «знает / может» после именительного, деепричастия и перед эди/экен: «алла биле», «яза биле».
+    * бар / вар — «есть»; «иди» (бармакъ / вармакъ) — после дательного падежа (оценка 16.11: «вар» в корпусе 732
+      раза, почти всегда «есть», а выбирался глагол).
     * -майым / -йым: настоящее 1 л. ед. («анъламайым» — не понимаю) против побудительного («давай не…»):
       формы совпадают, побудительное выбирается только после «айды».
     """
@@ -272,6 +274,15 @@ def _rules(toks: list[Token]) -> None:
             ids = [s.gloss for s in prev.segments[1:]]
             if ids and (ids[-1] in CASES or ids[-1] == "COND"):
                 _prefer(t, lambda a: a.lemma == "биле" and len(a.segments) == 1)
+        elif t.word.lower() in ("бар", "вар"):
+            # «бар/вар» — «есть» (вар — южн. и старое написание: «вар эди», «даа вар ки»); повелительное «иди»
+            # (бармакъ/вармакъ) — только после формы на дательный падеж: «мектепке вар»
+            w = t.word.lower()
+            dat = prev is not None and any(s.gloss == "DAT" for s in prev.segments[1:])
+            if dat:
+                _prefer(t, lambda a: a.lemma == w + "макъ" and len(a.segments) == 1)
+            else:
+                _prefer(t, lambda a: a.lemma == w and len(a.segments) == 1)
         elif b is not None and b.segments and b.segments[-1].gloss in ("HORT.1SG", "1SG"):
             lemma, cue = b.lemma, bool(i and toks[i - 1].word.lower() in HORT_CUES)
             if cue:
