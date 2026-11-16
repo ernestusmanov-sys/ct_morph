@@ -4,6 +4,9 @@
   python eval/ctx_tool.py ctx  <файл реплик> <с> <по>     справка к репликам [с, по] (номера с 1)
   python eval/ctx_tool.py check <файл перевода>           замечания анализатора по каждой реплике
   python eval/ctx_tool.py gen <лемма> <признаки…>        синтез формы: бармакъ FUT COP.1PL → бараджакъмыз
+  python eval/ctx_tool.py verify <перевод.tsv> <оригинал.tsv> каждое слово: написание по словарям основы (check_kt)
+                                                          и значение против русской реплики (check_meaning);
+                                                          строки сопоставляются по порядку, текст — последний столбец
 
 Файл реплик — строки «NNN. чч:мм:сс.ммм --> чч:мм:сс.ммм | текст» (или «начало --> конец | текст»).
 Справка компактная: словарные кандидаты (3 на слово, без служебных), параграфы пособия (только названия),
@@ -80,5 +83,23 @@ if __name__ == "__main__":
         from ct_morph.generate import generate
         for f in generate(sys.argv[2], sys.argv[3:], top=3):
             print(f.form, f.morphs, f"(в корпусе {f.freq})" if f.freq else "")
+    elif sys.argv[1] == "verify":
+        from ct_morph.translator import check_meaning
+        kt = [ln.rstrip("
+").split("	")[-1] for ln in open(sys.argv[2], encoding="utf-8") if ln.strip()]
+        ru = [ln.rstrip("
+").split("	")[-1] for ln in open(sys.argv[3], encoding="utf-8") if ln.strip()]
+        n_sp = n_mn = 0
+        for k, (t, r) in enumerate(zip(kt, ru), 1):
+            sp, mn = check_kt(t), check_meaning(t, r)
+            n_sp, n_mn = n_sp + len(sp), n_mn + len(mn)
+            if sp or mn:
+                print(f"{k}. RU: {r}
+   KT: {t}")
+                for b in sp:
+                    print("   ✗ " + b)
+                for b in mn:
+                    print("   ? " + b)
+        print(f"написание: {n_sp}; проверить значение: {n_mn}")
     else:
         check(sys.argv[2])

@@ -46,3 +46,14 @@ def test_detached_affix():
     assert a.lemma is None and a.segments[0].id == "detached"
     assert default().analyze("тен", 1)[0].lemma == "тен"          # «тело» — словарное слово, не аффикс
     assert "слитно" in first("Арман нынъ колоннасы келди.")
+
+
+def test_meaning_against_original():
+    # 16.11: словарные слова не по смыслу — проверка написания их пропускала
+    from ct_morph.translator import check_meaning
+    ru = "И не жалко тебе зверюшек стрелять?"
+    bad = " ".join(check_meaning("Айванчыкъларны урмагъа ачынмайсынъмы?", ru))
+    assert "урмакъ" in bad and "ачмакъ" in bad
+    assert not any("атмакъ" in b for b in check_meaning("Айванчыкъларны атмагъа языгъынъ кельмейми?", ru))
+    assert check_meaning("мени орман къоркъунчлы бир кучьнен чекип алса?",
+                         "и меня в лес потянуло со страшной силой?") == []

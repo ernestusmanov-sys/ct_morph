@@ -536,3 +536,106 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ------------------------------------------------------------------ сверка значений с оригиналом
+
+# служебные и «лёгкие» слова: их значение с русской репликой не сверяется
+MEANING_SKIP = frozenset("""этмек олмакъ эмек экен эди иди бар ёкъ дегиль де да ве амма лякин я исе ичюн киби
+сонъ эвель иле къадар бу шу о ол бир эр не ким насыл нечюн айды эбет энди даа пек ки мы ми эм эгер чюнки
+иште ана мына яни эх ах ой эй ха фу хм ыхы""".split())
+
+
+@lru_cache(maxsize=1)
+def _kt_meanings() -> dict[str, list[str]]:
+    """лемма КТ → значения из словарей основы: переводы Qırım Tilim (dict.json) и толкования лексикона
+    (Qırım Tilim, орфографический/орфоэпический, Сейран оджа)."""
+    out: dict[str, list[str]] = {}
+    for k, v in _dict()["kt2ru"].items():
+        out.setdefault(k, []).extend(v)
+    for lemma, (src, _, gloss) in base_lexicon().items():
+        if gloss and src & BASE_SRC:
+            out.setdefault(lemma, []).extend(x.strip() for x in re.split(r"[;,]", gloss) if x.strip())
+    return out
+
+
+RU_STOP = frozenset("и в во на с со к ко у о об от до за из по не ни же ли бы то а но да ну вот это как так что".split())
+# словарные пометки в толкованиях — не значения
+GLOSS_LABELS = frozenset("""диал устар перен разг см ср напр книжн прост обл спец мед бот зоол церк ирон шутл бран
+груб высок поэт уменьш ласк собир употр знач перен.""".split())
+KT_PRON = frozenset("мен сен о биз сиз олар озь кендиси".split())
+
+
+def _ru_lemmas(text: str) -> set[str]:
+    m = _morph()
+    out = set()
+    for w in re.findall(r"[а-яё]+", text.lower().replace("ё", "е")):
+        out |= {p.normal_form.replace("ё", "е") for p in m.parse(w)[:3]}
+    return out - RU_STOP
+
+
+@lru_cache(maxsize=200_000)
+def _gloss_lemmas(lemma: str) -> frozenset:
+    m = _morph()
+    gl = set()
+    for g in _kt_meanings().get(lemma, []):
+        for w in re.findall(r"[а-яё]+", g.lower().replace("ё", "е")):
+            gl.add(m.parse(w)[0].normal_form.replace("ё", "е"))
+    return frozenset(w for w in gl - RU_STOP - GLOSS_LABELS if len(w) > 1)
+
+
+RU_PREFIXES = ("пере", "при", "про", "под", "раз", "рас", "вы", "за", "на", "по", "от", "до", "об", "из", "вз", "у", "с")
+
+
+def _deprefix(w: str) -> str:
+    for p in RU_PREFIXES:
+        if w.startswith(p) and len(w) - len(p) >= 4:
+            return w[len(p):]
+    return w
+
+
+def _same_root(x: str, y: str) -> bool:
+    """Общий корень: общее начало длиной в основу более короткого слова (без ь), от 3 до 5 букв — и то же
+    без глагольной приставки (подумать — думать, подстрелить — стрелять)."""
+    for a, b in ((x, y), (_deprefix(x), _deprefix(y)), (_deprefix(x), y), (x, _deprefix(y))):
+        n = min(len(a.rstrip("ь")), len(b.rstrip("ь")), 5)
+        if n >= 3 and a[:n] == b[:n] and min(len(a), len(b)) >= 4:
+            return True
+    return False
+
+
+def check_meaning(kt: str, ru: str) -> list[str]:
+    """Каждое знаменательное слово перевода — против русской реплики: хотя бы одно словарное значение его леммы
+    (из словарей основы) должно совпасть со словом оригинала — прямо, по корню (жаль — жалко) или через словарь
+    (слово оригинала → его переводы → их значения: пачкаться → булашмакъ → грязнить). Иначе — замечание со
+    словарными значениями. Ловит слово «не по смыслу», которое проверка написания пропускает: ачынмакъ
+    «раскрываться» вместо аджымакъ «жалеть», урмакъ «бить» вместо атмакъ «стрелять». Смотрятся три первых
+    разбора слова (ич — «внутренность» и «пей!»). Замечание значит «проверить»: идиомы и вольный перевод
+    сюда тоже попадут."""
+    from .sentence import analyze_sentence
+    d = _dict()
+    ru_l = _ru_lemmas(ru)
+    allowed = {k for r in ru_l for k in d["ru2kt"].get(r, ())}
+    wide = set(ru_l)                                   # оригинал + значения словарных переводов его слов
+    for k in allowed:
+        wide |= _gloss_lemmas(k)
+    bad = []
+    for t in analyze_sentence(kt).tokens:
+        cands = [a for a in t.analyses[:3] if a.lemma]
+        if not cands or t.best is None or t.best.lemma is None:
+            continue
+        lemmas = {a.lemma for a in cands}
+        if lemmas & (MEANING_SKIP | KT_PRON) or (t.best.root_gloss or "") == "местоимение":
+            continue
+        if lemmas & allowed:
+            continue
+        if not any(_kt_meanings().get(l) for l in lemmas):
+            continue                    # имя, междометие, слово без толкования — это дело check_kt
+        gl = set().union(*(_gloss_lemmas(l) for l in lemmas))
+        if gl & wide or any(_same_root(x, y) for x in gl for y in ru_l):
+            continue
+        a = t.best
+        sugg = sorted({k for r in ru_l for k in d["ru2kt"].get(r, ())[:2]} - lemmas)[:6]
+        bad.append(f"{t.word} ({a.lemma}: {'; '.join(_kt_meanings().get(a.lemma, [])[:3])}) — нет в оригинале по смыслу"
+                   + (f"; словарные переводы слов оригинала: {', '.join(sugg)}" if sugg else ""))
+    return bad
