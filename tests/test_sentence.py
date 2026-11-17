@@ -112,6 +112,15 @@ def test_russian_names_not_flagged():
     assert any("сенъ" in b for b in check_kt("Къайдан биле сенъ?"))
 
 
+def test_hard_g_k_misspelling():
+    """«г»/«к» вместо «гъ»/«къ» перед а, о, у, ы (къалган, япкан; 17.11) — с подсказкой; орган, курган не трогаем."""
+    from ct_morph.translator import check_kt
+    assert any("правильно: къалгъан" in b for b in check_kt("Эвде кимсе къалган дегиль."))
+    assert any("правильно: япкъан" in b for b in check_kt("О япкан иш."))
+    assert any("правильно: Алгъан" in b for b in check_kt("Алган китабым."))
+    assert check_kt("Орган ве курган.") == []
+
+
 def test_unknown_words_marked():
     """Мусор распознавания и русские слова — честная пометка, а не выдуманный корень (оценка 14.11)."""
     from ct_morph.analyzer import UNK_NOISE, UNK_RUSSIAN, default

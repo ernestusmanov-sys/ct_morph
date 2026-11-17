@@ -25,7 +25,7 @@ from functools import lru_cache
 import anthropic
 
 from . import grammar_index as gi
-from .analyzer import DATA, default
+from .analyzer import DATA, default, is_known
 from .orth import to_surface, words as kt_words
 
 ROOT = DATA.parent
@@ -370,6 +370,9 @@ def check_kt(text: str, strict: bool = True) -> list[str]:
             if len(a.segments) > 1 and (fx := _better_form(w, a)):
                 bad.append(f"{w} — {a.lemma} {a.gloss.split('-', 1)[-1]}: обычно пишется {fx}")
             continue
+        if w not in mid_caps and (fx := _hard_g_k(w)) is not None:
+            bad.append(f"{w} — «г»/«к» вместо «гъ»/«къ» перед а, о, у, ы → правильно: {fx}")
+            continue
         # имена: только с заглавной буквы — само слово или основа перед аффиксом (Печкин-нен, Москвагъа)
         if capital and w in mid_caps:
             continue
@@ -386,6 +389,27 @@ def check_kt(text: str, strict: bool = True) -> list[str]:
         why = "корня нет в словаре" if not top or top.lemma is None else             f"разобрано как «{top.lemma}», но этого слова нет в словарях основы"
         bad.append(f"{w} — {why}" + (f"; ближе всего: {', '.join(dict.fromkeys(sugg))}" if sugg else ""))
     return bad
+
+
+_G_K_BEFORE_BACK = re.compile(r"[гкГК](?=[аоуыАОУЫ])")
+
+
+def _hard_g_k(w: str) -> str | None:
+    """Частая ошибка по-русски: «г»/«к» вместо «гъ»/«къ» перед гласной заднего ряда (къалган → къалгъан,
+    япкан → япкъан). Вставляем «ъ» в одно или все такие места; годится, если получилось словарное слово."""
+    an = default()
+    spots = [m.start() for m in _G_K_BEFORE_BACK.finditer(w)]
+    if not spots or len(spots) > 4:
+        return None
+    variants = [w[:i + 1] + "ъ" + w[i + 1:] for i in spots]
+    allx = w
+    for i in reversed(spots):
+        allx = allx[:i + 1] + "ъ" + allx[i + 1:]
+    for v in dict.fromkeys(variants + [allx]):
+        a = an.analyze(v, 1)
+        if a and is_known(a[0]) and in_base(a[0].lemma) and not any("вероятно" in n for n in a[0].notes):
+            return v
+    return None
 
 
 def _better_form(w: str, a, any_form: bool = False) -> str | None:
