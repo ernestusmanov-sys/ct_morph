@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 
 from .analyzer import DATA, UNK_NOISE, UNK_RUSSIAN, Analysis, default, is_known
-from .orth import words
+from .orth import to_internal, words
 
 TOP = 5            # разборов на слово
 # Служебные слова: если слово есть в словаре само по себе, соседи его разбор не меняют
@@ -151,9 +151,37 @@ def _names(toks: list[Token], cased: list[str]) -> None:
             continue   # в начале отрезка большая буква ничего не значит: имя — только вместо выдуманного корня
         names = an.name_analyses(cw)
         if names:
-            names.sort(key=lambda a: -a.score)
-            t.analyses = [names[0]] + [a for a in t.analyses if a.lemma is not None]
+            best = _pick_name(an, names)
+            t.analyses = [best] + [a for a in t.analyses if a.lemma is not None]
             t.changed = True
+
+
+# падежи и множественное число после имени: длинные аффиксы (Матроскин-нинъ, Печкин-нен, Мерджан-дан) отделяем
+# всегда, короткие и двусмысленные (Айше-ни, Фери-де?) — только если основа сама известное имя
+_NAME_AFFIX_STRONG = {"gen", "instr", "abl", "pl", "dat"}
+_NAME_AFFIX_WEAK = {"acc", "loc", "dat", "gen", "instr", "abl", "pl"}
+
+
+def _known_name(an, lemma: str | None) -> bool:
+    from .analyzer import russian_word
+    if not lemma:
+        return False
+    es = an.lex.get(to_internal(lemma), ())
+    return any(e.get("lemma") == lemma and set(e.get("src") or ()) & {"names", "toponyms", "places"} for e in es) \
+        or russian_word(lemma) == "name"
+
+
+def _pick_name(an, names: list[Analysis]) -> Analysis:
+    """Из разборов «имя + аффиксы» (name_analyses) выбрать правдоподобный: цельное слово, если оно само известное
+    имя; иначе имя + один падежный аффикс (длинный — всегда, короткий — при известной основе); иначе лучший по баллу."""
+    by_score = sorted(names, key=lambda a: -a.score)
+    whole = next((a for a in by_score if len(a.segments) == 1), None)
+    if whole is not None and _known_name(an, whole.lemma):
+        return whole
+    split = [a for a in by_score if len(a.path) == 1 and len(a.segments) == 2 and len(a.root) >= 3 and (
+        (a.path[0][1] in _NAME_AFFIX_STRONG and len(a.segments[1].text) >= 3)
+        or (a.path[0][1] in _NAME_AFFIX_WEAK and _known_name(an, a.lemma)))]
+    return split[0] if split else by_score[0]
 
 
 def viterbi(cands: list[list[Analysis]], m: dict, lam: float) -> list[int]:

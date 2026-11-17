@@ -724,14 +724,17 @@ def russian_word(word: str) -> str | None:
     w = word.lower()
     if m is None or len(w) < 4:
         return None
-    for v in dict.fromkeys((w, w.replace("е", "ё"))):
-        if m.word_is_known(v):
-            # имя — только в начальной форме и от 4 букв («лер» — не форма имени Лера, «оренбурга» — русский текст)
-            if len(w) >= 4 and any({"Name", "Surn", "Patr", "Geox"} & set(p.tag.grammemes) and "nomn" in p.tag
-                                   and p.normal_form == v for p in m.parse(v)):
-                return "name"
-            return "word"
-    return None
+    known = [v for v in dict.fromkeys((w, w.replace("е", "ё"))) if m.word_is_known(v)]
+    if not known:
+        return None
+    # имя — только в начальной форме и от 4 букв («лер» — не форма имени Лера, «оренбурга» — русский текст);
+    # ё/е не различаем: «Федор» — начальная форма «Фёдор» (у pymorphy «федор» — отдельное слово с normal_form «фёдор»)
+    yo = w.replace("ё", "е")
+    for v in known:
+        if any({"Name", "Surn", "Patr", "Geox"} & set(p.tag.grammemes) and "nomn" in p.tag
+               and p.normal_form.replace("ё", "е") == yo for p in m.parse(v)):
+            return "name"
+    return "word"
 
 
 def is_known(a) -> bool:

@@ -93,6 +93,19 @@ def test_names():
     assert an.analyze("гульлер", 1)[0].lemma == "гуль"          # имя не вытесняет слово словаря
 
 
+def test_names_sentence_start_and_affixes():
+    """Имя в начале предложения и имя с падежным аффиксом (17.11): Федор — с е вместо ё,
+    Матроскиннинъ — Матроскин + GEN, а не цельное «матроскиннинъ»."""
+    from ct_morph.analyzer import default
+    assert default().analyze("федор", 1)[0].lemma == "федор"
+    t = analyze_sentence("Федор Простоквашинода яшай.").tokens
+    assert t[0].best.lemma == "федор"
+    for s, lemma, gloss in (("Матроскиннинъ сыгъыры бар.", "матроскин", "матроскин-GEN"),
+                            ("Бугунь Матроскиннинъ сыгъыры бар.", "матроскин", "матроскин-GEN")):
+        best = [x for x in analyze_sentence(s).tokens if x.word.startswith("матроскин")][0].best
+        assert (best.lemma, best.gloss) == (lemma, gloss), s
+
+
 def test_russian_names_not_flagged():
     from ct_morph.translator import check_kt
     assert check_kt("Федор дайы, сенде тек бир дане бутерброд бар эдими? Москвагъа бардыкъ.") == []
