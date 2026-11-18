@@ -260,6 +260,23 @@ def main(raw: Path, ortho_dir: Path, out: Path):
                 e["gloss"] = g
             n_extra += len(entries) > before
             known.add(low)
+    # слова толковых словарей Риза Фазыла и Керимова (build/ka_lemmas.py) — свои источники, НЕ словари основы
+    ka_path = ROOT / "data" / "ka_lemmas.tsv"
+    if ka_path.exists():
+        for line in io.open(ka_path, encoding="utf-8"):
+            if line.startswith("#") or line.count("\t") < 2:
+                continue
+            low, g, src = line.rstrip("\n").split("\t")[:3]
+            if low in known:
+                continue
+            before = len(entries)
+            add(low, src)
+            verb = re.search(r"(макъ|мек)$", low)
+            e = entries.get((to_internal(re.sub(r"(макъ|мек)$", "", low)) if verb else to_internal(low), "V" if verb else "N"))
+            if e is not None and not e["gloss"]:
+                e["gloss"] = g
+            n_extra += len(entries) > before
+            known.add(low)
     # названия сёл Крыма («Ойконимы Крыма», data/toponyms.tsv): часть дефисных — по первой части тоже
     n_topo = 0
     topo_path = ROOT / "data" / "toponyms.tsv"
