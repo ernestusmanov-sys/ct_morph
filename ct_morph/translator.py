@@ -567,7 +567,12 @@ if __name__ == "__main__":
 # служебные и «лёгкие» слова: их значение с русской репликой не сверяется
 MEANING_SKIP = frozenset("""этмек олмакъ эмек экен эди иди бар ёкъ дегиль де да ве амма лякин я исе ичюн киби
 сонъ эвель иле къадар бу шу о ол бир эр не ким насыл нечюн айды эбет энди даа пек ки мы ми эм эгер чюнки
-иште ана мына яни эх ах ой эй ха фу хм ыхы""".split())
+иште ана мына яни эх ах ой эй ха фу хм ыхы шей чокъ мында анда шунда бойле ойле шойле""".split())
+# вспомогательные глаголы: после деепричастия (алып кетти, айтып къойды, бара берди) — грамматика, не лексика
+AUX_VERBS = frozenset("""кетмек къалмакъ алмакъ бермек кельмек къоймакъ чыкъмакъ юрьмек отурмакъ турмакъ бакъмакъ
+башламакъ бильмек битирмек ташламакъ атмакъ тюшмек ятмакъ бармакъ корьмек""".split())
+# послеложные имена с принадлежностью: устюнде «на», ичинде «в», алтында «под», огюнде «перед», арасында «между»
+POSTP_NOUNS = frozenset("усть ич алт ог арт ара янъ орта тыш тёпе".split())
 
 
 @lru_cache(maxsize=1)
@@ -583,7 +588,9 @@ def _kt_meanings() -> dict[str, list[str]]:
     return out
 
 
-RU_STOP = frozenset("и в во на с со к ко у о об от до за из по не ни же ли бы то а но да ну вот это как так что".split())
+RU_STOP = frozenset("""и в во на с со к ко у о об от до за из по не ни же ли бы то а но да ну вот это как так что
+или либо также тоже чем при для без над под про через он она оно они мы вы я ты себя свой тот этот кто который
+кто-л что-л кем-л чем-л""".split())
 # словарные пометки в толкованиях — не значения
 GLOSS_LABELS = frozenset("""диал устар перен разг см ср напр книжн прост обл спец мед бот зоол церк ирон шутл бран
 груб высок поэт уменьш ласк собир употр знач перен.""".split())
@@ -625,7 +632,19 @@ def _same_root(x: str, y: str) -> bool:
         n = min(len(a.rstrip("ь")), len(b.rstrip("ь")), 5)
         if n >= 3 and a[:n] == b[:n] and min(len(a), len(b)) >= 4:
             return True
+        # видовые пары глаголов: спасти — спасать, решить — решать, кончить — кончать (основа без окончания)
+        sa, sb = _verb_stem(a), _verb_stem(b)
+        if sa and sb and len(sa) >= 3 and (sa == sb or (len(sa) >= 4 and len(sb) >= 4 and sa[:4] == sb[:4])):
+            return True
     return False
+
+
+_VERB_END = re.compile(r"(?:ывать|ивать|ять|ать|ить|еть|уть|ыть|ти|чь)(?:ся|сь)?$")
+
+
+def _verb_stem(w: str) -> str | None:
+    m = _VERB_END.search(w)
+    return w[:m.start()] if m else None
 
 
 def check_meaning(kt: str, ru: str) -> list[str]:
@@ -644,13 +663,22 @@ def check_meaning(kt: str, ru: str) -> list[str]:
     for k in allowed:
         wide |= _gloss_lemmas(k)
     bad = []
+    prev = None
     for t in analyze_sentence(kt).tokens:
+        p, prev = prev, t
         cands = [a for a in t.analyses[:3] if a.lemma]
         if not cands or t.best is None or t.best.lemma is None:
             continue
         lemmas = {a.lemma for a in cands}
         if lemmas & (MEANING_SKIP | KT_PRON) or (t.best.root_gloss or "") == "местоимение":
             continue
+        pg = (p.best.gloss if p is not None and p.best is not None else "") or ""
+        if t.best.lemma in AUX_VERBS and (pg.endswith("-CVB") or (pg.endswith("-PRS") and p.word[-1:] in "аеыийу")):
+            continue
+        if t.best.lemma in POSTP_NOUNS and "POSS" in (t.best.gloss or ""):
+            continue
+        if t.word.lower() == "коре" and "DAT" in pg:
+            continue                    # послелог «согласно, по»: оларгъа коре
         if lemmas & allowed:
             continue
         if not any(_kt_meanings().get(l) for l in lemmas):
