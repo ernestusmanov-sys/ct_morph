@@ -20338,18 +20338,6 @@
 ]
 },
 {
-"lemma": "аймакъ",
-"root": "ай",
-"cat": "V",
-"freq": 0,
-"back": true,
-"alt": null,
-"gloss": "аймак",
-"src": [
-"seyran"
-]
-},
-{
 "lemma": "ай-ай",
 "root": "ай-ай",
 "cat": "N",
@@ -22021,6 +22009,20 @@
 ]
 },
 {
+"lemma": "айдамакъ",
+"root": "айдамакъ",
+"cat": "N",
+"freq": 119,
+"back": true,
+"alt": null,
+"gloss": "разбойник",
+"src": [
+"qt",
+"qt-variant",
+"imla"
+]
+},
+{
 "lemma": "айдамакълар",
 "root": "айдамакълар",
 "cat": "N",
@@ -23278,6 +23280,18 @@
 "gloss": "село (Белог.), ныне Поворотное; село (Сак.), ныне Юхары-Джамин",
 "src": [
 "toponyms"
+]
+},
+{
+"lemma": "аймакъ",
+"root": "аймакъ",
+"cat": "N",
+"freq": 0,
+"back": true,
+"alt": null,
+"gloss": null,
+"src": [
+"seyran"
 ]
 },
 {
@@ -35397,12 +35411,12 @@
 },
 {
 "lemma": "алтыпармакъ",
-"root": "алтыпар",
-"cat": "V",
+"root": "алтыпармакъ",
+"cat": "N",
 "freq": 0,
 "back": true,
 "alt": null,
-"gloss": "шестипалый",
+"gloss": null,
 "src": [
 "seyran"
 ]
@@ -45045,8 +45059,8 @@
 },
 {
 "lemma": "арамтамакъ",
-"root": "арамта",
-"cat": "V",
+"root": "арамтамакъ",
+"cat": "N",
 "freq": 8,
 "back": true,
 "alt": null,
@@ -56703,19 +56717,6 @@
 ]
 },
 {
-"lemma": "ахмакъ",
-"root": "ах",
-"cat": "V",
-"freq": 58,
-"back": true,
-"alt": null,
-"gloss": "глупец; глупый; дурак",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
 "lemma": "ах-вах",
 "root": "ах-вах",
 "cat": "N",
@@ -57002,6 +57003,19 @@
 "gloss": "непроходимая глупость",
 "src": [
 "seyran"
+]
+},
+{
+"lemma": "ахмакъ",
+"root": "ахмакъ",
+"cat": "N",
+"freq": 58,
+"back": true,
+"alt": null,
+"gloss": "глупец; глупый; дурак",
+"src": [
+"qt",
+"orthoepic"
 ]
 },
 {
@@ -67434,8 +67448,8 @@
 },
 {
 "lemma": "балкъаймакъ",
-"root": "балкъай",
-"cat": "V",
+"root": "балкъаймакъ",
+"cat": "N",
 "freq": 1,
 "back": true,
 "alt": null,
@@ -70802,19 +70816,6 @@
 ]
 },
 {
-"lemma": "басамакъ",
-"root": "баса",
-"cat": "V",
-"freq": 0,
-"back": true,
-"alt": "гъы",
-"gloss": null,
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
 "lemma": "баса-бас",
 "root": "баса-бас",
 "cat": "N",
@@ -70847,6 +70848,19 @@
 "back": true,
 "alt": null,
 "gloss": "не мочь наступать",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
+"lemma": "басамакъ",
+"root": "басамакъ",
+"cat": "N",
+"freq": 0,
+"back": true,
+"alt": "гъы",
+"gloss": "ступенька; ступень",
 "src": [
 "qt",
 "orthoepic"
@@ -81690,8 +81704,8 @@
 },
 {
 "lemma": "бешпармакъ",
-"root": "бешпар",
-"cat": "V",
+"root": "бешпармакъ",
+"cat": "N",
 "freq": 0,
 "back": true,
 "alt": null,
@@ -163564,10 +163578,10 @@
 },
 {
 "lemma": "дон-кольмек",
-"root": "дон-коль",
-"cat": "V",
+"root": "дон-кольмек",
+"cat": "N",
 "freq": 0,
-"back": true,
+"back": false,
 "alt": null,
 "gloss": "мужское нижнее бельё",
 "src": [
@@ -170975,6 +170989,19 @@
 "back": false,
 "alt": null,
 "gloss": "совершенно зелёный",
+"src": [
+"qt",
+"imla"
+]
+},
+{
+"lemma": "емек",
+"root": "емек",
+"cat": "N",
+"freq": 62,
+"back": false,
+"alt": null,
+"gloss": "еда; блюдо",
 "src": [
 "qt",
 "imla"
@@ -191599,19 +191626,6 @@
 ]
 },
 {
-"lemma": "ильмек",
-"root": "иль",
-"cat": "V",
-"freq": 80,
-"back": false,
-"alt": null,
-"gloss": "петля (дверная, оконная); вешалка (на воротнике); петля (верёвка)",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
 "lemma": "ильам",
 "root": "ильам",
 "cat": "N",
@@ -192234,6 +192248,19 @@
 "gloss": "мужское имя",
 "src": [
 "names"
+]
+},
+{
+"lemma": "ильмек",
+"root": "ильмек",
+"cat": "N",
+"freq": 80,
+"back": false,
+"alt": null,
+"gloss": "петля (дверная, оконная); вешалка (на воротнике); петля (верёвка)",
+"src": [
+"qt",
+"orthoepic"
 ]
 },
 {
@@ -199637,17 +199664,16 @@
 ]
 },
 {
-"lemma": "ирмакъ",
+"lemma": "ирмек",
 "root": "ир",
 "cat": "V",
-"freq": 105,
+"freq": 12,
 "back": false,
 "alt": null,
-"gloss": "ручей",
+"gloss": "= иришмек (диал.); достигнуть",
 "src": [
 "qt",
 "qt-variant",
-"orthoepic",
 "imla"
 ]
 },
@@ -200610,6 +200636,19 @@
 "gloss": null,
 "src": [
 "qt"
+]
+},
+{
+"lemma": "ирмакъ",
+"root": "ирмакъ",
+"cat": "N",
+"freq": 105,
+"back": true,
+"alt": null,
+"gloss": "ручей",
+"src": [
+"qt",
+"orthoepic"
 ]
 },
 {
@@ -207528,19 +207567,6 @@
 ]
 },
 {
-"lemma": "ямакъ",
-"root": "йа",
-"cat": "V",
-"freq": 9,
-"back": true,
-"alt": null,
-"gloss": "подмастерье; подручный",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
 "lemma": "ябан",
 "root": "йабан",
 "cat": "N",
@@ -213234,6 +213260,19 @@
 "gloss": null,
 "src": [
 "imla"
+]
+},
+{
+"lemma": "ямакъ",
+"root": "йамакъ",
+"cat": "N",
+"freq": 9,
+"back": true,
+"alt": null,
+"gloss": "подмастерье; подручный",
+"src": [
+"qt",
+"orthoepic"
 ]
 },
 {
@@ -220905,19 +220944,6 @@
 ]
 },
 {
-"lemma": "яшмакъ",
-"root": "йаш",
-"cat": "V",
-"freq": 9,
-"back": true,
-"alt": null,
-"gloss": "рама; косяк; род чадры",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
 "lemma": "яш-къарт",
 "root": "йаш-къарт",
 "cat": "N",
@@ -221453,6 +221479,19 @@
 "gloss": "яшма",
 "src": [
 "qt"
+]
+},
+{
+"lemma": "яшмакъ",
+"root": "йашмакъ",
+"cat": "N",
+"freq": 9,
+"back": true,
+"alt": null,
+"gloss": "рама; косяк; род чадры",
+"src": [
+"qt",
+"orthoepic"
 ]
 },
 {
@@ -224231,19 +224270,6 @@
 ]
 },
 {
-"lemma": "юмакъ",
-"root": "йу",
-"cat": "V",
-"freq": 13,
-"back": false,
-"alt": null,
-"gloss": "клубок (диал.); моток (ниток) (диал.)",
-"src": [
-"qt",
-"qt-variant"
-]
-},
-{
 "lemma": "юбилей",
 "root": "йубилей",
 "cat": "N",
@@ -226889,6 +226915,19 @@
 "src": [
 "qt",
 "imla"
+]
+},
+{
+"lemma": "юмакъ",
+"root": "йумакъ",
+"cat": "N",
+"freq": 13,
+"back": true,
+"alt": null,
+"gloss": "клубок (диал.); моток (ниток) (диал.)",
+"src": [
+"qt",
+"qt-variant"
 ]
 },
 {
@@ -260156,19 +260195,6 @@
 ]
 },
 {
-"lemma": "кольмек",
-"root": "коль",
-"cat": "V",
-"freq": 143,
-"back": false,
-"alt": null,
-"gloss": "сорочка; нижняя (женская) сорочка; рубаха",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
 "lemma": "кольге",
 "root": "кольге",
 "cat": "N",
@@ -260216,6 +260242,19 @@
 "gloss": "колье",
 "src": [
 "qt"
+]
+},
+{
+"lemma": "кольмек",
+"root": "кольмек",
+"cat": "N",
+"freq": 143,
+"back": false,
+"alt": null,
+"gloss": "сорочка; нижняя (женская) сорочка; рубаха",
+"src": [
+"qt",
+"orthoepic"
 ]
 },
 {
@@ -284870,6 +284909,20 @@
 ]
 },
 {
+"lemma": "къаймакъ",
+"root": "къаймакъ",
+"cat": "N",
+"freq": 47,
+"back": true,
+"alt": null,
+"gloss": "сливки",
+"src": [
+"qt",
+"qt-variant",
+"orthoepic"
+]
+},
+{
 "lemma": "къаймакъам",
 "root": "къаймакъам",
 "cat": "N",
@@ -291602,19 +291655,6 @@
 ]
 },
 {
-"lemma": "къармакъ",
-"root": "къар",
-"cat": "V",
-"freq": 146,
-"back": true,
-"alt": null,
-"gloss": "рыболовный крючок",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
 "lemma": "къар-къызы",
 "root": "къар-къызы",
 "cat": "N",
@@ -293484,6 +293524,19 @@
 ]
 },
 {
+"lemma": "къармакъ",
+"root": "къармакъ",
+"cat": "N",
+"freq": 146,
+"back": true,
+"alt": null,
+"gloss": "рыболовный крючок",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
 "lemma": "къармакълы",
 "root": "къармакълы",
 "cat": "N",
@@ -294941,19 +294994,6 @@
 ]
 },
 {
-"lemma": "къасмакъ",
-"root": "къас",
-"cat": "V",
-"freq": 19,
-"back": true,
-"alt": null,
-"gloss": "накипь",
-"src": [
-"qt",
-"imla"
-]
-},
-{
 "lemma": "къас-къатты",
 "root": "къас-къатты",
 "cat": "N",
@@ -295255,6 +295295,19 @@
 "alt": null,
 "gloss": null,
 "src": [
+"imla"
+]
+},
+{
+"lemma": "къасмакъ",
+"root": "къасмакъ",
+"cat": "N",
+"freq": 19,
+"back": true,
+"alt": null,
+"gloss": "накипь",
+"src": [
+"qt",
 "imla"
 ]
 },
@@ -331184,19 +331237,6 @@
 ]
 },
 {
-"lemma": "маймакъ",
-"root": "май",
-"cat": "V",
-"freq": 48,
-"back": true,
-"alt": null,
-"gloss": "железное кольцо (скрепляющее крюк на чабанской палке)",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
 "lemma": "мая",
 "root": "майа",
 "cat": "N",
@@ -331662,6 +331702,19 @@
 "qt",
 "qt-variant",
 "imla"
+]
+},
+{
+"lemma": "маймакъ",
+"root": "маймакъ",
+"cat": "N",
+"freq": 48,
+"back": true,
+"alt": null,
+"gloss": "железное кольцо (скрепляющее крюк на чабанской палке)",
+"src": [
+"qt",
+"orthoepic"
 ]
 },
 {
@@ -405760,6 +405813,20 @@
 ]
 },
 {
+"lemma": "отьмек",
+"root": "отьмек",
+"cat": "N",
+"freq": 128,
+"back": false,
+"alt": null,
+"gloss": "хлеб",
+"src": [
+"qt",
+"qt-variant",
+"orthoepic"
+]
+},
+{
 "lemma": "отьмек-мотьмек",
 "root": "отьмек-моть",
 "cat": "V",
@@ -409411,19 +409478,6 @@
 ]
 },
 {
-"lemma": "пармакъ",
-"root": "пар",
-"cat": "V",
-"freq": 234,
-"back": true,
-"alt": null,
-"gloss": "палец; стол бик; старинная мера длины",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
 "lemma": "пара",
 "root": "пара",
 "cat": "N",
@@ -410379,6 +410433,19 @@
 "gloss": null,
 "src": [
 "imla"
+]
+},
+{
+"lemma": "пармакъ",
+"root": "пармакъ",
+"cat": "N",
+"freq": 234,
+"back": true,
+"alt": null,
+"gloss": "палец; стол бик; старинная мера длины",
+"src": [
+"qt",
+"orthoepic"
 ]
 },
 {
@@ -499521,19 +499588,6 @@
 ]
 },
 {
-"lemma": "сюмек",
-"root": "сю",
-"cat": "V",
-"freq": 23,
-"back": false,
-"alt": null,
-"gloss": "носик (чайника); трубка для стекания мочи (поме щаемая между ног детей); детский урильник",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
 "lemma": "сювлиме",
 "root": "сювлиме",
 "cat": "N",
@@ -500815,6 +500869,19 @@
 "src": [
 "qt",
 "imla"
+]
+},
+{
+"lemma": "сюмек",
+"root": "сюмек",
+"cat": "N",
+"freq": 23,
+"back": false,
+"alt": null,
+"gloss": "носик (чайника); трубка для стекания мочи (поме щаемая между ног детей); детский урильник",
+"src": [
+"qt",
+"orthoepic"
 ]
 },
 {
@@ -504352,19 +504419,6 @@
 "src": [
 "qt",
 "qt-variant"
-]
-},
-{
-"lemma": "тамакъ",
-"root": "та",
-"cat": "V",
-"freq": 33,
-"back": true,
-"alt": null,
-"gloss": "глотка",
-"src": [
-"qt",
-"orthoepic"
 ]
 },
 {
@@ -509596,6 +509650,19 @@
 ]
 },
 {
+"lemma": "такъмакъ",
+"root": "такъмакъ",
+"cat": "N",
+"freq": 112,
+"back": true,
+"alt": null,
+"gloss": "причитание; частушка",
+"src": [
+"qt",
+"imla"
+]
+},
+{
 "lemma": "такъмакъламакъ",
 "root": "такъмакъла",
 "cat": "V",
@@ -511832,6 +511899,19 @@
 "gloss": "село (Джанк.), ныне Светлое",
 "src": [
 "toponyms"
+]
+},
+{
+"lemma": "тамакъ",
+"root": "тамакъ",
+"cat": "N",
+"freq": 33,
+"back": true,
+"alt": null,
+"gloss": "глотка",
+"src": [
+"qt",
+"orthoepic"
 ]
 },
 {
@@ -518777,8 +518857,8 @@
 },
 {
 "lemma": "татлытамакъ",
-"root": "татлыта",
-"cat": "V",
+"root": "татлытамакъ",
+"cat": "N",
 "freq": 4,
 "back": true,
 "alt": null,
@@ -540302,19 +540382,6 @@
 ]
 },
 {
-"lemma": "токъмакъ",
-"root": "токъ",
-"cat": "V",
-"freq": 35,
-"back": true,
-"alt": null,
-"gloss": "колотушка; молот; пест",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
 "lemma": "токъа",
 "root": "токъа",
 "cat": "N",
@@ -540588,6 +540655,19 @@
 "src": [
 "qt",
 "imla"
+]
+},
+{
+"lemma": "токъмакъ",
+"root": "токъмакъ",
+"cat": "N",
+"freq": 35,
+"back": true,
+"alt": null,
+"gloss": "колотушка; молот; пест",
+"src": [
+"qt",
+"orthoepic"
 ]
 },
 {
@@ -612649,8 +612729,8 @@
 },
 {
 "lemma": "чанакъ-чёльмек",
-"root": "чанакъ-чёль",
-"cat": "V",
+"root": "чанакъ-чёльмек",
+"cat": "N",
 "freq": 0,
 "back": false,
 "alt": null,
@@ -625215,19 +625295,6 @@
 ]
 },
 {
-"lemma": "чомакъ",
-"root": "чо",
-"cat": "V",
-"freq": 75,
-"back": true,
-"alt": null,
-"gloss": "чумак; верх; вол",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
 "lemma": "чобан",
 "root": "чобан",
 "cat": "N",
@@ -626789,6 +626856,19 @@
 "back": true,
 "alt": null,
 "gloss": "верх; фамильярное обращение к цыганёнку; верхняя часть будёновки",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
+"lemma": "чомакъ",
+"root": "чомакъ",
+"cat": "N",
+"freq": 75,
+"back": true,
+"alt": null,
+"gloss": "чумак; верх; вол",
 "src": [
 "qt",
 "orthoepic"
@@ -634016,19 +634096,6 @@
 ]
 },
 {
-"lemma": "чёльмек",
-"root": "чёль",
-"cat": "V",
-"freq": 34,
-"back": false,
-"alt": null,
-"gloss": "горшок; керамика (изделия из обожжённой глины); керамическая посуда",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
 "lemma": "чёльджю",
 "root": "чёльджю",
 "cat": "N",
@@ -634038,6 +634105,19 @@
 "gloss": null,
 "src": [
 "imla"
+]
+},
+{
+"lemma": "чёльмек",
+"root": "чёльмек",
+"cat": "N",
+"freq": 34,
+"back": false,
+"alt": null,
+"gloss": "горшок; керамика (изделия из обожжённой глины); керамическая посуда",
+"src": [
+"qt",
+"orthoepic"
 ]
 },
 {
@@ -634697,19 +634777,6 @@
 "src": [
 "qt",
 "imla"
-]
-},
-{
-"lemma": "шамек",
-"root": "ша",
-"cat": "V",
-"freq": 19,
-"back": true,
-"alt": null,
-"gloss": "мартышка; кривляка",
-"src": [
-"qt",
-"orthoepic"
 ]
 },
 {
@@ -637028,6 +637095,19 @@
 "back": true,
 "alt": null,
 "gloss": "изготовляющий подсвечники",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
+"lemma": "шамек",
+"root": "шамек",
+"cat": "N",
+"freq": 19,
+"back": false,
+"alt": null,
+"gloss": "мартышка; кривляка",
 "src": [
 "qt",
 "orthoepic"
@@ -663102,6 +663182,19 @@
 "qt",
 "qt-variant",
 "imla"
+]
+},
+{
+"lemma": "эмек",
+"root": "эмек",
+"cat": "N",
+"freq": 111,
+"back": false,
+"alt": null,
+"gloss": "труд",
+"src": [
+"qt",
+"orthoepic"
 ]
 },
 {

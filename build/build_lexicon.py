@@ -30,6 +30,17 @@ LATIN_BACK = set("aıouâû")  # â, û: «а», «у» после мягкой 
 LATIN_FRONT = set("eiöü")
 
 
+# Существительные на -макъ/-мек: без пометы части речи в словаре любое такое слово считалось глаголом
+# (пар-магъ-ым, ир-макъ с «ошибкой гармонии»; отьмек «хлеб» ×798 в корпусе разбирался как глагол). 19.11.
+NOUN_MAK = {"пармакъ", "къармакъ", "кольмек", "ирмакъ", "ильмек", "чомакъ", "ахмакъ", "маймакъ", "токъмакъ",
+            "чёльмек", "тамакъ", "сюмек", "къасмакъ", "шамек", "ямакъ", "яшмакъ", "арамтамакъ", "татлытамакъ",
+            "балкъаймакъ", "аймакъ", "алтыпармакъ", "бешпармакъ", "дон-кольмек", "чанакъ-чёльмек", "юмакъ",
+            "басамакъ"}
+NOUN_MAK_ALSO = {"отьмек", "емек", "эмек", "къаймакъ", "айдамакъ", "такъмакъ"}   # и глагол, и существительное
+NOUN_MAK_GLOSS = {"басамакъ": "ступенька; ступень", "отьмек": "хлеб", "емек": "еда; блюдо", "эмек": "труд",
+                  "къаймакъ": "сливки", "айдамакъ": "разбойник", "такъмакъ": "причитание; частушка"}
+
+
 def copy_rows(path: Path):
     """Строки COPY … FROM stdin из выгрузки pg_restore."""
     inside = False
@@ -187,14 +198,16 @@ def main(raw: Path, ortho_dir: Path, out: Path):
     # --- леммы
     entries: dict[tuple[str, str], dict] = {}
 
-    def add(lemma: str, src: str, lex_id: str | None = None):
+    def add(lemma: str, src: str, lex_id: str | None = None, force_n: bool = False):
         lemma = clean_lemma(lemma)
         if not lemma or not re.fullmatch(r"[а-яёъь\-]+", lemma):
             return
         cat, stem = "N", lemma
         m = re.fullmatch(r"(.+?)(макъ|мек)", lemma)
-        if m and len(m.group(1)) >= 1:
+        if m and len(m.group(1)) >= 1 and not force_n and lemma not in NOUN_MAK:
             cat, stem = "V", m.group(1)
+            if lemma in NOUN_MAK_ALSO:          # омоним-существительное: отьмек «хлеб», емек «еда»
+                add(lemma, src, lex_id, force_n=True)
         o = ortho.get(lemma, {})
         back = latin_back(o["latin"][:-3] if cat == "V" and o.get("latin", "").endswith(("maq", "mek")) else o.get("latin", "")) \
             if o.get("latin") else None
@@ -207,7 +220,7 @@ def main(raw: Path, ortho_dir: Path, out: Path):
                                 "alt": o.get("alt"), "gloss": None, "src": []}
         e["freq"] = max(e["freq"], freq.get(lemma, 0))
         if not e["gloss"]:
-            e["gloss"] = lemma_gloss.get(lemma)
+            e["gloss"] = (NOUN_MAK_GLOSS.get(lemma) if cat == "N" else None) or lemma_gloss.get(lemma)
         if src not in e["src"]:
             e["src"].append(src)
 

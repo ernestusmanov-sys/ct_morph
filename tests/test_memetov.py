@@ -27,3 +27,11 @@ def test_kendi_pronominal_n(word):
 def test_ki_with_case(word, lemma):
     a = analyze(word)[0]
     assert a.lemma == lemma and "KI" in [s.gloss for s in a.segments]
+
+
+@pytest.mark.parametrize("word,lemma", [("пармагъым", "пармакъ"), ("отьмеги", "отьмек"), ("ирмагъы", "ирмакъ"),
+                                        ("ахмакълар", "ахмакъ"), ("басамагъы", "басамакъ")])
+def test_mak_nouns(word, lemma):
+    """Существительные на -макъ/-мек (build_lexicon.NOUN_MAK) — не глаголы."""
+    a = analyze(word)[0]
+    assert a.lemma == lemma and a.cat == "N" and all(n.startswith("чередование") for n in a.notes)
