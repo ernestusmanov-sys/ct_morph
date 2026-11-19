@@ -45807,12 +45807,12 @@
 },
 {
 "lemma": "аргъымакъ",
-"root": "аргъы",
-"cat": "V",
+"root": "аргъымакъ",
+"cat": "N",
 "freq": 0,
 "back": true,
 "alt": null,
-"gloss": null,
+"gloss": "аргамак (породистый конь)",
 "src": [
 "qt",
 "imla"
@@ -73976,6 +73976,19 @@
 ]
 },
 {
+"lemma": "башмакъ",
+"root": "башмакъ",
+"cat": "N",
+"freq": 11,
+"back": true,
+"alt": "гъы",
+"gloss": "башмак; телёнок двух лет",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
 "lemma": "башмакъчы",
 "root": "башмакъчы",
 "cat": "N",
@@ -79477,12 +79490,12 @@
 },
 {
 "lemma": "берджимек",
-"root": "берджи",
-"cat": "V",
+"root": "берджимек",
+"cat": "N",
 "freq": 0,
 "back": false,
 "alt": "ги",
-"gloss": null,
+"gloss": "чечевица",
 "src": [
 "qt",
 "orthoepic"
@@ -391770,6 +391783,19 @@
 ]
 },
 {
+"lemma": "оймакъ",
+"root": "оймакъ",
+"cat": "N",
+"freq": 78,
+"back": true,
+"alt": null,
+"gloss": "напёрсток",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
 "lemma": "оймакълы",
 "root": "оймакълы",
 "cat": "N",
@@ -480903,6 +480929,20 @@
 ]
 },
 {
+"lemma": "сокъмакъ",
+"root": "сокъмакъ",
+"cat": "N",
+"freq": 95,
+"back": true,
+"alt": null,
+"gloss": "тропа (заросшая)",
+"src": [
+"qt",
+"qt-variant",
+"imla"
+]
+},
+{
 "lemma": "сокъта",
 "root": "сокъта",
 "cat": "N",
@@ -498679,13 +498719,13 @@
 ]
 },
 {
-"lemma": "сыртмакъ",
+"lemma": "сыртмек",
 "root": "сырт",
 "cat": "V",
-"freq": 2,
+"freq": 1,
 "back": true,
 "alt": null,
-"gloss": "силок (диал.)",
+"gloss": "= сюртмек (диал.); вытирать; дать",
 "src": [
 "qt",
 "qt-variant"
@@ -498895,6 +498935,19 @@
 "src": [
 "qt",
 "imla"
+]
+},
+{
+"lemma": "сыртмакъ",
+"root": "сыртмакъ",
+"cat": "N",
+"freq": 2,
+"back": true,
+"alt": null,
+"gloss": "силок",
+"src": [
+"qt",
+"qt-variant"
 ]
 },
 {
@@ -515115,19 +515168,6 @@
 ]
 },
 {
-"lemma": "тармакъ",
-"root": "тар",
-"cat": "V",
-"freq": 5,
-"back": true,
-"alt": null,
-"gloss": "ответвление; сеть; ветвь (устар.)",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
 "lemma": "тар-богаз",
 "root": "тар-богаз",
 "cat": "N",
@@ -516723,6 +516763,19 @@
 "src": [
 "qt",
 "imla"
+]
+},
+{
+"lemma": "тармакъ",
+"root": "тармакъ",
+"cat": "N",
+"freq": 5,
+"back": true,
+"alt": null,
+"gloss": "ответвление; ветвь",
+"src": [
+"qt",
+"orthoepic"
 ]
 },
 {
@@ -651171,6 +651224,19 @@
 "alt": null,
 "gloss": null,
 "src": [
+"qt-variant"
+]
+},
+{
+"lemma": "ырмакъ",
+"root": "ырмакъ",
+"cat": "N",
+"freq": 226,
+"back": true,
+"alt": null,
+"gloss": "ручей",
+"src": [
+"qt",
 "qt-variant"
 ]
 },
