@@ -48,6 +48,9 @@ def to_internal(word: str) -> str:
     for i, ch in enumerate(w):
         prev = w[i - 1] if i else ""
         iotated = i == 0 or prev in VOWELS or prev in "ъь"
+        # ъ внутри составной буквы (нъ, къ, гъ) — не разделительный знак: козюнъе = козь-юнъ-е, енъеджек = енъ-еджек
+        if ch == "е" and prev == "ъ" and i >= 2 and w[i - 2] in "нкг":
+            iotated = False
         if iotated and ch in "яюё":
             out.append("й" + {"я": "а", "ю": "у", "ё": "о"}[ch])
         elif iotated and ch == "е" and i > 0:
