@@ -34069,6 +34069,18 @@
 ]
 },
 {
+"lemma": "аллах",
+"root": "аллах",
+"cat": "N",
+"freq": 0,
+"back": true,
+"alt": null,
+"gloss": "Аллах, Бог",
+"src": [
+"manual"
+]
+},
+{
 "lemma": "аллегория",
 "root": "аллегорийа",
 "cat": "N",
@@ -92910,6 +92922,18 @@
 ]
 },
 {
+"lemma": "бордж",
+"root": "бордж",
+"cat": "N",
+"freq": 0,
+"back": true,
+"alt": null,
+"gloss": "долг; обязанность (= борч; «Правопис» 2025 §37)",
+"src": [
+"manual"
+]
+},
+{
 "lemma": "борджланмакъ",
 "root": "борджлан",
 "cat": "V",
@@ -139496,6 +139520,69 @@
 ]
 },
 {
+"lemma": "денъемек",
+"root": "денъе",
+"cat": "V",
+"freq": 6,
+"back": false,
+"alt": null,
+"gloss": "проводить опыт; испытывать; исследовать",
+"src": [
+"qt",
+"imla"
+]
+},
+{
+"lemma": "денъев",
+"root": "денъев",
+"cat": "N",
+"freq": 0,
+"back": false,
+"alt": null,
+"gloss": null,
+"src": [
+"qt-variant",
+"imla"
+]
+},
+{
+"lemma": "денъек",
+"root": "денъек",
+"cat": "N",
+"freq": 0,
+"back": false,
+"alt": null,
+"gloss": "пробный",
+"src": [
+"seyran"
+]
+},
+{
+"lemma": "денъеме",
+"root": "денъеме",
+"cat": "N",
+"freq": 10,
+"back": false,
+"alt": null,
+"gloss": "опыт; эксперимент; исследование",
+"src": [
+"qt"
+]
+},
+{
+"lemma": "денъемемек",
+"root": "денъеме",
+"cat": "V",
+"freq": 0,
+"back": false,
+"alt": null,
+"gloss": "отриц. от денъемек",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
 "lemma": "денъи",
 "root": "денъи",
 "cat": "N",
@@ -139941,69 +140028,6 @@
 "src": [
 "qt-variant",
 "imla"
-]
-},
-{
-"lemma": "денъемек",
-"root": "денъйе",
-"cat": "V",
-"freq": 6,
-"back": false,
-"alt": null,
-"gloss": "проводить опыт; испытывать; исследовать",
-"src": [
-"qt",
-"imla"
-]
-},
-{
-"lemma": "денъев",
-"root": "денъйев",
-"cat": "N",
-"freq": 0,
-"back": false,
-"alt": null,
-"gloss": null,
-"src": [
-"qt-variant",
-"imla"
-]
-},
-{
-"lemma": "денъек",
-"root": "денъйек",
-"cat": "N",
-"freq": 0,
-"back": false,
-"alt": null,
-"gloss": "пробный",
-"src": [
-"seyran"
-]
-},
-{
-"lemma": "денъеме",
-"root": "денъйеме",
-"cat": "N",
-"freq": 10,
-"back": false,
-"alt": null,
-"gloss": "опыт; эксперимент; исследование",
-"src": [
-"qt"
-]
-},
-{
-"lemma": "денъемемек",
-"root": "денъйеме",
-"cat": "V",
-"freq": 0,
-"back": false,
-"alt": null,
-"gloss": "отриц. от денъемек",
-"src": [
-"qt",
-"orthoepic"
 ]
 },
 {
@@ -199044,6 +199068,18 @@
 ]
 },
 {
+"lemma": "инъекция",
+"root": "инъекцийа",
+"cat": "N",
+"freq": 13,
+"back": true,
+"alt": null,
+"gloss": "иънекция",
+"src": [
+"qt"
+]
+},
+{
 "lemma": "инъильдемек",
 "root": "инъильде",
 "cat": "V",
@@ -199166,18 +199202,6 @@
 "gloss": null,
 "src": [
 "imla"
-]
-},
-{
-"lemma": "инъекция",
-"root": "инъйекцийа",
-"cat": "N",
-"freq": 13,
-"back": true,
-"alt": null,
-"gloss": "иънекция",
-"src": [
-"qt"
 ]
 },
 {
@@ -244672,7 +244696,7 @@
 },
 {
 "lemma": "кенъез",
-"root": "кенъйез",
+"root": "кенъез",
 "cat": "N",
 "freq": 7,
 "back": false,
@@ -244685,7 +244709,7 @@
 },
 {
 "lemma": "кенъеш",
-"root": "кенъйеш",
+"root": "кенъеш",
 "cat": "N",
 "freq": 15,
 "back": false,
@@ -244698,7 +244722,7 @@
 },
 {
 "lemma": "кенъешмек",
-"root": "кенъйеш",
+"root": "кенъеш",
 "cat": "V",
 "freq": 3,
 "back": false,
@@ -244711,7 +244735,7 @@
 },
 {
 "lemma": "кенъешчи",
-"root": "кенъйешчи",
+"root": "кенъешчи",
 "cat": "N",
 "freq": 3,
 "back": false,
@@ -265439,7 +265463,7 @@
 },
 {
 "lemma": "конъектура",
-"root": "конъйектура",
+"root": "конъектура",
 "cat": "N",
 "freq": 0,
 "back": true,
@@ -491632,7 +491656,7 @@
 },
 {
 "lemma": "сусагъер",
-"root": "сусагъйер",
+"root": "сусагъер",
 "cat": "N",
 "freq": 0,
 "back": false,
@@ -528355,6 +528379,187 @@
 ]
 },
 {
+"lemma": "тенъемек",
+"root": "тенъе",
+"cat": "V",
+"freq": 1,
+"back": false,
+"alt": null,
+"gloss": "следить (за кем-л.); выслеживать",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
+"lemma": "тенъельмек",
+"root": "тенъель",
+"cat": "V",
+"freq": 0,
+"back": false,
+"alt": null,
+"gloss": "быть выслеживаемым",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
+"lemma": "тенъештирмек",
+"root": "тенъештир",
+"cat": "V",
+"freq": 39,
+"back": false,
+"alt": null,
+"gloss": "сравнивать; сопоставлять; сличать",
+"src": [
+"qt",
+"imla"
+]
+},
+{
+"lemma": "тенъештирамамакъ",
+"root": "тенъештирама",
+"cat": "V",
+"freq": 1,
+"back": true,
+"alt": null,
+"gloss": "не мочь сравнить; сопоставить",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
+"lemma": "тенъештирильмек",
+"root": "тенъештириль",
+"cat": "V",
+"freq": 3,
+"back": false,
+"alt": null,
+"gloss": "страд. от тенъештирмек",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
+"lemma": "тенъештирильген",
+"root": "тенъештирильген",
+"cat": "N",
+"freq": 0,
+"back": false,
+"alt": null,
+"gloss": "сопоставленный",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
+"lemma": "тенъештирильмемек",
+"root": "тенъештирильме",
+"cat": "V",
+"freq": 3,
+"back": false,
+"alt": null,
+"gloss": "отриц. от тенъештирильмек",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
+"lemma": "тенъештирильмеген",
+"root": "тенъештирильмеген",
+"cat": "N",
+"freq": 0,
+"back": false,
+"alt": null,
+"gloss": "отриц. от тенъештирильген",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
+"lemma": "тенъештирм",
+"root": "тенъештирм",
+"cat": "N",
+"freq": 0,
+"back": false,
+"alt": null,
+"gloss": "сравнительный",
+"src": [
+"seyran"
+]
+},
+{
+"lemma": "тенъештирме",
+"root": "тенъештирме",
+"cat": "N",
+"freq": 15,
+"back": false,
+"alt": null,
+"gloss": "сравнение; сопоставление",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
+"lemma": "тенъештирмемек",
+"root": "тенъештирме",
+"cat": "V",
+"freq": 0,
+"back": false,
+"alt": null,
+"gloss": "отриц. от тенъештирмек",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
+"lemma": "тенъештиртмек",
+"root": "тенъештирт",
+"cat": "V",
+"freq": 1,
+"back": false,
+"alt": null,
+"gloss": "понуд. от тенъештирмек",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
+"lemma": "тенъештиртмемек",
+"root": "тенъештиртме",
+"cat": "V",
+"freq": 0,
+"back": false,
+"alt": null,
+"gloss": "отриц. от тенъештиртмек",
+"src": [
+"qt",
+"orthoepic"
+]
+},
+{
+"lemma": "тенъештирюв",
+"root": "тенъештирюв",
+"cat": "N",
+"freq": 0,
+"back": false,
+"alt": null,
+"gloss": null,
+"src": [
+"qt-variant",
+"imla"
+]
+},
+{
 "lemma": "тенъир",
 "root": "тенъир",
 "cat": "N",
@@ -528377,187 +528582,6 @@
 "gloss": "Джанкой. диал., см. тыйнакъ (диал.)",
 "src": [
 "qt"
-]
-},
-{
-"lemma": "тенъемек",
-"root": "тенъйе",
-"cat": "V",
-"freq": 1,
-"back": false,
-"alt": null,
-"gloss": "следить (за кем-л.); выслеживать",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
-"lemma": "тенъельмек",
-"root": "тенъйель",
-"cat": "V",
-"freq": 0,
-"back": false,
-"alt": null,
-"gloss": "быть выслеживаемым",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
-"lemma": "тенъештирмек",
-"root": "тенъйештир",
-"cat": "V",
-"freq": 39,
-"back": false,
-"alt": null,
-"gloss": "сравнивать; сопоставлять; сличать",
-"src": [
-"qt",
-"imla"
-]
-},
-{
-"lemma": "тенъештирамамакъ",
-"root": "тенъйештирама",
-"cat": "V",
-"freq": 1,
-"back": true,
-"alt": null,
-"gloss": "не мочь сравнить; сопоставить",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
-"lemma": "тенъештирильмек",
-"root": "тенъйештириль",
-"cat": "V",
-"freq": 3,
-"back": false,
-"alt": null,
-"gloss": "страд. от тенъештирмек",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
-"lemma": "тенъештирильген",
-"root": "тенъйештирильген",
-"cat": "N",
-"freq": 0,
-"back": false,
-"alt": null,
-"gloss": "сопоставленный",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
-"lemma": "тенъештирильмемек",
-"root": "тенъйештирильме",
-"cat": "V",
-"freq": 3,
-"back": false,
-"alt": null,
-"gloss": "отриц. от тенъештирильмек",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
-"lemma": "тенъештирильмеген",
-"root": "тенъйештирильмеген",
-"cat": "N",
-"freq": 0,
-"back": false,
-"alt": null,
-"gloss": "отриц. от тенъештирильген",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
-"lemma": "тенъештирм",
-"root": "тенъйештирм",
-"cat": "N",
-"freq": 0,
-"back": false,
-"alt": null,
-"gloss": "сравнительный",
-"src": [
-"seyran"
-]
-},
-{
-"lemma": "тенъештирме",
-"root": "тенъйештирме",
-"cat": "N",
-"freq": 15,
-"back": false,
-"alt": null,
-"gloss": "сравнение; сопоставление",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
-"lemma": "тенъештирмемек",
-"root": "тенъйештирме",
-"cat": "V",
-"freq": 0,
-"back": false,
-"alt": null,
-"gloss": "отриц. от тенъештирмек",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
-"lemma": "тенъештиртмек",
-"root": "тенъйештирт",
-"cat": "V",
-"freq": 1,
-"back": false,
-"alt": null,
-"gloss": "понуд. от тенъештирмек",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
-"lemma": "тенъештиртмемек",
-"root": "тенъйештиртме",
-"cat": "V",
-"freq": 0,
-"back": false,
-"alt": null,
-"gloss": "отриц. от тенъештиртмек",
-"src": [
-"qt",
-"orthoepic"
-]
-},
-{
-"lemma": "тенъештирюв",
-"root": "тенъйештирюв",
-"cat": "N",
-"freq": 0,
-"back": false,
-"alt": null,
-"gloss": null,
-"src": [
-"qt-variant",
-"imla"
 ]
 },
 {
@@ -594357,6 +594381,18 @@
 "gloss": "доля (диал.)",
 "src": [
 "qt"
+]
+},
+{
+"lemma": "хадж",
+"root": "хадж",
+"cat": "N",
+"freq": 0,
+"back": true,
+"alt": null,
+"gloss": "хадж, паломничество в Мекку",
+"src": [
+"manual"
 ]
 },
 {

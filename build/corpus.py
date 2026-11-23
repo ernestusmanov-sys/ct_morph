@@ -58,7 +58,9 @@ def main(parsed: Path, blocks: Path, out: Path):
     # tess/ — наш Tesseract по сканам Ана Юрт (второй заход, номера «Йылдыза»; латинские книги отсеет фильтр);
     # ct_mt/sources/text — текстовый слой PDF второго захода (номера, уже лежащие в yildiz/, пропускаются).
     have = {f.name for f in books.glob("yildiz/*.txt")}
-    extra = sorted(books.glob("tess/*.txt")) + sorted(f for f in CT_TEXT.glob("*.txt") if f.name not in have)
+    # latin/ — текстовый слой PDF на КТ-латинице, переведённый в кириллицу (build/latin_text.py, 23.11)
+    extra = sorted(books.glob("tess/*.txt")) + sorted(f for f in CT_TEXT.glob("*.txt") if f.name not in have) \
+        + sorted(books.glob("latin/*.txt"))
     for f in sorted(books.glob("*.txt")) + sorted(books.glob("seyran_dersleri/*.txt")) + sorted(books.glob("yildiz/*.txt")) \
             + extra:
         t = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", open(f, encoding="utf-8", errors="replace").read())

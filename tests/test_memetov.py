@@ -35,3 +35,20 @@ def test_mak_nouns(word, lemma):
     """Существительные на -макъ/-мек (build_lexicon.NOUN_MAK) — не глаголы."""
     a = analyze(word)[0]
     assert a.lemma == lemma and a.cat == "N" and all(n.startswith("чередование") for n in a.notes)
+
+
+@pytest.mark.parametrize("word,lemma", [("айтсана", "айтмакъ"), ("бакъсана", "бакъмакъ"), ("кельсене", "кельмек"),
+                                        ("берсенъе", "бермек"), ("отурсанъа", "отурмакъ")])
+def test_imp_sana(word, lemma):
+    """-сана/-сене (-санъа/-сенъе) — 2 л. ед. повелит. с побуждением (23.11)."""
+    a = analyze(word)[0]
+    assert a.lemma == lemma and a.segments[-1].gloss == "IMP.2SG.EMPH"
+
+
+@pytest.mark.parametrize("word,lemma,case", [("бунысы", "бу", "POSS.3"), ("шунысы", "шу", "POSS.3"),
+                                             ("онысы", "о", "POSS.3"), ("бунысыны", "бу", "ACC"),
+                                             ("шунысындан", "шу", "ABL")])
+def test_bunysy(word, lemma, case):
+    """бунысы/шунысы/онысы — «вот этот (из них)»: местоимение + н + POSS.3 (+ падеж) (23.11)."""
+    a = analyze(word)[0]
+    assert a.lemma == lemma and a.segments[-1].gloss == case
