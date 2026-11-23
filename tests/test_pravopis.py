@@ -14,7 +14,7 @@ from ct_morph.analyzer import analyze, is_known  # noqa: E402
     ("эмджесийле", "эмдже", "INS"), ("айтмакъчюн", "айтмакъ", "INF.FOR"),
 ])
 def test_le_chun(word, lemma, last):
-    """§3, §12: -ле (иле) и -чюн (ичюн) пишутся слитно и не подчиняются гармонии."""
+    """§3, §12.4: -ле (иле), -чюн (ичюн) с выпавшей гласной (поэт.; норма — раздельно), без гармонии."""
     a = analyze(word)[0]
     assert a.lemma == lemma and a.segments[-1].gloss == last
 
