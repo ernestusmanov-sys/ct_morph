@@ -49,6 +49,7 @@ COMPOUND_ELEMENTS = {"север": "любящий", "перевер": "покр
 COMPOUND_PREFIXES = ("фото", "авто", "радио", "теле", "кино", "электро", "аэро", "гидро", "микро", "мото")
 NUMERALS = {"бир", "эки", "учь", "дёрт", "беш", "алты", "еди", "секиз", "докъуз", "он", "йигирми", "отуз", "къыркъ",
             "элли", "алтмыш", "етмиш", "сексен", "докъсан", "юз", "бинъ"}
+_VOWEL_RE = re.compile(r"[аеёиоуыэюяöüӧӱ]")
 NAME_SCORE = -12.0         # выше разборов с выдуманным корнем (≈ −14 и ниже), ниже любого словарного
 
 PENALTY = {
@@ -144,6 +145,51 @@ class Analyzer:
                 elif e["cat"] == "V" and root[-2:] in ("ма", "ме") and \
                         any(x["cat"] == "V" for x in self.lex.get(root[:-2], [])):
                     e["inflected"] = True
+
+    def _reduplication(self, word: str, top: int) -> list[Analysis]:
+        """
+        Повторы, которых нет в словаре (учебник 6 кл., Меметов: тамамен текрарланув, къысмен текрарланув;
+        монография, «Образоподражательные слова»):
+          * усилительная форма прилагательного: первый слог + п/м/с/р — тап-таза, сап-сары, мас-мавы, къып-къырмызы;
+          * полный повтор незнакомой основы — звукоподражание или образоподражание: ломбыр-ломбыр, гумбур-гумбур;
+          * парное с другими гласными при тех же согласных: шанъгъыр-шунъгъур, тарс-турс.
+        24.11.
+        """
+        first, last = word.rsplit("-", 1)
+        if not first or not last or "-" in first:
+            return []
+        out = self._intensive(word, top)
+        if out:
+            return out
+        vow = _VOWEL_RE
+        skel = lambda x: vow.sub("", x)          # noqa: E731
+        full = first == last
+        pair = not full and len(first) >= 3 and skel(first) == skel(last) and len(skel(first)) >= 2
+        if (full and len(first) >= 2 and not implausible(first)) or pair:
+            kind = "повтор (звукоподражание или образоподражание)" if full else "парное звукоподражание"
+            out.append(Analysis(word=word, lemma=word, root=word, cat="N",
+                                segments=[Segment(word, "root", "IDEO", kind, "root")],
+                                score=PENALTY["unknown_root"] / 2, root_gloss=kind,
+                                notes=[f"{kind}: {word}"], root_key=word + "|N"))
+        return out
+
+    def _intensive(self, word: str, top: int) -> list[Analysis]:
+        """Усилительная форма: первый слог + п/м/с/р перед прилагательным (сап-сары, юм-юмшакъ, чып-чыплакъ)."""
+        first, last = word.rsplit("-", 1)
+        out = []
+        m = _VOWEL_RE.search(last)
+        if m and len(first) <= m.end() + 1 and first[-1:] in "пмср" and first[:-1] == last[:m.end()]:
+            for a in self._analyze(last, top):
+                if is_known(a):
+                    segs = [Segment(first + "-", "affix", "INTENS", "усиление (совсем, очень)", "intens")]
+                    root = a.segments[0]
+                    segs.append(Segment(root.text, *list(root.__dict__.values())[1:]))
+                    segs += a.segments[1:]
+                    out.append(Analysis(word=word, lemma=a.lemma, root=a.root, cat=a.cat, segments=segs,
+                                        score=a.score - 0.5, root_gloss=a.root_gloss,
+                                        notes=a.notes + [f"усилительная форма: {first}-{last}"], path=a.path,
+                                        root_key=a.root_key))
+        return out
 
     def _decomposable(self, word: str, own: dict, allow_der: bool = False) -> bool:
         for i in range(len(word) - 1, 0, -1):
@@ -250,6 +296,11 @@ class Analyzer:
                             bonus += UNKNOWN_LY_POSS
                         results.append(self._make(word, fake, prefix, path, PENALTY["unknown_root"] + score + bonus,
                                                   ["корень не найден в словаре"], notes))
+        if "-" in word.strip("-") and word.count("-") == 1 and not any(is_known(a) and a.lemma == word
+                                                                    for a in results):
+            inten = self._intensive(word, top)
+            if inten:
+                results = [a for a in results if a.lemma is not None and a.lemma == word] + inten
         if "-" in word.strip("-") and not any(is_known(a) for a in results):
             # Слово через дефис (бири-бирине, озь-озюни, янъы-янъы, чобан-заденинъ, кечер-кечмез): аффиксы — у
             # последней части, первая должна быть знакомым словом. Разбор последней части с приставленной первой.
@@ -284,6 +335,10 @@ class Analyzer:
                                             segments=segs, score=a.score + pen,
                                             root_gloss=a.root_gloss, notes=a.notes + [note],
                                             path=a.path, root_key=a.root_key))
+        if "-" in word.strip("-") and not any(is_known(a) for a in results):
+            extra = self._reduplication(word, top)
+            if extra:
+                results = [a for a in results if a.lemma is not None] + extra
         if not any(a.lemma for a in results):
             results = self._unknown(word, results)
         self._prefer_lexical_derivatives(results)
