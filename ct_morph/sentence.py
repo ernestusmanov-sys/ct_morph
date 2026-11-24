@@ -171,6 +171,16 @@ def _known_name(an, lemma: str | None) -> bool:
         or russian_word(lemma) == "name"
 
 
+def _seen_alone(stem: str | None, word: str) -> bool:
+    """Основа встречается в корпусе отдельным словом не реже, чем вся форма (Простоквашино — Простоквашинода):
+    короткий аффикс после неё — падеж, а не часть имени. 24.11."""
+    from .analyzer import corpus_freq
+    if not stem or len(stem) < 4:
+        return False
+    f = corpus_freq()
+    return f.get(stem, 0) >= 2 and f.get(stem, 0) >= f.get(word.lower(), 0)
+
+
 def _pick_name(an, names: list[Analysis]) -> Analysis:
     """Из разборов «имя + аффиксы» (name_analyses) выбрать правдоподобный: цельное слово, если оно само известное
     имя; иначе имя + один падежный аффикс (длинный — всегда, короткий — при известной основе); иначе лучший по баллу."""
@@ -180,7 +190,7 @@ def _pick_name(an, names: list[Analysis]) -> Analysis:
         return whole
     split = [a for a in by_score if len(a.path) == 1 and len(a.segments) == 2 and len(a.root) >= 3 and (
         (a.path[0][1] in _NAME_AFFIX_STRONG and len(a.segments[1].text) >= 3)
-        or (a.path[0][1] in _NAME_AFFIX_WEAK and _known_name(an, a.lemma)))]
+        or (a.path[0][1] in _NAME_AFFIX_WEAK and (_known_name(an, a.lemma) or _seen_alone(a.lemma, a.word))))]
     return split[0] if split else by_score[0]
 
 
