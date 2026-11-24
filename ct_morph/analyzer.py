@@ -294,6 +294,14 @@ class Analyzer:
                     for s in a.segments[1:]):
                 a.score += PENALTY["numeral_poss"]
         for a in results:
+            # о, бу, шу: дательный, местный, исходный — только через «н» (онъа, онда, бундан; учебник 7 кл., урок 8;
+            # практикум 1984): «ода» — комната, а не «о + -да», «буда» — не «бу + -да». 24.11.
+            if a.lemma in ("о", "бу", "шу") and len(a.segments) > 1 and a.segments[1].id in ("dat", "loc", "abl"):
+                a.score += PENALTY["unknown_root"]
+            if any(s.id == "distr" for s in a.segments[1:]) and a.lemma not in NUMERALS:
+                a.score += PENALTY["unknown_root"]
+                a.notes.append("разделительный аффикс только у числительных")
+        for a in results:
             ids = [s.id for s in a.segments[1:]]
             if len(ids) >= 2 and ids[-2] == "aor" and ids[-1] == "poss.1sg":
                 a.score += PENALTY["aor_poss1sg"]
@@ -378,7 +386,11 @@ class Analyzer:
                 # сразу после корня — ряд из словаря (латиница орфоэпического и орфографического словарей,
                 # мягкий знак: суаль → суаллер), дальше — по гласной предыдущего аффикса
                 prev_back = root_back if depth == 0 and root_back is not None else _last_back(left, root_back)
-                if prev_back is not None and a.back != prev_back:
+                # ю/ё после й мягкого корня = й + ӱ/ӧ (кой → кою, коюм), а внутренняя запись даёт «йу»/«йо»
+                # (твёрдые): это не нарушение гармонии. Учебник 6 кл. (Меметов): «-й сесинен биткен исимлерге
+                # мулькиет ялгъамалары къошулгъанда, созукъ сеслер йотлашкъан чешитлерине чевирилир». 24.11.
+                yot_front = prev_back is False and a.back and left.endswith("й") and t[:1] in "уо"
+                if prev_back is not None and a.back != prev_back and not yot_front:
                     pen += PENALTY["harmony"]
                     notes.append(f"гармония: -{to_surface(t)}")
             if a.voiceless is not None and a.voiceless != ends_voiceless(left):
@@ -589,6 +601,9 @@ def _last_back(left: str, root_back: bool) -> bool | None:
         ch = left[i]
         if ch in VOWELS:
             b = vowel_backness(ch)
+            # «йу»/«йо» после мягкого корня — это й + ӱ/ӧ (кою-нде, коюм-ден), ряд остаётся мягким
+            if b and root_back is False and ch in "уо" and i > 0 and left[i - 1] == "й":
+                return False
             return b
     return root_back
 
@@ -628,7 +643,7 @@ def analyze(word: str, top: int = 5) -> list[Analysis]:
     return default().analyze(word, top)
 
 
-BAD_NOTE = ("корень не найден", "гармония", "звонкость", "без выпадения")
+BAD_NOTE = ("корень не найден", "гармония", "звонкость", "без выпадения", "разделительный аффикс только")
 
 
 # Аффиксы, которые сами по себе словами не бывают, а в корпусе часто стоят отдельно — лишний пробел при наборе
