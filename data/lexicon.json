@@ -122504,7 +122504,7 @@
 "root": "гонь",
 "cat": "N",
 "freq": 20,
-"back": false,
+"back": true,
 "alt": null,
 "gloss": "кожа (обработанная)",
 "src": [
