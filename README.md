@@ -56,6 +56,7 @@ python build/corpus.py "D:/новая темка/phase0/parsed" data/raw/content
 python build/train.py 2            # обучение, 2 круга EM
 python build/syncope.py           # какие слова теряют гласную (после corpus.py)
 python build/train_context.py 3 0.5   # модель соседних слов
+python build/build_pos.py         # части речи лексикона → data/pos.json (по переводу и спискам служебных; ≈93% на выборке 60 частых слов)
 python eval/evaluate.py -v         # проверочный набор
 python eval/context_eval.py        # выбор с учётом соседей
 python -m pytest -q

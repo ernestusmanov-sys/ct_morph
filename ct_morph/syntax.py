@@ -15,6 +15,7 @@ kt_core/grammar/syntax.md): деление на простые предложе�
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from dataclasses import dataclass, field
@@ -28,7 +29,7 @@ from .sentence import Token, analyze_sentence
 PERSONAL = {"мен": "1SG", "сен": "2SG", "о": "3", "биз": "1PL", "сиз": "2PL", "олар": "3PL"}
 DEMONSTR = {"бу", "шу", "о", "ошу", "бойле", "шойле", "ойле", "шундай", "ондай", "бундай", "эр", "эр бир", "бир",
             "бутюн", "чокъ", "аз", "бир къач", "къач", "насыл", "анги", "озь"}
-COORD = {"ве": "къошма", "да": "къошма", "амма": "къаршылыкъ", "лякин": "къаршылыкъ", "факъат": "къаршылыкъ",
+COORD = {"ве": "къошма", "эм": "къошма", "да": "къошма", "амма": "къаршылыкъ", "лякин": "къаршылыкъ", "факъат": "къаршылыкъ",
          "исе": "къаршылыкъ", "я": "айырыджы", "яхут": "айырыджы", "ёкъса": "айырыджы", "не": "инкяр"}
 SUBORD = {"чюнки": "себеп", "эгер": "шарт", "ки": "тамамлайыджы", "санки": "ошатув", "гуя": "ошатув",
           "сайын": "вакъыт", "такъдирде": "шарт"}
@@ -69,6 +70,14 @@ CASES = {"GEN", "ACC", "DAT", "LOC", "ABL", "INS", "EQU", "MANNER", "TERM", "FOR
 ROLE_RU = {"муптеда": "подлежащее", "хабер": "сказуемое", "айырыджы": "определение",
            "тамамлайыджы": "дополнение", "ал": "обстоятельство", "хитап": "обращение",
            "кириш сёз": "вводное слово", "багълайыджы": "союз", "ярдымджы": "служебное слово"}
+
+
+@lru_cache(maxsize=1)
+def _pos_map() -> dict:
+    """Часть речи статьи лексикона (build/build_pos.py → data/pos.json)."""
+    from .analyzer import DATA
+    p = DATA / "pos.json"
+    return json.load(open(p, encoding="utf-8")) if p.exists() else {}
 
 
 @lru_cache(maxsize=1)
@@ -185,6 +194,9 @@ def _classify(w: Word, pair_ne: bool = False) -> None:
         w.pos = "NUM"
     else:
         w.pos, w.ru_head = _gloss_pos(a.root_gloss)
+        known = _pos_map().get(a.lemma or "")
+        if known and known not in ("VERB", "IDEO"):
+            w.pos = {"INTJ": "INTJ"}.get(known, known)
         if w.pos in ("CONJ", "PRCL", "POSTP") and w.glosses:
             w.pos = "NOUN"
     if not w.ru_head and a is not None:
