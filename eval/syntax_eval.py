@@ -33,5 +33,26 @@ def main():
     print(f"синтаксис ({name}): вид предложения {ok}/{n} ({100 * ok / n:.0f}%)")
 
 
+def roles_eval():
+    """Члены предложения по eval/syntax_roles.tsv: доля слов с верной ролью."""
+    ok = n = 0
+    for line in open(Path(__file__).parent / "syntax_roles.tsv", encoding="utf-8"):
+        if line.startswith("#") or not line.strip():
+            continue
+        text, gold = line.rstrip("\n").split("\t")
+        got = {w.text: w.role for w in parse(text).words}
+        for pair in gold.split(";"):
+            w, r = pair.split("=")
+            n += 1
+            if got.get(w) == r:
+                ok += 1
+            else:
+                print("XX", w, "ждали", r, "получили", got.get(w), "|", text)
+    print(f"синтаксис: члены предложения {ok}/{n} ({100 * ok / n:.0f}%)")
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["roles"]:
+        roles_eval()
+    else:
+        main()

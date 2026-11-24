@@ -60,6 +60,12 @@ PLACE_RU = {"дом", "школа", "город", "село", "деревня", 
             "университет", "класс", "библиотека", "больница", "работа", "вокзал", "станция", "аул", "колхоз",
             "посёлок", "площадь", "сторона", "дверь", "окно", "стол", "небо", "вода", "кухня", "двор", "лагерь",
             "заграница", "москва", "ташкент", "столица", "озеро", "остров", "мечеть", "театр", "завод", "фабрика"}
+PLACE_ADV = {"мында", "анда", "шунда", "бунда", "онда", "мындан", "андан", "шундан", "бундан", "ондан", "мунда",
+             "бурада", "ораларда", "шурада", "ичери", "тышары", "ашагъы", "юкъары", "ялда"}
+MOTION = {"бармакъ", "вармакъ", "кельмек", "кетмек", "къайтмакъ", "чыкъмакъ", "кирмек", "учмакъ", "юрмек",
+          "топланмакъ", "кочмек", "ашыкъмакъ", "етмек", "чапмакъ", "тюшмек", "минмек", "атылмакъ", "йыгъылмакъ",
+          "ёнельмек", "косьтерильмек", "къачмакъ", "келип", "чекильмек", "сокъулмакъ", "ерлешмек", "ёл алмакъ",
+          "ёлламакъ", "алып бармакъ", "алып кельмек", "отурмакъ", "бакъмакъ"}
 # падеж → роль (вопрос в скобках — как в учебнике)
 FINITE = {"PST", "PRS", "AOR", "AOR.NEG", "AOR.1SG", "AOR.NEG.1SG", "AOR.NEG.1PL", "FUT.1SG", "FUT.2SG",
           "NECESS", "EVID", "PROG", "OPT", "OPT.PST", "COND.PST", "HORT.1SG", "HORT.1PL", "HORT.1SG.EMPH",
@@ -149,6 +155,10 @@ def _classify(w: Word, pair_ne: bool = False) -> None:
     if low == "не" and not pair_ne:
         w.pos, w.case = "PRON", None
         return
+    if low in PLACE_ADV or (_pos_map().get(low) == "ADV" and a is not None and a.lemma != low and a.cat != "V"):
+        w.pos, w.case, w.ru_head = "ADV", None, ("здесь" if low in PLACE_ADV else "")
+        w.place_adv = low in PLACE_ADV                  # type: ignore[attr-defined]
+        return
     gl = [g for g in w.glosses if g not in ("NEG", "REFL", "RECP", "CAUS", "PASS", "ABIL", "Q", "IMPOS")]
     w.case = None if gl[-1:] == ["KI"] else next((g for g in reversed(gl) if g in CASES), None)
     if gl and gl[-1].startswith("COP"):
@@ -203,6 +213,17 @@ def _classify(w: Word, pair_ne: bool = False) -> None:
         w.ru_head = _gloss_pos(a.root_gloss)[1]
 
 
+def _adj_sense(a: Analysis | None) -> bool:
+    if a is None or not a.root_gloss:
+        return False
+    senses = [re.findall(r"[а-яё]+", x) for x in a.root_gloss.lower().split(";")[:3]]
+    heads = {x[0][:4] for x in senses if x}
+    for ws in senses:
+        if len(ws) == 1 and _ru().parse(ws[0])[0].tag.POS == "ADJF" and                 not any(h == ws[0][:4] for h in heads - {ws[0][:4]}) and                 sum(1 for x in senses if x and x[0][:4] == ws[0][:4]) == 1:
+            return True                 # «машина; машинный» — относительное от того же слова, не в счёт
+    return False
+
+
 def _nominal(w: Word) -> bool:
     return w.pos in ("NOUN", "PRON", "ADJ", "NUM") or (w.pos == "VERB" and w.form in ("ptcp", "vn", "inf"))
 
@@ -219,6 +240,10 @@ def _modifier(w: Word, nxt: Word | None) -> bool:
         return False
     if w.pos == "ADJ" or w.pos == "NUM":
         return True
+    if w.pos == "ADV" and w.a is not None and (w.a.root_gloss or "").startswith("по ") and nxt.pos == "NOUN":
+        return True                     # бирер саифе — разделительное числительное
+    if w.pos == "NOUN" and nxt.pos == "NOUN" and not w.glosses and _adj_sense(w.a):
+        return True                     # сыджакъ мемлекетлер: «жара; жаркий» — второе значение прилагательное
     if w.text.lower() in DEMONSTR and not w.glosses:
         return True
     if w.pos == "VERB" and w.form == "ptcp" and not w.glosses[-1:] == ["VN"]:
@@ -519,7 +544,10 @@ def _roles(c: Clause) -> None:
             if w.comma or (k and ws[k - 1].comma):
                 c.notes.append(f"айырылма ал (обособленное обстоятельство): …{w.text}")
             continue
-        if w.form == "inf" and "INF.FOR" in w.glosses:
+        if getattr(w, "place_adv", False):
+            w.role, w.detail = "ал", "ер (къайда?)"
+            continue
+        if w.form == "inf" and ("INF.FOR" in w.glosses or "INF.DAT" in w.glosses or w.case == "DAT"):
             w.role, w.detail = "ал", "макъсад (не ичюн?)"
             continue
         if (w.pos == "ADV" and w.case is None) or (w.pos == "ADJ" and w.case is None and pred is not None and pred.pos == "VERB"
@@ -533,7 +561,8 @@ def _roles(c: Clause) -> None:
             w.role, w.detail = "ал", "вакъыт (не вакъыт?)" if time else "ер (къайда?)"
         elif case in ("DAT", "ABL"):
             q = {"DAT": ("кимге? неге?", "къайда? (куда)"), "ABL": ("кимден? неден?", "къайдан?")}[case]
-            if place:
+            motion = pred is not None and pred.pos == "VERB" and pred.lemma in MOTION
+            if place or motion:
                 w.role, w.detail = "ал", f"ер ({q[1]})"
             elif time:
                 w.role, w.detail = "ал", "вакъыт"
@@ -572,6 +601,14 @@ def _roles(c: Clause) -> None:
         if dem is not None and not any(x.role == "айырыджы" and x.head == dem.head and x is not dem for x in ws):
             dem.role, dem.head, dem.unsure = None, None, True
             subj = dem
+    if subj is None and want in ("3", "3PL") and pred is not None and pred.pos == "VERB":
+        # «Талебе дерсини азырлады», «Асан агъасынен барды»: имя перед словом с принадлежностью и падежом —
+        # при глаголе 3-го лица без другого подлежащего это подлежащее, а не определение
+        for k, x in enumerate(ws[:-1]):
+            nx = ws[k + 1]
+            if x.role == "айырыджы" and x.head == nx.i and x.pos == "NOUN" and not x.glosses and nx.case and                     any(g.startswith("POSS") for g in nx.glosses):
+                x.role, x.head, subj = None, None, x
+                break
     if subj is not None:
         subj.role = "муптеда"
         c.subject = subj.i
