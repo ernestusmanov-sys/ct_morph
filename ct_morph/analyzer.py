@@ -298,6 +298,10 @@ class Analyzer:
             # практикум 1984): «ода» — комната, а не «о + -да», «буда» — не «бу + -да». 24.11.
             if a.lemma in ("о", "бу", "шу") and len(a.segments) > 1 and a.segments[1].id in ("dat", "loc", "abl"):
                 a.score += PENALTY["unknown_root"]
+            ids_ = [s.id for s in a.segments[1:]]
+            # «имя + дательный + эди» (бар-гъа-йды) почти не бывает; при глаголе это -гъайды (желат. прошедшее)
+            if any(x == "dat" and y in ("cop.pst", "pred.pst") for x, y in zip(ids_, ids_[1:])):
+                a.score -= 6.0
             if any(s.id == "distr" for s in a.segments[1:]) and a.lemma not in NUMERALS:
                 a.score += PENALTY["unknown_root"]
                 a.notes.append("разделительный аффикс только у числительных")
