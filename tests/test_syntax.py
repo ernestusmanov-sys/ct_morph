@@ -1,0 +1,50 @@
+"""Синтаксический разбор (ct_morph/syntax.py): вид сложного предложения и члены простого."""
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from ct_morph.syntax import parse  # noqa: E402
+
+EVAL = Path(__file__).resolve().parent.parent / "eval"
+sys.path.insert(0, str(EVAL))
+from syntax_eval import check  # noqa: E402
+
+
+def _gold(name):
+    for line in open(EVAL / name, encoding="utf-8"):
+        if line.strip() and not line.startswith("#"):
+            yield tuple(line.rstrip("\n").split("\t"))
+
+
+@pytest.mark.parametrize("text,exp", list(_gold("syntax_gold.tsv")) + list(_gold("syntax_heldout.tsv")))
+def test_clause_types(text, exp):
+    assert check(text, exp)[0]
+
+
+def roles(text):
+    return {w.text: w.role for w in parse(text).words}
+
+
+def test_simple_members():
+    r = roles("Бизим кучюк къардашым бугунь мектепке янъы китапны алып кетти.")
+    assert r["къардашым"] == "муптеда" and r["кетти"] == "хабер" and r["алып"] == "хабер"
+    assert r["Бизим"] == r["кучюк"] == r["янъы"] == "айырыджы"
+    assert r["китапны"] == "тамамлайыджы" and r["бугунь"] == "ал" and r["мектепке"] == "ал"
+
+
+def test_predicative_and_dash():
+    assert roles("Мен оджам.") == {"Мен": "муптеда", "оджам": "хабер"}
+    assert roles("Данияр — кедерли.") == {"Данияр": "муптеда", "кедерли": "хабер"}
+    p = parse("Бу эв пек буюк.")
+    assert {w.text: w.role for w in p.words}["эв"] == "муптеда"
+
+
+def test_address_intro_and_one_member():
+    p = parse("Али, бугунь мектепке бармакъ керек.")
+    assert p.words[0].role == "хитап" and "шахыссыз" in p.structure
+    p = parse("Эбет, биз де барырмыз.")
+    assert p.words[0].role == "кириш сёз"
+    assert "белли шахыслы" in parse("Китап ве дефтерлерни алдым.").structure
+    assert parse("Сен не вакъыт келеджексинъ?").purpose.startswith("суаль")
