@@ -77,7 +77,8 @@ def main(parsed: Path, blocks: Path, out: Path):
         import csv
         seen_lines = set()
         for r in csv.DictReader(open(rep, encoding="utf-8"), delimiter="	"):
-            if not r["КТ_строк"] or int(r["КТ_строк"]) < 20 or float(r["доля_КТ"]) < 0.3:
+            # ≥20 КТ-строк и ≥30% — или ≥500 КТ-строк при любой доле (русская книга с КТ-фразами: «Эдепнаме»)
+            if not r["КТ_строк"] or int(r["КТ_строк"]) < 20 or (float(r["доля_КТ"]) < 0.3 and int(r["КТ_строк"]) < 500):
                 continue
             for ln in open(SEYRAN / "text" / f"{r['hash']}.txt", encoding="utf-8", errors="replace"):
                 key = re.sub(r"\W+", " ", ln.lower()).strip()
