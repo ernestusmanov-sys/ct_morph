@@ -26,6 +26,7 @@ from ct_morph.orth import words  # noqa: E402
 DIRS = ["library", "lessons", "speech-culture", "phraseology"]
 NOISY_WEIGHT = 0.3   # вес слов «Йылдыза» в частотах корпуса
 CT_TEXT = Path("D:/Claude/ct_mt/sources/text")   # текстовый слой PDF Ана Юрт (второй заход)
+SEYRAN = Path("D:/Claude/ct_mt/sources/seyran_archive")   # архив Сейрана оджа, тексты (24.11)
 RU_ONLY = re.compile(r"(ться|ого|ему|ыми|ями|ость|ение|ание|ский|щий|ющ)$")
 
 
@@ -68,6 +69,22 @@ def main(parsed: Path, blocks: Path, out: Path):
         t = re.sub(r"([кгКГ])ь(?=[а-яё])", r"\1ъ", t)
         part = re.split(r"(?<=[.!?])\s+", re.sub(r"\s*\n\s*", " ", t))
         (noisy if f.parent.name == "yildiz" or f in extra else lines).extend(part)
+    # Архив Сейрана оджа (ct_mt/build/seyran_archive.py, 24.11): файлы с крымскотатарским текстом (≥20 строк, ≥30%);
+    # много черновиков одних и тех же словарей — каждая строка берётся один раз; по строкам (словари и таблицы —
+    # не предложения); как шумный источник (фильтр 75%, вес 0,3).
+    rep = SEYRAN / "report.tsv"
+    if rep.exists():
+        import csv
+        seen_lines = set()
+        for r in csv.DictReader(open(rep, encoding="utf-8"), delimiter="	"):
+            if not r["КТ_строк"] or int(r["КТ_строк"]) < 20 or float(r["доля_КТ"]) < 0.3:
+                continue
+            for ln in open(SEYRAN / "text" / f"{r['hash']}.txt", encoding="utf-8", errors="replace"):
+                key = re.sub(r"\W+", " ", ln.lower()).strip()
+                if len(key) > 15 and key not in seen_lines:
+                    seen_lines.add(key)
+                    noisy.append(ln.strip())
+        print(f"архив Сейрана оджа: уникальных строк {len(seen_lines)}")
     if noisy:
         from ct_morph.analyzer import default, is_known
         an, ok_cache = default(), {}
