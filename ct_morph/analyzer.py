@@ -388,6 +388,9 @@ class Analyzer:
                 uniq.append(a)
         if detached is not None:     # совпадает с редким словарным словом (къа «ну-ка» (диал.)) — оно вторым
             uniq = [detached] + uniq
+        nv = _norm_variants().get(word)
+        if nv and uniq:              # диалектная/разговорная форма по статьям (data/norm_variants.tsv, 26.11)
+            uniq[0].notes.append(f"{nv[1]}: норма — {nv[0]} ({nv[2]})")
         return tuple(uniq[:top])
 
     def _roots(self, prefix: str, rest: str):
@@ -845,6 +848,19 @@ def _ru_overlap(g1: str, g2: str) -> bool:
     def stems(g):
         return {w[:4] for w in re.findall(r"[а-я]{4,}", g.lower().replace("ё", "е"))} - _META
     return bool(stems(g1) & stems(g2))
+
+
+@lru_cache(maxsize=1)
+def _norm_variants() -> dict[str, tuple[str, str, str]]:
+    """Ненормативные формы из научных статей (kt_core/grammar/norm_variants.tsv): форма → (норма, тип, пояснение)."""
+    out = {}
+    p = DATA / "norm_variants.tsv"
+    if p.exists():
+        for line in p.read_text(encoding="utf-8").splitlines():
+            c = line.split("	")
+            if len(c) >= 4 and not line.startswith("#"):
+                out[c[0]] = (c[1], c[2], c[3])
+    return out
 
 
 def composition(word: str, an: "Analyzer | None" = None) -> Analysis | None:
