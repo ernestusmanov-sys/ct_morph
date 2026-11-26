@@ -826,3 +826,59 @@ def is_known(a) -> bool:
     местоимения», «вспомогательный глагол», «выпадение гласной» — это нормальные разборы, не ошибки."""
     return a is not None and a.lemma is not None and not any(
         n.startswith(BAD_NOTE) or "не выпадает" in n for n in a.notes)
+
+
+_VOWELS = "аыоуеиёюяэ"
+
+
+_META = {"диал", "устар", "пере", "разг", "собир", "соби", "назв", "кото", "како", "кого", "чего", "чему", "част",
+         "имен", "глаг", "форм", "употр", "упот", "смыс", "знач"}
+
+
+def _ru_overlap(g1: str, g2: str) -> bool:
+    """Переводы производного и корня перекликаются (деточка/ребёночек — ребёнок, кто учит — учить): общая
+    основа русских слов (первые 4 буквы, ё=е). Длина корня не критерий (эв, ич, ад — двубуквенные, 26.11)."""
+    def stems(g):
+        return {w[:4] for w in re.findall(r"[а-я]{4,}", g.lower().replace("ё", "е"))} - _META
+    return bool(stems(g1) & stems(g2))
+
+
+def composition(word: str, an: "Analyzer | None" = None) -> Analysis | None:
+    """Разбор по составу (школьный): корень — самый глубокий. Словарную статью-производное раскрываем до корня
+    (балачыкъ → бала + чыкъ, огретиджи → огрет + иджи). Соотносительные огрен-/огрет- (производящего *огре- нет)
+    не делим — корень огрет-, с пометой (Таирова 2016). На выбор разбора (analyze) не влияет — только для показа."""
+    an = an or default()
+    res = an.analyze(word, 12)
+    if not res:
+        return None
+    a = res[0]
+    deriv = ("refl", "recip", "caus", "pass", "agent.v")
+
+    def split(x):
+        i = 1
+        while i < len(x.segments) and (x.segments[i].id.startswith("der.") or x.segments[i].id in deriv):
+            i += 1
+        return x.segments[i:]
+
+    tail = [(s.text, s.gloss) for s in split(a)]
+    best = a
+    for b in res[1:]:
+        if (len(b.root) < len(best.root) and a.root.startswith(b.root) and b.score > a.score - 10
+                and [(s.text, s.gloss) for s in split(b)] == tail and b.root_gloss
+                and (not a.root_gloss or _ru_overlap(a.root_gloss, b.root_gloss))):
+            best = b
+    segs = list(best.segments)
+    notes = list(a.notes)
+    r = segs[0]
+    stem = r.text[:-1]
+    if (best.cat == "V" and r.text[-1] in "нт" and len(stem) >= 2 and stem[-1] in _VOWELS
+            and not any(e["cat"] == "V" for e in an.lex.get(stem, ()))
+            and any(e["cat"] == "V" and e.get("gloss") for e in an.lex.get(stem + "н", ()))
+            and any(e["cat"] == "V" and e.get("gloss") for e in an.lex.get(stem + "т", ()))):
+        # Таирова Г. М. «Роль залоговых аффиксов в КТ языке» (Вопр. КТ филологии, 2016, № 2): огрен– огрет,
+        # узан – узат, уян – уят — производящего глагола нет, залоговый аффикс — неотделимая часть корня,
+        # такие глаголы корневые (асыл фииль). Корень не делим, только помечаем соотносительную пару.
+        other = stem + ("т" if r.text[-1] == "н" else "н")
+        notes.append(f"{r.text}- / {other}-: соотносительные глаголы, -{r.text[-1]} входит в корень (асыл фииль)")
+    return Analysis(word, best.lemma, segs[0].text, best.cat, segs, best.score, best.root_gloss,
+                    notes, list(best.path), best.root_key)
