@@ -651,6 +651,27 @@ def _fix_imperative(c: Clause, exclam: bool) -> None:
             return
 
 
+CLAUSE_END_GLOSS = ("COND", "CVB.WITHOUT")
+
+
+def _fix_clause_end(words: list[Word]) -> None:
+    """Слово перед запятой с формой условного (-са) или деепричастия «-мадан/-меден» среди разборов — конец
+    придаточной части: «Къасевет олмаса, …» (не наречие «олмаса» «тогда»), «О кельмеден, …» (не «от прихода»).
+    Меняется только разбор отглагольного имени в падеже или словарного слова без аффиксов."""
+    for w in words:
+        tok: Token | None = getattr(w, "_tok", None)
+        if not w.comma or tok is None or w.a is None:
+            continue
+        cur = w.a.segments[-1].gloss if len(w.a.segments) > 1 else ""
+        if cur.startswith(CLAUSE_END_GLOSS) or not (len(w.a.segments) == 1 or any(s.gloss == "VN" for s in w.a.segments)):
+            continue
+        for a in tok.analyses:
+            if a.cat == "V" and len(a.segments) > 1 and a.segments[-1].gloss.startswith(CLAUSE_END_GLOSS):
+                w.a = a
+                _classify(w)
+                break
+
+
 def _fix_predicative(c: Clause) -> None:
     """«Мен оджам»: при личном местоимении и без глагола слово с принадлежностью того же лица в конце — сказуемое
     (краткая сказуемость: оджа-м «я — учитель»), а не «мой учитель»."""
@@ -724,6 +745,7 @@ def parse(text: str) -> Parse:
         if t.lower() == "кес" and words and words[-1].text.lower() == "эр":
             w.pos, w.form, w.person = "PRON", "", None      # эр кес — «каждый», не повелительное «режь»
         words.append(w)
+    _fix_clause_end(words)
     clauses = _split(words)
     for c in clauses:
         _fix_predicative(c)

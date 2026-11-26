@@ -104,7 +104,7 @@ def main(parsed: Path, blocks: Path, out: Path):
             return ok_cache[w]
         noisy = [line for line in noisy
                  if len(ws := [w for w in words(line) if len(w) > 2]) >= 3 and sum(map(ok, ws)) / len(ws) >= 0.75]
-        print(f"Йылдыз: взято предложений {len(noisy)}")
+        print(f"шумные источники (Йылдыз, сканы, архив, скачанное): взято предложений {len(noisy)}")
     for line in io.open(blocks, encoding="utf-8"):
         if "\t" in line:
             props = line.split("\t")[5]
