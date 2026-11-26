@@ -25,7 +25,10 @@ from .irregular import IRREGULAR
 from .irregular import META as IRREGULAR_META
 from .orth import VOWELS, back_vowel, ends_voiceless, ends_vowel, to_internal, to_surface, vowel_backness
 
-DATA = Path(__file__).resolve().parents[1] / "data"
+# В репозитории данные лежат рядом с пакетом (data/); в собранном пакете (build/package.py) — внутри (ct_morph/data/).
+DATA = Path(__file__).resolve().parent / "data"
+if not (DATA / "lexicon.json").exists():
+    DATA = Path(__file__).resolve().parents[1] / "data"
 
 # Чередования на конце основы перед гласной: что пишется в слове → каким было в словаре.
 ALTERNATIONS = {"гъ": "къ", "г": "к", "б": "п", "д": "т", "дж": "ч"}

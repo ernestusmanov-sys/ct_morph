@@ -7,3 +7,4 @@ data/sentences.txt
 Новая папка/
 data/tm_index.pkl
 data/corpus_lemmas.pkl
+dist/

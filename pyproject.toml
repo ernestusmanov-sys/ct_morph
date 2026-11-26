@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ct_morph"
+version = "0.9.0"
+description = "Морфологический и синтаксический разбор крымскотатарского языка (кириллица): правила + словарь + статистика корпуса"
+readme = "README_share.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+ct-morph = "ct_morph.__main__:main"
+
+[tool.setuptools]
+packages = ["ct_morph"]
+
+[tool.setuptools.package-data]
+ct_morph = ["data/*.json", "data/*.tsv", "data/grammar/*.json"]
