@@ -116,6 +116,12 @@ class Analyzer:
                  model: dict | None = None):
         self.lex: dict[str, list[dict]] = {}
         for e in json.load(open(lexicon_path, encoding="utf-8")):
+            g = e.get("gloss") or ""
+            # «эй (возглас…); Он; дом» (эв), «ав» — междометие первым смыслом при других значениях: в выдаче оно
+            # заслоняет основное значение (эвлеримизден → «эй»). Междометие — в конец списка (26.11).
+            if ";" in g and re.match(r"\s*(эй|ой|ах|ох|ау|возглас|межд)\b", g, re.I):
+                parts = [x.strip() for x in g.split(";")]
+                e["gloss"] = "; ".join(parts[1:] + parts[:1])
             self.lex.setdefault(e["root"], []).append(e)
         self.max_root = max(len(k) for k in self.lex)
         self.by_state = allomorphs()

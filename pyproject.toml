@@ -8,7 +8,7 @@ version = "0.9.0"
 description = "Морфологический и синтаксический разбор крымскотатарского языка (кириллица): правила + словарь + статистика корпуса"
 readme = "README_share.md"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["pymorphy3"]   # синтаксис: часть речи по русскому переводу
 
 [project.optional-dependencies]
 test = ["pytest"]
