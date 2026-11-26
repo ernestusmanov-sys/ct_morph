@@ -366,6 +366,10 @@ class Analyzer:
             # «имя + дательный + эди» (бар-гъа-йды) почти не бывает; при глаголе это -гъайды (желат. прошедшее)
             if any(x == "dat" and y in ("cop.pst", "pred.pst") for x, y in zip(ids_, ids_[1:])):
                 a.score -= 6.0
+            # «-ар/-ыр + -чюн» в корпусе не встречается; «-лар + -чюн» — да (къырымлыларчюн, статья 2012): балала-р-чюн
+            # (глагол «балаламакъ») не должен перебивать бала-лар-чюн. 26.11
+            if any(x == "aor" and y == "postp.chun" for x, y in zip(ids_, ids_[1:])):
+                a.score -= 4.0
             if any(s.id in ("distr", "der.ord") for s in a.segments[1:]) and a.lemma not in NUMERALS:
                 a.score += PENALTY["unknown_root"]
                 a.notes.append("разделительный аффикс только у числительных")

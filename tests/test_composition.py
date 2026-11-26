@@ -32,3 +32,13 @@ def test_teacher_sheet_syntax():
     assert next(w for w in p.words if w.text == "икяе").role == "тамамлайыджы"
     p = parse("Балалар, тез келинъиз!")
     assert p.purpose.startswith("эмир") and p.words[1].role == "ал"
+
+
+def test_article_rules_26_11():
+    # -дай неизменяем (ташдай, кумюшдай, кедай), -чюн после мн. ч. (къырымлыларчюн)
+    from ct_morph.analyzer import default, is_known
+    an = default()
+    for w in ("топдай", "кумюшдай", "ташдай"):
+        a = an.analyze(w, 1)[0]
+        assert a.segments[-1].gloss == "EQU" and is_known(a)
+    assert an.analyze("къырымлыларчюн", 1)[0].morphs == "къырымлы+лар+чюн"
