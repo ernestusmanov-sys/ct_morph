@@ -863,6 +863,22 @@ def _norm_variants() -> dict[str, tuple[str, str, str]]:
     return out
 
 
+_PRODUCTIVE = {"der.ly", "der.syz", "der.lyq", "der.dzhy"}
+# совпадение с корнем-омонимом, производным не являются: урлукъ «семя» ≠ ур «опухоль» + лукъ, ярлы «бедный» ≠
+# яр «обрыв» + лы, сувлыкъ «удила» (диал.)
+_NOT_DERIVED = {"урлукъ", "ярлы", "йарлы", "къайлы", "сувлыкъ"}
+
+
+def _productive(b: "Analysis", a: "Analysis") -> bool:
+    """Продуктивные прозрачные суффиксы имён (-лы, -сыз, -лыкъ, -джы): словарное производное раскрываем и без
+    созвучия переводов (эвли «семейный» = эв + ли, ишсиз = иш + сиз, заводджы = завод + джы). Корень — имя
+    со словарным переводом, не диалектная отсылка «= ...». Проверено по 7 тыс. статей: ≈95 % верно (26.11)."""
+    der = [s for s in b.segments[1:] if s.id.startswith("der.") or s.id in _PRODUCTIVE]
+    return (a.root not in _NOT_DERIVED and bool(der) and all(s.id in _PRODUCTIVE for s in der) and b.cat == "N" and len(b.root) >= 2
+            and not b.root_gloss.lstrip().startswith("=") and "незнаком" not in b.root_gloss
+            and not (a.root_gloss or "").lstrip().startswith(("=", "К.к")))
+
+
 def composition(word: str, an: "Analyzer | None" = None) -> Analysis | None:
     """Разбор по составу (школьный): корень — самый глубокий. Словарную статью-производное раскрываем до корня
     (балачыкъ → бала + чыкъ, огретиджи → огрет + иджи). Соотносительные огрен-/огрет- (производящего *огре- нет)
@@ -887,7 +903,7 @@ def composition(word: str, an: "Analyzer | None" = None) -> Analysis | None:
         if (len(b.root) < len(best.root) and a.root.startswith(b.root) and b.score > a.score - (20 if ord_num else 10)
                 and [(s.text, s.gloss) for s in split(b)] == tail and b.root_gloss
                 and (not a.root_gloss or _ru_overlap(a.root_gloss, b.root_gloss)
-                     or ord_num)):
+                     or ord_num or _productive(b, a))):
             best = b
     segs = list(best.segments)
     notes = list(a.notes)

@@ -42,3 +42,13 @@ def test_article_rules_26_11():
         a = an.analyze(w, 1)[0]
         assert a.segments[-1].gloss == "EQU" and is_known(a)
     assert an.analyze("къырымлыларчюн", 1)[0].morphs == "къырымлы+лар+чюн"
+
+
+def test_productive_suffixes_split_26_11():
+    # продуктивные -лы/-сыз/-лыкъ/-джы раскрываются до корня и без созвучия переводов (эвли «семейный» — эв «дом»)
+    for w, parts in (("эвли", "эв ли"), ("ишсиз", "иш сиз"), ("заводджы", "завод джы"),
+                     ("къырымлыларчюн", "къырым лы лар чюн"), ("мектеплилер", "мектеп ли лер"),
+                     ("койлюлер", "кой лю лер"), ("кёйлюлер", "кёй лю лер")):
+        assert " ".join(s.text for s in composition(w).segments) == parts, w
+    for w in ("урлукъ", "ярлы"):          # омонимы корня, не производные
+        assert len(composition(w).segments) == 1, w
