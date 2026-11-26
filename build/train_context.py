@@ -96,7 +96,7 @@ def forward_backward(item, lt):
     return z, out
 
 
-def main(rounds: int = 3, lam: float = 1.0):
+def main(rounds: int = 3, lam: float = 1.0, use_lam: float | None = None):
     lex = lexical_words()
     train, held = load(frozenset(lex))
     print(f"отрезков: обучение {len(train)}, проверка {len(held)}; служебных слов с тегом: {len(lex)}")
@@ -118,7 +118,8 @@ def main(rounds: int = 3, lam: float = 1.0):
         print(f"круг {r}: проверка {held_ll / n_held:.3f} на слово")
         model = {"unigram": dict(uni), "bigram": {p: dict(c) for p, c in bi.items()}, "lexical": frozenset(lex),
                  "total": sum(uni.values())}
-    out = {"lambda": lam, "lexical": lex,
+    # use_lam — сила соседей при разборе (по eval/context_eval.py), может отличаться от силы при обучении
+    out = {"lambda": lam if use_lam is None else use_lam, "lexical": lex,
            "unigram": {t: round(c, 3) for t, c in model["unigram"].items() if c >= 0.05},
            "bigram": {p: {t: round(c, 3) for t, c in row.items() if c >= 0.05} for p, row in model["bigram"].items()}}
     json.dump(out, open(ROOT / "data" / "context.json", "w", encoding="utf-8"), ensure_ascii=False)
@@ -126,4 +127,5 @@ def main(rounds: int = 3, lam: float = 1.0):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 3, float(sys.argv[2]) if len(sys.argv) > 2 else 1.0)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 3, float(sys.argv[2]) if len(sys.argv) > 2 else 1.0,
+         float(sys.argv[3]) if len(sys.argv) > 3 else None)
