@@ -366,7 +366,7 @@ class Analyzer:
             # «имя + дательный + эди» (бар-гъа-йды) почти не бывает; при глаголе это -гъайды (желат. прошедшее)
             if any(x == "dat" and y in ("cop.pst", "pred.pst") for x, y in zip(ids_, ids_[1:])):
                 a.score -= 6.0
-            if any(s.id == "distr" for s in a.segments[1:]) and a.lemma not in NUMERALS:
+            if any(s.id in ("distr", "der.ord") for s in a.segments[1:]) and a.lemma not in NUMERALS:
                 a.score += PENALTY["unknown_root"]
                 a.notes.append("разделительный аффикс только у числительных")
         for a in results:
@@ -863,9 +863,11 @@ def composition(word: str, an: "Analyzer | None" = None) -> Analysis | None:
     tail = [(s.text, s.gloss) for s in split(a)]
     best = a
     for b in res[1:]:
-        if (len(b.root) < len(best.root) and a.root.startswith(b.root) and b.score > a.score - 10
+        ord_num = b.lemma in NUMERALS and any(s.id == "der.ord" for s in b.segments)
+        if (len(b.root) < len(best.root) and a.root.startswith(b.root) and b.score > a.score - (20 if ord_num else 10)
                 and [(s.text, s.gloss) for s in split(b)] == tail and b.root_gloss
-                and (not a.root_gloss or _ru_overlap(a.root_gloss, b.root_gloss))):
+                and (not a.root_gloss or _ru_overlap(a.root_gloss, b.root_gloss)
+                     or ord_num)):
             best = b
     segs = list(best.segments)
     notes = list(a.notes)

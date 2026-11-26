@@ -16,3 +16,8 @@ def test_correlative_verbs_keep_root():
 def test_no_false_splits():
     for w in ("ялыгъа", "урлукъ", "отурма", "эшиткен"):
         assert composition(w).segments[0].text in ("ялы", "урлукъ", "отур", "эшит")
+
+
+def test_ordinals():
+    for w, m in (("бешинджи", "беш+инджи"), ("экинджи", "эки+нджи"), ("онунджы", "он+унджы")):
+        assert composition(w).morphs == m
