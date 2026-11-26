@@ -98,6 +98,8 @@ def _gloss_pos(gloss: str | None) -> tuple[str, str]:
         return "NOUN", ""
     pos, p = "NOUN", None
     for sense in gloss.lower().split(";")[:3]:
+        if sense.strip().startswith("="):               # «= тюневин (диал.)» — отсылка, не перевод (дюнь, 26.11)
+            continue
         w = re.findall(r"[а-яё]+", sense)
         w = [x for x in w if x not in ("диал", "устар", "разг", "перен", "книжн", "местоимение", "знач", "к")]
         if not w:
@@ -526,7 +528,8 @@ def _roles(c: Clause) -> None:
         nxt = ws[k + 1] if k + 1 < len(ws) else None
         postp = nxt.text.lower() if nxt is not None and nxt.pos == "POSTP" else ""
         place = w.ru_head in PLACE_RU or (w.a is not None and w.a.lemma is None and w.text[:1].isupper())
-        time = w.ru_head in TIME_RU
+        time = w.ru_head in TIME_RU or bool(w.a and w.a.root_gloss and
+                                            set(re.findall(r"[а-яё]+", w.a.root_gloss.lower())[:6]) & TIME_RU)
         if postp:
             r = POSTP.get(postp) or "ал"
             if postp in ("сонъ", "эвель", "берли", "бери", "сонъра") and w.case in ("ABL", "DAT", None):
@@ -672,6 +675,28 @@ def _fix_clause_end(words: list[Word]) -> None:
                 break
 
 
+def _fix_shared_subject(clauses: list[Clause]) -> None:
+    """«Бабам китапны окъуп битирген сонъ, бизге икяе айтты»: у главной части подлежащее общее с придаточным
+    (бабам), а голое имя прямо перед переходным глаголом — вастасыз шекилленмеген тамамлайыджы (не?), а не
+    муптеда (пример для педагога, 26.11). Только когда в придаточном подлежащее есть, а глагол 3-го лица."""
+    for k, c in enumerate(clauses):
+        if k == 0 or c.subject is None or not c.predicate:
+            continue
+        prev = clauses[k - 1]
+        subj = next((w for w in c.words if w.i == c.subject), None)
+        verb = next((w for w in c.words if w.i == c.predicate[-1]), None)
+        if (prev.subject is None or subj is None or verb is None or verb.pos != "VERB"
+                or verb.person not in ("3", None) or subj.i + 1 != c.predicate[0] or subj.case
+                or subj.pos != "NOUN" or (subj.a and len(subj.a.segments) > 1)):
+            continue
+        ps = _ru().parse(verb.ru_head or "")
+        if not ps or "tran" not in ps[0].tag:
+            continue
+        subj.role, subj.detail = "тамамлайыджы", "вастасыз, шекилленмеген (не?)"
+        c.subject = None
+        c.notes.append("муптеда общий с предыдущей частью")
+
+
 def _fix_predicative(c: Clause) -> None:
     """«Мен оджам»: при личном местоимении и без глагола слово с принадлежностью того же лица в конце — сказуемое
     (краткая сказуемость: оджа-м «я — учитель»), а не «мой учитель»."""
@@ -758,6 +783,7 @@ def parse(text: str) -> Parse:
         _sub_type(c, clauses[k + 1] if k + 1 < len(clauses) else None)
     for c in clauses:
         _roles(c)
+    _fix_shared_subject(clauses)
     p = Parse(text, words, clauses)
     _describe(p)
     return p

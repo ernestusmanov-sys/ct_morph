@@ -21,3 +21,14 @@ def test_no_false_splits():
 def test_ordinals():
     for w, m in (("бешинджи", "беш+инджи"), ("экинджи", "эки+нджи"), ("онунджы", "он+унджы")):
         assert composition(w).morphs == m
+
+
+def test_teacher_sheet_syntax():
+    # 26.11: ошибки, найденные при подготовке листа для педагога
+    from ct_morph.syntax import parse
+    p = parse("Мен дюнь мектептен кеч къайттым.")
+    assert "вакъыт" in p.words[1].detail
+    p = parse("Бабам китапны окъуп битирген сонъ, бизге икяе айтты.")
+    assert next(w for w in p.words if w.text == "икяе").role == "тамамлайыджы"
+    p = parse("Балалар, тез келинъиз!")
+    assert p.purpose.startswith("эмир") and p.words[1].role == "ал"
