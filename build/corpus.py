@@ -131,13 +131,14 @@ def main(parsed: Path, blocks: Path, out: Path):
     sentences.close()
     # «Йылдыз» в несколько раз больше остального корпуса и газетный: с полным весом он перетягивает частоты
     # (2026-11-11: «башы» стало чаще отдельной леммой, проверка соседних слов упала 21 → 19 из 23). Вес 0,3.
+    raw = sum(counts.values()) + sum(counts_noisy.values())   # без веса: сколько слов реально в корпусе
     for w, c in counts_noisy.items():
         counts[w] += max(1, round(c * NOISY_WEIGHT))
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         for w, c in counts.most_common():
             f.write(f"{w}\t{c}\n")
-    print(f"строк всего {len(lines)}, крымскотатарских {kept}; слов {sum(counts.values())}, разных {len(counts)}")
+    print(f"строк всего {len(lines)}, крымскотатарских {kept}; слов {raw} (с весом шумных 0,3: {sum(counts.values())}), разных {len(counts)}")
 
 
 if __name__ == "__main__":
