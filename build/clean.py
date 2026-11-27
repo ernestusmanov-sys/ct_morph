@@ -38,6 +38,40 @@ def repair(line: str) -> str:
     return re.sub(r"(?<=[а-яёА-ЯЁ])[À-ÿ]|[À-ÿ](?=[а-яёА-ЯЁ])", _fix_moj, line)
 
 
+# разметка и служебные знаки, которые убираются из строки (27.11, второй проход): **жирный**, # заголовок,
+# мягкий перенос, знак ударения, сноски Библии (†), нумерация аятов «| |197.||», эмодзи
+MD = re.compile(r"\*(?:\s*\*)+|__+|^\s*#+\s*|^\s*[•*]\s+")
+QURAN_NUM = re.compile(r"\|?\s*\|\s*\d+\.\s*\|\|")
+EMOJI = re.compile("[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F\u200B-\u200D]")
+# чужие алфавиты и формулы: казахские/татарские буквы, арабское письмо, греческие буквы, TeX, нулевой байт
+ALIEN = re.compile(r"[өүұіӨҮҰІ\u0600-\u06FF\u0370-\u03FF\x00$\\{}]")
+OK_CH = re.compile(r"[а-яёА-ЯЁa-zA-ZÇçĞğİıÑñÖöŞşÜüÂâ0-9\s.,;:!?«»\"'()\-–—…/%№„“”’‘]")
+
+
+TATAR_KEYS = str.maketrans({"ң": "нъ", "Ң": "Нъ", "ғ": "гъ", "Ғ": "Гъ", "қ": "къ", "Қ": "Къ", "һ": "х", "Һ": "Х",
+                            "ә": "э", "Ә": "Э"})
+
+
+def tidy(line: str) -> str:
+    """Убрать разметку и служебные знаки (не меняя слов)."""
+    line = line.replace("\xad", "").replace("\u0301", "").replace("\u2020", "")   # перенос, ударение, †
+    # буквы татарской/казахской раскладки в крымскотатарском тексте: оларның, къышлағында, Аллаһ, әмир (27.11);
+    # строки с ө ү ұ і (настоящий казахский/татарский) отсеивает junk()
+    line = line.translate(TATAR_KEYS).replace("нъь", "нъ")   # Пейгъамберниңь
+    line = QURAN_NUM.sub(" ", line)
+    line = EMOJI.sub("", line)
+    line = MD.sub("", line)
+    return re.sub(r"\s{2,}", " ", line).strip()
+
+
+def junk(line: str) -> bool:
+    """Мусор распознавания/вёрстки: чужие алфавиты или ≥ 3 % (и не меньше 2) посторонних знаков (| = + ~ < > ■ …)."""
+    if ALIEN.search(line):
+        return True
+    bad = len(line) - len(OK_CH.findall(line))
+    return bad >= max(2, 0.03 * len(line))
+
+
 class Cleaner:
     def __init__(self, russian=None):
         """russian(w) → True, если слово русское и не крымскотатарское (pymorphy + ct_morph; задаёт вызывающий)."""
@@ -46,7 +80,12 @@ class Cleaner:
         self.russian = russian
 
     def __call__(self, line: str) -> str | None:
-        line = repair(line)
+        line = tidy(repair(line))
+        if not line:
+            return None
+        if junk(line):
+            self.stat["мусор знаков / чужой алфавит"] += 1
+            return None
         if "�" in line:
             self.stat["кодировка (�)"] += 1
             return None
