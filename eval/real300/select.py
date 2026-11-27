@@ -96,12 +96,20 @@ def main():
     for line in open("D:/Claude/kt_core/sources/akmollaev/exercises.jsonl", encoding="utf-8"):
         e = _json.loads(line)
         for x in e.get("examples", []):
-            txt = re.sub(r"([а-яёъь])- ([а-яёъь])", r"", x.get("text", ""))   # переносы скана: ер- леринен
+            txt = re.sub(r"([а-яёъь])- ([а-яёъь])", r"\1\2", x.get("text", ""))   # переносы скана: ер- леринен
+            # заглавная Ъ/Ь внутри слова — ошибка распознавания (адамларнынЪ), «Ве» посреди предложения (27.11)
+            txt = re.sub(r"(?<=[а-яё])([ЪЬ])", lambda m: m.group(1).lower(), txt)
+            txt = re.sub(r"(?<=[а-яё,] )Ве(?= [а-яё])", "ве", txt)
             for s in re.split(r"(?<=[.!?…])\s+(?=[«—А-ЯЁ])", txt):
                 s = s.strip()
+                # учебные пометки перед примером: «Меселя: …», «Мисаллер: …» (27.11)
+                s = re.sub(r"^(Меселя|Мисаллер|Мисаллар|Мисаль|Ольчештиринъ|Нумюне|Орьнек)\s*:\s*", "", s)
+                if ":" in s or re.search(r"\s[а-яё]{1,2}[.!?]$", s):
+                    continue                   # перечень/задание внутри или обрыв в конце («тилегим къ.»)
                 META = re.search(r"сёз|джумле|аффикс|мисаль|иляве|хабер|муптеда|азалар|бирикме|багълайыджы|замир|"
                                  r"сыфат|исим|фиил|таблица", s, re.I) or re.search(r"[А-ЯЁЪ]{4,}", s) or                     re.search(r"(ынъыз|инъиз|унъуз|юнъюз|ынъ|инъ|унъ|юнъ)[.:!]?$", s)   # задания, пояснения, заголовки
-                if good(s) and not IDEO.search(s) and not META:
+                strict = all(known(w) or (w[:1].isupper() and w[1:].islower()) for w in WORD.findall(s)) and                     not re.search(r"[а-яё][А-ЯЁ]|[А-ЯЁ]{2,}[а-яё]", s)   # эталон: все слова узнаны, без мусора распознавания
+                if good(s) and strict and not IDEO.search(s) and not META:
                     ex.append((f"akmollaev_{e.get('page', '')}", s))
     rnd.shuffle(ex)
     seen_src, gold = {}, []
