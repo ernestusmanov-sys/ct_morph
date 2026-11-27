@@ -673541,7 +673541,7 @@
 },
 {
 "lemma": "ает",
-"root": "ает",
+"root": "айет",
 "cat": "N",
 "freq": 0,
 "back": false,
@@ -673647,6 +673647,331 @@
 "gloss": "Ханджами (Ханская мечеть — Короглу 2024)",
 "src": [
 "article-koroglu-2024"
+]
+},
+{
+"lemma": "акъьяр",
+"root": "акъьйар",
+"cat": "N",
+"freq": 2937,
+"back": true,
+"alt": null,
+"gloss": "Акъьяр — Севастополь (топоним)",
+"src": [
+"places",
+"manual-27-11"
+]
+},
+{
+"lemma": "украйина",
+"root": "украйина",
+"cat": "N",
+"freq": 2956,
+"back": true,
+"alt": null,
+"gloss": "Украина (топоним; написание СМИ, в словаре — Украина)",
+"src": [
+"places",
+"manual-27-11"
+]
+},
+{
+"lemma": "украйына",
+"root": "украйына",
+"cat": "N",
+"freq": 808,
+"back": true,
+"alt": null,
+"gloss": "Украина (топоним; написание СМИ, в словаре — Украина)",
+"src": [
+"places",
+"manual-27-11"
+]
+},
+{
+"lemma": "кремл",
+"root": "кремл",
+"cat": "N",
+"freq": 1014,
+"back": false,
+"alt": null,
+"gloss": "Кремль (топоним)",
+"src": [
+"places",
+"manual-27-11"
+]
+},
+{
+"lemma": "кйив",
+"root": "кйив",
+"cat": "N",
+"freq": 579,
+"back": false,
+"alt": null,
+"gloss": "Киев (топоним; написание СМИ)",
+"src": [
+"places",
+"manual-27-11"
+]
+},
+{
+"lemma": "кыйив",
+"root": "кыйив",
+"cat": "N",
+"freq": 251,
+"back": false,
+"alt": null,
+"gloss": "Киев (топоним; написание СМИ)",
+"src": [
+"places",
+"manual-27-11"
+]
+},
+{
+"lemma": "башкъыртистан",
+"root": "башкъыртистан",
+"cat": "N",
+"freq": 526,
+"back": true,
+"alt": null,
+"gloss": "Башкортостан (топоним)",
+"src": [
+"places",
+"manual-27-11"
+]
+},
+{
+"lemma": "челебиджихан",
+"root": "челебиджихан",
+"cat": "N",
+"freq": 1009,
+"back": true,
+"alt": null,
+"gloss": "Челебиджихан — Номан Челебиджихан (имя)",
+"src": [
+"manual",
+"manual-27-11"
+]
+},
+{
+"lemma": "акъчокъракълы",
+"root": "акъчокъракълы",
+"cat": "N",
+"freq": 274,
+"back": true,
+"alt": null,
+"gloss": "Акъчокъракълы — Осман Акъчокъракълы (фамилия)",
+"src": [
+"manual",
+"manual-27-11"
+]
+},
+{
+"lemma": "чийгоз",
+"root": "чийгоз",
+"cat": "N",
+"freq": 393,
+"back": true,
+"alt": null,
+"gloss": "Чийгоз — Ахтем Чийгоз (фамилия)",
+"src": [
+"manual",
+"manual-27-11"
+]
+},
+{
+"lemma": "володымыр",
+"root": "володымыр",
+"cat": "N",
+"freq": 623,
+"back": true,
+"alt": null,
+"gloss": "Володымыр — Владимир (имя, укр. написание)",
+"src": [
+"manual",
+"manual-27-11"
+]
+},
+{
+"lemma": "зеленскый",
+"root": "зеленскый",
+"cat": "N",
+"freq": 574,
+"back": true,
+"alt": null,
+"gloss": "Зеленскый — Зеленский (фамилия)",
+"src": [
+"manual",
+"manual-27-11"
+]
+},
+{
+"lemma": "кулеба",
+"root": "кулеба",
+"cat": "N",
+"freq": 250,
+"back": true,
+"alt": null,
+"gloss": "Кулеба (фамилия)",
+"src": [
+"manual",
+"manual-27-11"
+]
+},
+{
+"lemma": "ирына",
+"root": "ирына",
+"cat": "N",
+"freq": 327,
+"back": true,
+"alt": null,
+"gloss": "Ирына — Ирина (женское имя, укр. написание)",
+"src": [
+"manual",
+"manual-27-11"
+]
+},
+{
+"lemma": "джевдет",
+"root": "джевдет",
+"cat": "N",
+"freq": 296,
+"back": false,
+"alt": null,
+"gloss": "мужское имя",
+"src": [
+"manual",
+"manual-27-11"
+]
+},
+{
+"lemma": "давут",
+"root": "давут",
+"cat": "N",
+"freq": 286,
+"back": true,
+"alt": null,
+"gloss": "мужское имя",
+"src": [
+"manual",
+"manual-27-11"
+]
+},
+{
+"lemma": "нияр",
+"root": "нийар",
+"cat": "N",
+"freq": 625,
+"back": true,
+"alt": null,
+"gloss": "женское имя",
+"src": [
+"manual",
+"manual-27-11"
+]
+},
+{
+"lemma": "ехуда",
+"root": "ехуда",
+"cat": "N",
+"freq": 249,
+"back": true,
+"alt": null,
+"gloss": "Ехуда — Иуда (имя, Библия)",
+"src": [
+"manual",
+"manual-27-11"
+]
+},
+{
+"lemma": "ишбирлик",
+"root": "ишбирлик",
+"cat": "N",
+"freq": 568,
+"back": false,
+"alt": null,
+"gloss": "сотрудничество",
+"src": [
+"manual",
+"manual-27-11"
+]
+},
+{
+"lemma": "такъикъат",
+"root": "такъикъат",
+"cat": "N",
+"freq": 478,
+"back": true,
+"alt": null,
+"gloss": "следствие, расследование",
+"src": [
+"manual",
+"manual-27-11"
+]
+},
+{
+"lemma": "юрмек",
+"root": "йур",
+"cat": "V",
+"freq": 226,
+"back": false,
+"alt": null,
+"gloss": "ходить (написание без ь; в словаре КРУ 2017 — юрьмек)",
+"src": [
+"variant",
+"manual-27-11"
+]
+},
+{
+"lemma": "тешкил",
+"root": "тешкил",
+"cat": "N",
+"freq": 202,
+"back": false,
+"alt": null,
+"gloss": "образование, организация (написание без ь; в словаре КРУ 2017 — тешкиль)",
+"src": [
+"variant",
+"manual-27-11"
+]
+},
+{
+"lemma": "лакин",
+"root": "лакин",
+"cat": "N",
+"freq": 97,
+"back": true,
+"alt": null,
+"gloss": "но (вариант; в словаре КРУ 2017 — лякин)",
+"src": [
+"variant",
+"manual-27-11"
+]
+},
+{
+"lemma": "аджаип",
+"root": "аджаип",
+"cat": "N",
+"freq": 165,
+"back": false,
+"alt": null,
+"gloss": "удивительный (вариант; в словаре КРУ 2017 — аджайип)",
+"src": [
+"variant",
+"manual-27-11"
+]
+},
+{
+"lemma": "мусулман",
+"root": "мусулман",
+"cat": "N",
+"freq": 196,
+"back": true,
+"alt": null,
+"gloss": "мусульманин (без ь; в словаре КРУ 2017 — мусульман)",
+"src": [
+"variant",
+"manual-27-11"
 ]
 }
 ]

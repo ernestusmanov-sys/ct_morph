@@ -384,8 +384,12 @@ class Analyzer:
         # тот же корень и та же цепочка у статьи с другим рядом (уймек / уймакъ — корень «уй»): разбор с нарушением
         # гармонии уступает разбору без него — словарная частота у них общая и не различает ряд. 27.11
         clean = {(a.root, a.cat, a.morphs) for a in results if not any(n.startswith("гармония") for n in a.notes)}
+        # слово целиком есть в словаре (имя Али, Сабри — 1980 и 405 в корпусе) — разбор с нарушением гармонии
+        # (ал+и, сабыр+и) ему уступает. 27.11
+        whole = any(len(a.segments) == 1 and not a.notes and a.lemma for a in results)
         for a in results:
-            if any(n.startswith("гармония") for n in a.notes) and (a.root, a.cat, a.morphs) in clean:
+            if any(n.startswith("гармония") for n in a.notes) and (
+                    (a.root, a.cat, a.morphs) in clean or whole):
                 a.score -= 6.0
         results.sort(key=lambda a: -a.score)
         seen, uniq = set(), []
@@ -475,7 +479,7 @@ class Analyzer:
                 yot_front = prev_back is False and a.back and left.endswith("й") and t[:1] in "уо"
                 # русские на -ь (январь, апрель): ряд аффикса колеблется — январьнинъ 331 / январьнынъ 5,
                 # январьда 28 / январьде 14 (корпус 27.11) — оба ряда без штрафа
-                soft = depth == 0 and (left.endswith("ь") or left.endswith("ью"))   # интервьюсы 93
+                soft = depth == 0 and (left.endswith("ь") or left.endswith("ью") or left in HARMONY_BOTH)   # интервьюсы 93
                 if prev_back is not None and a.back != prev_back and not yot_front and not soft and not (a.morph.id.startswith("abil") and t == "ал"):
                     # -ал- без гармонии: эталмай 79, этэлме- 0 (корпус 27.11; статья ПА 2023 о модальности)
                     pen += PENALTY["harmony"]
@@ -762,6 +766,10 @@ def default() -> Analyzer:
 def analyze(word: str, top: int = 5) -> list[Analysis]:
     return default().analyze(word, top)
 
+
+# корни, у которых в корпусе массово живут оба ряда аффиксов: саат — сааттен 211 / сааттан 132, саатте 129 /
+# саатта 144; КРУ 2017: «онъынъ ~ы (диал. ~и)» — мягкие формы диалектные, пометка — data/norm_variants.tsv. 27.11
+HARMONY_BOTH = {"саат"}
 
 BAD_NOTE = ("корень не найден", "гармония", "звонкость", "без выпадения", "разделительный аффикс только")
 

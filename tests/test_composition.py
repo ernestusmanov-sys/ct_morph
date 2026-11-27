@@ -61,3 +61,14 @@ def test_abil_al_and_back_verb_27_11():
     for w, lemma in [("эталмады", "этмек"), ("бералмады", "бермек"), ("уймагъан", "уймакъ")]:
         a = an.analyze(w, 1)[0]
         assert a.lemma == lemma and is_known(a), (w, a.lemma, a.notes)
+
+
+def test_oov_batch_27_11():
+    """Имена целиком против разбора с нарушением гармонии; топонимы; -ыб; саат обоих рядов; эмри (КРУ 2017)."""
+    from ct_morph.analyzer import default, is_known
+    an = default()
+    for w, lemma in [("али", "али"), ("сабри", "сабри"), ("акъьярда", "акъьяр"), ("кремлнинъ", "кремл"),
+                     ("алыб", "алмакъ"), ("деб", "демек"), ("сааттен", "саат"), ("эмринен", "эмир"),
+                     ("ниярнынъ", "нияр"), ("такъикъатнынъ", "такъикъат")]:
+        a = an.analyze(w, 1)[0]
+        assert a.lemma == lemma and is_known(a), (w, a.lemma, a.notes)
