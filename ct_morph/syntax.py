@@ -57,7 +57,7 @@ CLAUSE_START = {"санки": ("ошатув", "санки (главное пе�
                 "чюнки": ("себеп", "союз чюнки")}
 PARTICLES = {"да", "де", "биле", "тек", "ялынъыз", "даа", "иле", "энди", "мы", "ми", "ла", "дегиль", "къана", "тап"}   # тап — частица «аж» (КРУ 2017: къуванчындан тап секирди)
 # «обязательно» (словарь: мытлакъ; корпус мытлакъа 1386), не имя; шай — «так» (словарь при ойле: диал. шай), 27.11
-FIXED_ADV = {"мытлакъкъа", "мытлакъа", "мытлакъ", "шай"}
+FIXED_ADV = {"мытлакъкъа", "мытлакъа", "мытлакъ", "шай", "олдукъча"}   # олдукъча — «довольно, весьма» (КРУ 2017)
 INTRO_COMMA = {"иште"}                  # вводное только между запятыми (иште — и «вот», и «на работе»)
 # модальные слова двух значений — вводные только в обособлении (догъру — и «верно», и «верный», и «к, в сторону»;
 # керчек — «правда» и «настоящий»; итимал — «вероятно» и «вероятность»): Саттарова 2016, Гаркавец 1989. 27.11
@@ -270,8 +270,8 @@ def _modifier(w: Word, nxt: Word | None) -> bool:
     """Слово — определение к следующему (стоит перед определяемым, без падежа, или в родительном)."""
     if nxt is None or w.comma or not _nominal(nxt) or nxt.pos == "PRON" and nxt.lemma in PERSONAL:
         return False
-    if w.text.lower() in DEMONSTR and (nxt.text.lower() in DEMONSTR or nxt.pos == "PRON") and \
-            not (w.text.lower() == "бир" and nxt.text.lower() in ("къач", "нече")):
+    if w.text.lower() in DEMONSTR and (nxt.text.lower() in DEMONSTR or nxt.pos == "PRON" and nxt.lemma not in ("шей", "нерсе")) and \
+            not ((w.text.lower(), nxt.text.lower()) in (("бир", "къач"), ("бир", "нече"), ("эр", "бир"), ("эр", "кес"))):
         return False                    # «о бу суальге», «о озюни»: о — «он», не «тот» (27.11)
     # голое имя перед прилагательным не определяет его: «бу джесюр къадын кучюк огълуны алып» — къадын подлежащее
     # (имя-материал перед прилагательным — алтын, демир — редкость; разбор 300 предложений, 27.11)
@@ -334,8 +334,13 @@ def _predicate_of(ws: list[Word]) -> list[int]:
                 continue                # голая основа внутри (повелительное «режь» и т. п.) — скорее омоним
             nxt = core[k + 1] if k + 1 < len(core) else None
             return [w.i] + ([nxt.i] if nxt and nxt.form == "aux" else [])
-    for w in reversed(core):
+    for k, w in reversed(list(enumerate(core))):
         if w.person or w.lemma in PRED_WORDS:
+            pv = core[k - 1] if k else None
+            if w.text.lower() == "дегиль" and pv is not None and pv.case is None and not pv.comma and \
+                    pv.pos in ("ADJ", "NOUN") and k == len(core) - 1 and \
+                    any(x.case is None and _nominal(x) for x in core[:k - 1]):
+                return [pv.i, w.i]     # зияретлери ресмий дегиль — именное сказуемое с отрицанием (27.11)
             return [w.i]
     dash = next((k for k, w in enumerate(core) if w.dash), None)
     if dash is not None and dash + 1 < len(core):
@@ -975,6 +980,12 @@ def _fix_imperative(c: Clause, exclam: bool) -> None:
 
 def _fix_words(words: list[Word]) -> None:
     """Служебные сочетания и частые ошибки выбора разбора (27.11, разбор 20 предложений из книг и статей)."""
+    # «Зеври Куртбединов: Даа бала …», «Данилов: …» — подпись говорящего в интервью/новости, не член предложения
+    k_colon = next((k for k, w in enumerate(words[:3]) if getattr(w, "colon", False)), None)
+    if k_colon is not None and k_colon + 1 < len(words) and words[k_colon + 1].text[:1].isupper() and \
+            all(w.text[:1].isupper() and w.pos == "NOUN" and w.case is None for w in words[:k_colon + 1]):
+        for w in words[:k_colon + 1]:
+            w.pos, w.speaker = "INTRO", True      # type: ignore[attr-defined]
     for k, w in enumerate(words):
         low = w.text.lower()
         prev = words[k - 1] if k else None
@@ -993,6 +1004,8 @@ def _fix_words(words: list[Word]) -> None:
             w.pos, w.case = "PRCL", None          # ич те — «вовсе»
             if nx.text.lower() != "бир":
                 nx.pos = "PRCL"
+        elif low in ("ярым", "чейрек") and nx is not None and _nominal(nx) and not w.comma and w.case is None:
+            w.pos = "NUM"                         # ярым йылда, чейрек асыр — «пол-, четверть» (27.11)
         elif low == "бир" and nx is not None and nx.text.lower() in ("къач", "нече"):
             w.pos = nx.pos = "NUM"                # бир къач боручыкъ — «несколько» (27.11)
             w.case = nx.case = None
