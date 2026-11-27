@@ -99,7 +99,9 @@ def main():
             txt = re.sub(r"([а-яёъь])- ([а-яёъь])", r"", x.get("text", ""))   # переносы скана: ер- леринен
             for s in re.split(r"(?<=[.!?…])\s+(?=[«—А-ЯЁ])", txt):
                 s = s.strip()
-                if good(s) and not IDEO.search(s):
+                META = re.search(r"сёз|джумле|аффикс|мисаль|иляве|хабер|муптеда|азалар|бирикме|багълайыджы|замир|"
+                                 r"сыфат|исим|фиил|таблица", s, re.I) or re.search(r"[А-ЯЁЪ]{4,}", s) or                     re.search(r"(ынъыз|инъиз|унъуз|юнъюз|ынъ|инъ|унъ|юнъ)[.:!]?$", s)   # задания, пояснения, заголовки
+                if good(s) and not IDEO.search(s) and not META:
                     ex.append((f"akmollaev_{e.get('page', '')}", s))
     rnd.shuffle(ex)
     seen_src, gold = {}, []
