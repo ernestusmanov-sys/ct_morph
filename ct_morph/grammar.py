@@ -118,6 +118,8 @@ MORPHS: list[Morph] = [
     M("pred.2sg", "COP.2SG", "ты (есть)", "sIнъ", N_ANY, "NPRED"),
     M("pred.1pl", "COP.1PL", "мы (есть)", "mIz", N_ANY, "NPRED"),
     M("pred.2pl", "COP.2PL", "вы (есть)", "sIнъIz", N_ANY, "NPRED"),
+    # краткое 2 л. мн. -сыз/-сиз (разг.; в корпусе кельгенсиз 8 : кельгенсинъиз 7, ср. prs.2pl.short), 27.11
+    M("pred.2pl.short", "COP.2PL", "вы (есть) (разг. -сыз)", "sIz", N_ANY, "NPRED", 0.3),
     M("pred.3", "COP.3", "есть (-дыр)", "DIр", N_ANY, "NPRED", 0.7),
     # после гласной — стяжение с «эди»: кунеши эди → кунешийди, бала эди → балайды
     M("cop.pst", "COP.PST", "был (-ды)", "DI V:йдI", N_ANY, "VPAST", 0.6),

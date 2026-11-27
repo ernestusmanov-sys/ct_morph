@@ -43,6 +43,10 @@ POSTP = {"ичюн": "макъсад алы / себеп", "иле": "тамам
 # догъру — и «верный», и вводное «верно»), 27.11
 POSTP_DAT = {"догъру": "ер алы (къайда? — истикъамет)", "таба": "ер алы (къайда? — истикъамет)",
              "бинаэн": "себеп алы (не эсасында?)", "коре": "тамамлайыджы (неге коре?)"}
+# прилагательные-сказуемые при управляемом обороте (-гъанында эмин «уверен, что»; -мекке азыр «готов»), 27.11
+PRED_ADJ = {"эмин", "разы", "мемнун", "азыр", "шубели", "мейиль", "къадир"}
+# послелоги при исходном (Акъмоллаев § послелоги; словарь: гъайры «кроме», ташкъары «вне, кроме»), 27.11
+POSTP_ABL = {"гъайры", "ташкъары", "башкъа"}
 SPEECH_LEMMAS = {"айтмакъ", "бильдирмек", "къайд этмек", "язмакъ", "сёйлемек", "демек", "хабер бермек", "анълатмакъ",
                  "эсапламакъ", "ишандырмакъ", "косьтермек"}
 SUB_AFTER = {"сайын": ("вакъыт", "причастие + сайын"), "заман": ("вакъыт", "причастие + заман"),
@@ -266,7 +270,8 @@ def _modifier(w: Word, nxt: Word | None) -> bool:
     """Слово — определение к следующему (стоит перед определяемым, без падежа, или в родительном)."""
     if nxt is None or w.comma or not _nominal(nxt) or nxt.pos == "PRON" and nxt.lemma in PERSONAL:
         return False
-    if w.text.lower() in DEMONSTR and (nxt.text.lower() in DEMONSTR or nxt.pos == "PRON"):
+    if w.text.lower() in DEMONSTR and (nxt.text.lower() in DEMONSTR or nxt.pos == "PRON") and \
+            not (w.text.lower() == "бир" and nxt.text.lower() in ("къач", "нече")):
         return False                    # «о бу суальге», «о озюни»: о — «он», не «тот» (27.11)
     # голое имя перед прилагательным не определяет его: «бу джесюр къадын кучюк огълуны алып» — къадын подлежащее
     # (имя-материал перед прилагательным — алтын, демир — редкость; разбор 300 предложений, 27.11)
@@ -282,16 +287,19 @@ def _modifier(w: Word, nxt: Word | None) -> bool:
         return True
     if w.pos == "ADV" and w.a is not None and (w.a.root_gloss or "").startswith("по ") and nxt.pos == "NOUN":
         return True                     # бирер саифе — разделительное числительное
-    if w.pos == "NOUN" and nxt.pos == "NOUN" and not w.glosses and _adj_sense(w.a):
+    nxt_n = nxt.pos == "NOUN" or (nxt.pos == "VERB" and nxt.form == "vn")   # керчек ынтылувлары (27.11)
+    if w.pos == "NOUN" and nxt_n and not w.glosses and _adj_sense(w.a):
         return True                     # сыджакъ мемлекетлер: «жара; жаркий» — второе значение прилагательное
     if w.text.lower() in DEMONSTR and not w.glosses:
         return True
     if w.pos == "VERB" and w.form == "ptcp" and not w.glosses[-1:] == ["VN"]:
         return True
-    if w.pos == "NOUN" and nxt.pos == "NOUN" and any(g.startswith("POSS.3") for g in nxt.glosses):
+    if w.pos == "NOUN" and nxt_n and any(g.startswith("POSS.3") for g in nxt.glosses):
         return True                     # таш копюр-ю, мектеп оджа-сы: изафет без родительного
     if w.pos == "NOUN" and any(g in ("ADJ.HAVING", "ADJ.WITHOUT", "ADJ.REL", "KI") for g in w.glosses):
         return True
+    if w.pos == "NOUN" and nxt_n and not w.glosses and (w.lemma or "").endswith(("сыз", "сиз", "суз", "сюз")):
+        return True                     # маниасыз пара — словарное прилагательное на -сыз (27.11)
     return False
 
 
@@ -334,6 +342,10 @@ def _predicate_of(ws: list[Word]) -> list[int]:
         return [core[-1].i]            # Данияр — кедерли: именное сказуемое после тире
     if len(core) > 1 and (core[-1].text.lower() in SUB_AFTER or core[-1].pos == "POSTP") and             core[-2].form in ("ptcp", "inf", "vn"):
         return [core[-2].i]
+    if len(core) > 1 and core[-1].pos == "ADJ" and core[-1].case is None and \
+            ("PL" in core[-1].glosses or core[-1].lemma in PRED_ADJ) and \
+            any(w.pos == "VERB" and w.form in ("ptcp", "vn") and w.case for w in core[:-1]):
+        return [core[-1].i]            # … пекитеджегинде эминлер — «уверены, что …»: сказуемое-прилагательное (27.11)
     for w in reversed(core):           # таби: причастие с падежом (кельгенде, кельгени ичюн)
         if w.pos == "VERB" and w.form in ("ptcp", "inf") and w.case:
             return [w.i]
@@ -837,8 +849,26 @@ def _roles(c: Clause) -> None:
             sc += 2                         # есть родительный-определение: къараманларымызнынъ джесюрликлери
         if pred is not None and w.i + 1 == pred.i and not w.glosses and pred.pos == "VERB":
             sc -= 2                         # голое имя прямо перед глаголом — скорее дополнение (китап окъуйым)
-        if w.pos == "NUM" or w.text.lower() in DEMONSTR:
-            sc -= 3
+        nw = by_i.get(w.i + 1)
+        if w.pos == "NUM" or (w.text.lower() in DEMONSTR and not (w.text.lower() == "о" and
+                                                                   (w.comma or nw is None or not _nominal(nw) or
+                                                                    nw.pos == "PRON"))):
+            sc -= 3                         # «О, … къайд этти», «О манъа: …» — «он», не «тот» (27.11)
+        def _n(x: Word) -> bool:
+            return x.pos == "NOUN" or (x.pos == "VERB" and x.form == "vn")
+        if _n(w) and w.glosses in ([], ["PL"], ["VN"], ["VN", "PL"]) and not w.comma and nw is not None and \
+                (_n(nw) or "POSS.3" in nw.glosses):
+            j = w.i + 1
+            while j in by_i and by_i[j].pos == "NOUN" and not by_i[j].glosses and not by_i[j].comma:
+                j += 1
+            if j in by_i and any(g.startswith("POSS.3") for g in by_i[j].glosses) and \
+                    set(by_i[j].glosses) & {"LOC", "ABL", "DAT", "INS"}:   # вакътында — и наречие
+                sc -= 3                     # изафет: Акъмесджит такъикъат тевкъивкъанесинде — определение (27.11)
+        if nw is not None and nw.pos == "VERB" and nw.form in ("ptcp", "vn") and nw.case and \
+                any(g.startswith("POSS") for g in nw.glosses):
+            sc -= 3                         # чочкъа эти къошулгъаныны — подлежащее придаточного оборота (27.11)
+        if w.i == 0 and w.comma and w.pos == "NOUN" and w.text[:1].isupper() and not w.glosses:
+            sc += 2                         # «Рустем, … бильдирди» — обособленное подлежащее в начале (27.11)
         return sc - 0.01 * w.i              # при равенстве — ближе к началу
     # подлежащее: именительный, согласованный со сказуемым по лицу; ближе к началу
     # лицо — у последнего слова сказуемого, если оно его несёт: «окъуй эдим», «бильмей эдим» (лицо у эди), 27.11
@@ -963,6 +993,14 @@ def _fix_words(words: list[Word]) -> None:
             w.pos, w.case = "PRCL", None          # ич те — «вовсе»
             if nx.text.lower() != "бир":
                 nx.pos = "PRCL"
+        elif low == "бир" and nx is not None and nx.text.lower() in ("къач", "нече"):
+            w.pos = nx.pos = "NUM"                # бир къач боручыкъ — «несколько» (27.11)
+            w.case = nx.case = None
+        elif low in POSTP_ABL and prev is not None and (prev.case == "ABL" or "ABL" in prev.glosses) and not prev.comma:
+            w.pos, w.form, w.case, w.person = "POSTP", "", None, None   # бундан гъайры — «кроме того» (27.11)
+        elif low == "биле" and prev is not None and prev.pos == "VERB" and prev.glosses == ["PRS"] and \
+                not prev.comma:
+            prev.form, prev.person = "cvb", None  # кече биле — «может пройти» (-а бил-), не «даже» (27.11)
         elif low == "биле" and prev is not None and not (prev.pos == "VERB" and prev.form in ("cvb", "")) and \
                 not (prev.a is not None and prev.a.segments and prev.a.segments[-1].gloss.startswith("CVB")):
             w.pos, w.form, w.case, w.person = "PRCL", "", None, None   # тиль биле — «даже», не «знает»
@@ -1197,7 +1235,11 @@ def _shift(p: "Parse", off: int, speech: bool) -> None:
 
 def parse(text: str) -> Parse:
     """Одно предложение (если в тексте несколько — разбирается первое; для текста — parse_text)."""
-    sents = split_sentences(re.sub(r"\s+", " ", text.strip()))
+    text = re.sub(r"\s+", " ", text.strip())
+    # «Сув кодекси»не, "…косьтергичи"нинъ — аффикс после кавычки принадлежит слову перед ней (27.11)
+    text = re.sub(r"([а-яёъь])[»\"”’]([а-яёъь]{1,6})(?![а-яёъь])", r"\1\2»", text)
+    text = text.replace("‘", "«").replace("’", "»").replace("“", "«").replace("”", "»")   # О манъа: ‘…’ — деди
+    sents = split_sentences(text)
     text = sents[0] if sents else text
     sp = _speech_split(text)
     if sp is not None:

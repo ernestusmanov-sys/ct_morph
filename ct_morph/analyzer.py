@@ -379,6 +379,10 @@ class Analyzer:
             # не смогу» (Арнаутова, Эмирамзаева 2023: аспект невозможности -ама/-еме). 27.11
             if any(x == "impos" and y.startswith("hort") for x, y in zip(ids_, ids_[1:])):
                 a.score -= 4.0
+            # причастие + -сыз «без» не бывает: кельгенсиз, туткъансыз — «вы пришли/сделали» (краткое 2 л. мн.,
+            # в корпусе кельгенсиз 8 : кельгенсинъиз 7), 27.11
+            if any(x.startswith("ptcp") and y == "der.syz" for x, y in zip(ids_, ids_[1:])) or                     (ids_[:1] == ["der.syz"] and a.segments[0].text.endswith(("гъан", "ген", "къан", "кен"))):
+                a.score -= 10.0
             if any(x == "aor" and y == "postp.chun" for x, y in zip(ids_, ids_[1:])):
                 a.score -= 4.0
             if any(s.id in ("distr", "der.ord") for s in a.segments[1:]) and a.lemma not in NUMERALS:
