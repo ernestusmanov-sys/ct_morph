@@ -49,11 +49,15 @@ PARTICLES = {"да", "де", "биле", "тек", "ялынъыз", "даа", "
 FIXED_ADV = {"бая", "мытлакъкъа", "мытлакъа", "мытлакъ"}      # наречия, которые морфология даёт именем (27.11)
 INTRO_COMMA = {"иште"}                  # вводное только между запятыми (иште — и «вот», и «на работе»)
 INTRO_KI = {"языкъ", "афсус", "табий", "эльбет", "хайыр"}     # «Языкъ ки, …» — вводное, не придаточное
-INTRO_PAIRS = {("умумен", "алгъанда"), ("бир", "сёзнен"), ("меним", "фикиримдже"), ("шубесиз", "ки")}
+INTRO_PAIRS = {("умумен", "алгъанда"), ("бир", "сёзнен"), ("меним", "фикиримдже"), ("шубесиз", "ки"),
+               ("тилинен", "айткъанда"), ("сёзнен", "айткъанда"), ("башкъа", "сёзнен"), ("умумий", "алгъанда")}
+COMPOUND_V = {"этмек", "этильмек", "олунмакъ", "эттирмек"}   # иштирак эткен, тасвир этильген, къайд олунмай
 TITLES = {"эфенди", "агъа", "ханым", "бей", "оджа", "къартана", "къартбаба", "апте", "эмдже", "даиси", "акъай"}
 SPEECH_VERB = r"(?:деп|деди|дедилер|дей|дейлер|деген|дегенде|дер|деймен|дейим|сорады|джевап берди)"
 INTRO = {"эбет", "бельки", "белки", "шубесиз", "акъикъатен", "демек", "хуляса", "гъалиба", "мейиль", "яни",
-         "эльбет", "эльбетте", "махсус", "къысмен", "умумен", "биринджиден", "экинджиден", "нийает", "аслында"}
+         "эльбет", "эльбетте", "махсус", "къысмен", "умумен", "биринджиден", "экинджиден", "нийает", "аслында",
+         "бойлеликнен", "бойлеликле", "бойледже", "нетиджеде", "билесинъизми", "билесинъми", "коресинъизми",
+         "меселя", "ниает", "акъикъатта", "умумиетле"}
 PRED_WORDS = {"бар", "ёкъ", "керек", "дегиль", "мумкюн", "лязим", "вар"}
 TIME_RU = {"сегодня", "завтра", "вчера", "сейчас", "теперь", "потом", "рано", "поздно", "всегда", "никогда",
            "утро", "утром", "вечер", "вечером", "ночь", "ночью", "день", "днём", "давно", "скоро", "время", "год",
@@ -327,7 +331,7 @@ def _split(words: list[Word]) -> list[Clause]:
     cur: list[Word] = []
     pending_coord = ""
 
-    def has_pred(ws: list[Word]) -> bool:
+    def has_pred(ws: list[Word]) -> bool:  # noqa: E306
         if ws and ws[-1].form == "ptcp" and not ws[-1].case and not ws[-1].glosses[-1:] != ["PTCP.PST"]                 and ws[-1].comma:
             return True                 # баарь кельген, къырлар ешерген эди: -ген как сказуемое
         return any(w.pos == "VERB" and w.form in ("finite", "cond", "aux") or w.person or
@@ -402,6 +406,8 @@ def _subject_ahead(words: list[Word], start: int) -> bool:
         x = words[k]
         nx = words[k + 1] if k + 1 < len(words) else None
         low = x.text.lower()
+        if getattr(x, "quoted", False):
+            continue                           # «яз чиллеси, къыш чиллеси башланды» киби — цитата
         if x.pos in ("INTRO", "CONJ", "PRCL") or low in DEMONSTR or x.pos in ("ADJ", "NUM", "ADV") or                 x.case == "GEN" or (x.pos == "VERB" and x.form == "ptcp" and not x.case):
             if x.comma and x.pos not in ("INTRO", "CONJ", "PRCL"):
                 return False
@@ -418,9 +424,11 @@ def _subject_ahead(words: list[Word], start: int) -> bool:
             if nx.pos == "VERB" and not nx.case and nx.form in ("finite", "cvb", "cond"):
                 return False                   # мана ташый — дополнение без падежа
             if nx.text.lower() in ("ве", "я", "яхут", "иле"):
-                after = words[k + 2] if k + 2 < len(words) else None
-                if after is not None and after.case:
-                    return False               # чамур ве сазлыкъларгъа — однородные в падеже
+                for after in words[k + 2:k + 5]:   # чамур ве сазлыкъларгъа, маиети ве образлылыкъ кучюни
+                    if after.case:
+                        return False           # однородные с падежом в конце — дополнение
+                    if after.pos == "VERB" or after.comma:
+                        break
             return True
         return False
     return False
@@ -457,7 +465,7 @@ def _correlative(c: Clause, main: Clause | None) -> tuple[str, str] | None:
     return None
 
 
-def _ki_type(c: Clause) -> tuple[str, str]:
+def _ki_type(c: Clause, nxt: Clause | None = None) -> tuple[str, str]:
     """Вид придаточного с «ки» по главному (Акъмоллаев § 48, kt_core/grammar/syntax.md 15.2): ойле (бир) — тарз-арекет,
     о/шу къадар, шу дередже — микъдар-дередже, местоимение-сказуемое (шунда, шудыр) — хабер, «шусы да бар» — муптеда,
     иначе — тамамлайыджы."""
@@ -473,11 +481,19 @@ def _ki_type(c: Clause) -> tuple[str, str]:
         return "хабер", "местоимение-сказуемое + ки"
     if "шусы" in body or "шусы-да" in body:
         return "муптеда", "шусы да бар ки"
+    head = c.words[-2] if len(c.words) > 1 else None
+    if nxt is not None and head is not None and head.pos in ("NOUN", "ADJ") and \
+            nxt.words[0].text.lower() in ("о", "олар", "мында", "онда", "анда", "онынъ", "оларнынъ", "оны", "буларны",
+                                          "олардан", "онъа", "бу"):
+        return "айырыджы", "имя + ки, в придаточном местоимение"
     return "тамамлайыджы", "союз ки (главное первым)"
 
 
 def _sub_type(c: Clause, nxt: Clause | None) -> None:
     ws = c.words
+    if c.kind == "таби" and c.link.endswith("ки") or "+ ки" in c.link or "… ки" in c.link or             c.link.startswith(("союз ки", "имя + ки", "местоимение-сказуемое + ки")):
+        if not any(w.form == "cond" for w in ws if w.i in c.predicate):
+            return                             # вид задан союзом ки (кроме -са да внутри: …ки, … язылмаса да,)
     first = ws[0].text.lower()
     pred = [w for w in ws if w.i in c.predicate]
     p = next((w for w in reversed(pred) if w.form != "aux"), None)
@@ -494,7 +510,7 @@ def _sub_type(c: Clause, nxt: Clause | None) -> None:
         c.sub_type, c.link = SUB_AFTER[last]
         c.predicate = [ws[-2].i]
     elif last == "ки" and nxt is not None:
-        nxt.kind, nxt.sub_type, nxt.link = "таби", *_ki_type(c)
+        nxt.kind, nxt.sub_type, nxt.link = "таби", *_ki_type(c, nxt)
     elif p is not None and p.form == "cond":
         conc = ws[-1].text.lower() in ("да", "де") or (len(ws) > 1 and ws[-1].text.lower() == "биле")
         c.kind = "таби"
@@ -572,6 +588,12 @@ def _roles(c: Clause) -> None:
                              "ай", "дакъкъа", "саат", "кедже", "кече") and nx.case is None:
             w.role, w.head = "айырыджы", nx.i
             nx.role, nx.detail = "ал", "вакъыт (не вакъыт?)"
+    for k, w in enumerate(ws[:-1]):
+        nx = ws[k + 1]
+        if w.role is None and w.pos == "NOUN" and w.case is None and not w.glosses and not w.comma and \
+                nx.a is not None and nx.a.lemma in COMPOUND_V and nx.role != "хабер":
+            w.compound = nx.i               # type: ignore[attr-defined]  # иштирак эткен, тасвир этильген
+            w.role = "—"
     # определения: слово перед определяемым (сказуемое определяемым не бывает)
     for k, w in enumerate(ws[:-1]):
         if w.role is None and ws[k + 1].role != "хабер" and _modifier(w, ws[k + 1]):
@@ -678,19 +700,58 @@ def _roles(c: Clause) -> None:
                 w.role, w.detail = "ал", "вакъыт (не вакъыт?)"
             else:
                 nom.append(w)
+    # однородные определения через союз: Айырыджы ве айырылгъан сёзни, тюшкен ве келип кечкен белялар
+    for k, w in enumerate(ws[:-2]):
+        if w.role is not None or w.case is not None or w.pos not in ("ADJ", "NOUN", "VERB") or \
+                (w.pos == "VERB" and w.form != "ptcp") or ws[k + 1].text.lower() not in ("ве", "я", "яхут"):
+            continue
+        d = next((x for x in ws[k + 2:k + 4] if x.role == "айырыджы"), None)
+        if d is not None:
+            w.role, w.head = "айырыджы", d.head
+    # имя-определение перед прилагательными и определяемым с принадлежностью: къырымтатар миллий-медений дурумы
+    for k, w in enumerate(nom):
+        if w.role is None and w.pos == "NOUN" and not w.glosses and w.i + 1 in by_i:
+            j = w.i + 1
+            while j in by_i and by_i[j].pos == "ADJ" and by_i[j].role == "айырыджы":
+                j += 1
+            if j > w.i + 1 and j in by_i and any(g.startswith("POSS.3") for g in by_i[j].glosses):
+                w.role, w.head = "айырыджы", j
+    nom = [w for w in nom if w.role is None]
+    # голое причастие перед именем — определение, подлежащим не бывает
+    nom = [w for w in nom if not (w.pos == "VERB" and w.form == "ptcp" and len(w.glosses) <= 1 and
+                                  w.i + 1 in by_i and _nominal(by_i[w.i + 1]))]
+
+    def _subj_score(w: Word) -> float:
+        sc = 0.0
+        if "PL" in w.glosses or any(g.startswith("POSS.3") for g in w.glosses):
+            sc += 2                         # голова именной группы: джесюрликлери, белялар
+        elif any(g.startswith("POSS") for g in w.glosses):
+            sc += 1
+        if w.text[:1].isupper() and w.i > 0 and w.pos == "NOUN":
+            sc += 3                         # имя собственное не в начале предложения: Умер Ипчи
+        if any(x.head == w.i and x.case == "GEN" for x in ws):
+            sc += 2                         # есть родительный-определение: къараманларымызнынъ джесюрликлери
+        if pred is not None and w.i + 1 == pred.i and not w.glosses and pred.pos == "VERB":
+            sc -= 2                         # голое имя прямо перед глаголом — скорее дополнение (китап окъуйым)
+        if w.pos == "NUM" or w.text.lower() in DEMONSTR:
+            sc -= 3
+        return sc - 0.01 * w.i              # при равенстве — ближе к началу
     # подлежащее: именительный, согласованный со сказуемым по лицу; ближе к началу
     want = pred.person if pred is not None else None
     subj = None
     dashed = next((w for w in nom if w.dash), None)
     if dashed is not None:
         nom = [dashed] + [w for w in nom if w is not dashed]
+    cands = []
     for w in nom:
         pers = PERSONAL.get(w.lemma, "3") if w.pos == "PRON" else ("3PL" if "PL" in w.glosses else "3")
         ok = want is None or pers == want or (want == "3" and pers in ("3", "3PL")) or \
             (want == "3PL" and pers in ("3", "3PL"))
         if ok:
-            subj = w
-            break
+            exact = 1.5 if want in ("1SG", "2SG", "1PL", "2PL", "3PL") and pers == want else 0
+            cands.append((_subj_score(w) + exact + (5 if w.dash or w.pos == "PRON" else 0), w))
+    if cands:
+        subj = max(cands, key=lambda x: x[0])[1]
     if subj is None and want in ("3", "3PL", None):
         dem = next((w for w in ws if w.text.lower() in ("о", "бу", "шу") and w.role == "айырыджы"), None)
         if dem is not None and not any(x.role == "айырыджы" and x.head == dem.head and x is not dem for x in ws):
@@ -729,6 +790,10 @@ def _roles(c: Clause) -> None:
         sw = by_i.get(c.subject)
         if sw is not None and sw.detail == "иляве (приложение)" and sw.head in by_i:
             c.subject = sw.head
+    for w in ws:
+        if w.role == "—" and getattr(w, "compound", None) in by_i:
+            v = by_i[w.compound]
+            w.role, w.detail, w.head = v.role, "къошма фииль (составной глагол)", v.i
     # однородные: соседние слова одной роли через запятую или «ве»
     for k in range(len(ws) - 2):
         a, b, d = ws[k], ws[k + 1], ws[k + 2]
@@ -767,10 +832,12 @@ def _fix_words(words: list[Word]) -> None:
         low = w.text.lower()
         prev = words[k - 1] if k else None
         nx = words[k + 1] if k + 1 < len(words) else None
-        if k == 0 and low in INTRO_KI and nx is not None and nx.text.lower() == "ки":
+        if (k == 0 or prev.comma) and low in INTRO_KI and nx is not None and nx.text.lower() == "ки":
             w.pos = nx.pos = "INTRO"              # Языкъ ки, … — «к сожалению»
         elif nx is not None and (low, nx.text.lower()) in INTRO_PAIRS:
             w.pos = nx.pos = "INTRO"              # умумен алгъанда — «в целом»
+            if low == "тилинен" and prev is not None and prev.case is None:
+                prev.pos = "INTRO"                # халкъ тилинен айткъанда
         elif low in INTRO_COMMA and w.comma and (prev is None or prev.comma):
             w.pos = "INTRO"                       # бабам, иште, … — «вот»
         elif low == "ич" and nx is not None and nx.text.lower() in ("те", "де", "да", "та", "бир"):
@@ -986,6 +1053,7 @@ def _parse_one(text: str) -> Parse:
     s = analyze_sentence(text)
     words: list[Word] = []
     toks = iter(s.tokens)
+    quotes = [(a.start(), a.end()) for a in re.finditer(r"«[^»]*»", text)]
     for m in _TOKEN.finditer(text):
         t = m.group(0)
         if t in ",;:":
@@ -1004,6 +1072,7 @@ def _parse_one(text: str) -> Parse:
             if bare is not None:
                 w.a = bare
         w._tok = tok                           # type: ignore[attr-defined]
+        w.quoted = any(a < m.start() < b for a, b in quotes)   # type: ignore[attr-defined]
         _classify(w, pair_ne=len(re.findall(r"(?<![а-яё])не(?![а-яё])", text.lower())) > 1)
         if t.lower() == "кес" and words and words[-1].text.lower() == "эр":
             w.pos, w.form, w.person = "PRON", "", None      # эр кес — «каждый», не повелительное «режь»

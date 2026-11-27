@@ -14,6 +14,9 @@ def check(text, struct, roles):
         if item == "речь":
             if not any(getattr(c, "speech", False) for c in p.clauses):
                 bad.append("нет прямой речи")
+        elif item == "тизме":
+            if len([c for c in p.clauses if c.kind == "баш" and not getattr(c, "speech", False)]) < 2:
+                bad.append("нет тизме (одна главная часть)")
         elif item == "адий":
             if len([c for c in p.clauses if not getattr(c, "speech", False)]) != 1:
                 bad.append(f"не простое ({len(p.clauses)} части)")
@@ -38,14 +41,15 @@ def check(text, struct, roles):
             n_ok += 1
         else:
             bad.append(f"{wd}: {got.get(wd)} ≠ {r}")
-    return not [b for b in bad if ":" not in b or b.startswith("нет") or b.startswith("лишн") or b.startswith("не ")], n_ok, n, bad, p
+    return not [b for b in bad if b.startswith(("нет", "лишн", "не "))], n_ok, n, bad, p
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     verbose = "-v" in sys.argv
+    name = next((a for a in sys.argv[1:] if a.endswith(".tsv")), "syntax_real.tsv")
     s_ok = r_ok = r_n = k = 0
-    for line in open(Path(__file__).parent / "syntax_real.tsv", encoding="utf-8"):
+    for line in open(Path(__file__).parent / name, encoding="utf-8"):
         if line.startswith("#") or not line.strip():
             continue
         text, struct, roles = line.rstrip("\n").split("\t")
@@ -56,7 +60,7 @@ def main():
         r_n += b
         if verbose and bad:
             print(f"{k:>2} {'OK ' if ok else 'XX '} {text[:70]}\n     " + " | ".join(bad))
-    print(f"сложные из книг и статей: строение {s_ok}/{k}, роли {r_ok}/{r_n}")
+    print(f"{name}: строение {s_ok}/{k}, роли {r_ok}/{r_n}")
 
 
 if __name__ == "__main__":
