@@ -116,3 +116,17 @@ def test_fixes_27_11_real300_etalon():
         got = {w.text: w.role for w in parse(text).words}
         for k, v in want.items():
             assert got[k] == v, (text, k, got[k], v)
+
+
+def test_fixes_27_11_series_kibi_respect():
+    """Ряд причастий через запятую — однородные определения, не граница частей; -гъан киби — сравнение «как будто»,
+    местоимение в начале оборота — подлежащее основной части; вежливое множественное «Оджа кельдилер» (27.11)."""
+    from ct_morph.syntax import parse
+    p = parse("Чалышкъан, окъугъан, бильги алгъан яшлар халкъымызнынъ умютидир.")
+    assert len(p.clauses) == 1
+    got = {w.text: w.role for w in p.words}
+    assert got["окъугъан"] == "айырыджы" and got["яшлар"] == "муптеда"
+    p = parse("О бир шей олмагъан киби отура эди.")
+    assert p.clauses[0].sub_type == "тенъештирме"
+    assert {w.text: w.role for w in p.words}["О"] == "муптеда" and p.clauses[1].subject == 0
+    assert {w.text: w.role for w in parse("Оджа кельдилер.").words}["Оджа"] == "муптеда"
