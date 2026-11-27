@@ -269977,13 +269977,14 @@
 "lemma": "кочюджи",
 "root": "кочюджи",
 "cat": "N",
-"freq": 4,
+"freq": 49,
 "back": false,
 "alt": null,
 "gloss": "перелётный; передвижной",
 "src": [
-"qt",
-"orthoepic"
+"manual-27-11",
+"orthoepic",
+"qt"
 ]
 },
 {
