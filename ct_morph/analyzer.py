@@ -505,6 +505,10 @@ class Analyzer:
         распознавания. Русское имя (Печкин, Москва) — имя собственное. Разборы с выдуманным корнем остаются
         запасными (ниже)."""
         top = max((a.score for a in results), default=PENALTY["unknown_root"]) + 1.0
+        adj = self.loan_adj_analyses(word)
+        if adj:
+            adj[0].score = top
+            return adj + results
         kind = russian_word(word)
         if kind == "name":
             names = self.name_analyses(word)
@@ -601,6 +605,35 @@ class Analyzer:
             return None
         a = self.analyze(best, 1)
         return best if a and is_known(a[0]) else None
+
+    def loan_adj_analyses(self, word: str) -> list[Analysis]:
+        """Заимствованное прилагательное на -ик (-ик ← -ический): синонимик сыра, классик эдебият, публицистик
+        эсерлер, фразеологик бирлик (статьи: синонимик 53, публицистик 30, классик 29). Основа + «ический» должна
+        быть русским словом; дальше — крымскотатарские аффиксы. 27.11"""
+        m = _ru_morph()
+        w = to_internal(word.lower())
+        if m is None or "-" in word:
+            return []
+        out = []
+        for i in range(len(w), 4, -1):
+            prefix, rest = w[:i], w[i:]
+            stem = to_surface(prefix)
+            if not stem.endswith("ик") or not re.fullmatch(r"[а-яё]+", stem):
+                continue
+            ru = next((x for x in (stem[:-2] + "ический", stem[:-2] + "ичный", stem + "ический")
+                       if m.word_is_known(x)), None)
+            if ru is None:
+                continue
+            entry = {"lemma": stem, "root": prefix, "cat": "N", "back": back_vowel(prefix), "freq": 0, "gloss": ru}
+            for path, score, notes in ([([], 0.0, [])] if not rest else self._parse(rest, "N0", prefix, entry["back"], 0)):
+                if any(n.startswith(BAD_NOTE) for n in notes):
+                    continue
+                out.append(self._make(word.lower(), entry, prefix, path, NAME_SCORE + score,
+                                      ["заимствованное прилагательное на -ик"], notes))
+            if out:
+                break
+        out.sort(key=lambda a: -a.score)
+        return out
 
     def loan_analyses(self, word: str) -> list[Analysis]:
         """Заимствование из русского с крымскотатарскими аффиксами: конфет-лер-ни, спаниель-ге, курорт-къа.
