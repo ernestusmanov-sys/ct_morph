@@ -381,6 +381,12 @@ class Analyzer:
                 a.score += PENALTY["aor_poss1sg"]
             if any(i in ("poss.1sg", "poss.2sg", "poss.1pl", "poss.2pl") for i in ids) and self._names_only(a.lemma):
                 a.score += PENALTY["name_poss12"]
+        # тот же корень и та же цепочка у статьи с другим рядом (уймек / уймакъ — корень «уй»): разбор с нарушением
+        # гармонии уступает разбору без него — словарная частота у них общая и не различает ряд. 27.11
+        clean = {(a.root, a.cat, a.morphs) for a in results if not any(n.startswith("гармония") for n in a.notes)}
+        for a in results:
+            if any(n.startswith("гармония") for n in a.notes) and (a.root, a.cat, a.morphs) in clean:
+                a.score -= 6.0
         results.sort(key=lambda a: -a.score)
         seen, uniq = set(), []
         for a in results:
@@ -470,7 +476,8 @@ class Analyzer:
                 # русские на -ь (январь, апрель): ряд аффикса колеблется — январьнинъ 331 / январьнынъ 5,
                 # январьда 28 / январьде 14 (корпус 27.11) — оба ряда без штрафа
                 soft = depth == 0 and (left.endswith("ь") or left.endswith("ью"))   # интервьюсы 93
-                if prev_back is not None and a.back != prev_back and not yot_front and not soft:
+                if prev_back is not None and a.back != prev_back and not yot_front and not soft and not (a.morph.id.startswith("abil") and t == "ал"):
+                    # -ал- без гармонии: эталмай 79, этэлме- 0 (корпус 27.11; статья ПА 2023 о модальности)
                     pen += PENALTY["harmony"]
                     notes.append(f"гармония: -{to_surface(t)}")
             if a.voiceless is not None and a.voiceless != ends_voiceless(left):

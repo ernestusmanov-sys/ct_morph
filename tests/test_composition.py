@@ -52,3 +52,12 @@ def test_productive_suffixes_split_26_11():
         assert " ".join(s.text for s in composition(w).segments) == parts, w
     for w in ("урлукъ", "ярлы"):          # омонимы корня, не производные
         assert len(composition(w).segments) == 1, w
+
+
+def test_abil_al_and_back_verb_27_11():
+    """-ал- без гармонии (эталмай 79, этэлме- 0 в корпусе) и «уймакъ» против «уймек» (27.11)."""
+    from ct_morph.analyzer import default, is_known
+    an = default()
+    for w, lemma in [("эталмады", "этмек"), ("бералмады", "бермек"), ("уймагъан", "уймакъ")]:
+        a = an.analyze(w, 1)[0]
+        assert a.lemma == lemma and is_known(a), (w, a.lemma, a.notes)
