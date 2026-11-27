@@ -53302,14 +53302,15 @@
 "lemma": "ата",
 "root": "ата",
 "cat": "N",
-"freq": 0,
+"freq": 1335,
 "back": true,
 "alt": null,
 "gloss": "отец (устар.); предок; мужской пол",
 "src": [
+"imla",
+"manual-27-11",
 "qt",
-"qt-variant",
-"imla"
+"qt-variant"
 ]
 },
 {
