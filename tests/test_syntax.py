@@ -51,7 +51,9 @@ def test_address_intro_and_one_member():
 
 
 def _real():
-    for line in [x for n in ("syntax_real.tsv", "syntax_real2.tsv", "syntax_real3.tsv") for x in open(EVAL / n, encoding="utf-8")]:
+    # наборы из корпуса в пакет для коллег не входят (тексты) — тогда тестов этой группы просто нет
+    names = [n for n in ("syntax_real.tsv", "syntax_real2.tsv", "syntax_real3.tsv") if (EVAL / n).exists()]
+    for line in [x for n in names for x in open(EVAL / n, encoding="utf-8")]:
         if line.strip() and not line.startswith("#"):
             yield tuple(line.rstrip("\n").split("\t"))
 

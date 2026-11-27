@@ -27,7 +27,9 @@ MAP = {"а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "ж": "j", "з": "
        "л": "l", "м": "m", "н": "n", "п": "p", "р": "r", "с": "s", "т": "t", "ф": "f", "х": "h", "ц": "ts",
        "ч": "ç", "ш": "ş", "щ": "şç", "ы": "ı", "э": "e", "ъ": "", "ь": ""}
 TOKEN = re.compile(r"[А-ЯЁа-яё]+(?:-[А-ЯЁа-яё]+)*")
-_DICT_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "cyrlat_dict.tsv")
+_DICT_PATH = os.path.join(os.path.dirname(__file__), "data", "cyrlat_dict.tsv")          # установленный пакет
+if not os.path.exists(_DICT_PATH):                                                        # рабочий проект
+    _DICT_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "cyrlat_dict.tsv")
 
 
 @lru_cache(maxsize=1)

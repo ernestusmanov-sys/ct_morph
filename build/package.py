@@ -62,7 +62,7 @@ def main():
     for f in ("pyproject.toml", "README_share.md"):
         shutil.copy(ROOT / f, OUT)
     (OUT / "README.md").write_text((ROOT / "README_share.md").read_text(encoding="utf-8"), encoding="utf-8")
-    z = OUT.with_suffix(".zip")
+    z = OUT.parent / f"{OUT.name}.zip"   # with_suffix срезал бы «.0» у 0.10.0
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
         for p in OUT.rglob("*"):
             if "__pycache__" not in p.parts:
