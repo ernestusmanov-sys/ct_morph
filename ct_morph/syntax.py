@@ -954,14 +954,14 @@ def _roles(c: Clause) -> None:
             if j in by_i and any(g.startswith("POSS.3") for g in by_i[j].glosses) and \
                     set(by_i[j].glosses) & {"LOC", "ABL", "DAT", "INS"}:   # вакътында — и наречие
                 sc -= 3                     # изафет: Акъмесджит такъикъат тевкъивкъанесинде — определение (27.11)
-                if (by_i[j].lemma or "") in RELN:
+                if (by_i[j].lemma or "") in RELN and j == w.i + 1:
                     weak.add(w.i)           # хасыр астында, тинтювлер вакътында — подлежащим не бывает
         if nw is not None and nw.pos == "VERB" and nw.form in ("ptcp", "vn") and nw.case and \
                 any(g.startswith("POSS") for g in nw.glosses):
             sc -= 3                         # чочкъа эти къошулгъаныны — подлежащее придаточного оборота (27.11)
         hd = by_i.get(nw.head) if nw is not None and nw.head is not None else None
         if nw is not None and nw.pos == "VERB" and nw.form == "ptcp" and not nw.case and \
-                nw.role == "айырыджы" and not w.comma and hd is not None and hd.case in ("LOC", "DAT", "ABL"):
+                nw.role == "айырыджы" and not w.comma and not w.glosses and hd is not None and hd.case in ("LOC", "DAT", "ABL"):
             sc -= 3                      # Троллейбус токътагъан ерде — подлежащее причастного оборота (27.11)
             weak.add(w.i)
         if w.i == 0 and w.comma and w.pos == "NOUN" and w.text[:1].isupper() and not w.glosses:
@@ -985,7 +985,8 @@ def _roles(c: Clause) -> None:
             (want == "3PL" and pers in ("3", "3PL"))
         if ok and want == "3PL" and "PL" not in w.glosses and w.pos == "NOUN" and not w.text[:1].isupper() and \
                 (not w.glosses or w.glosses == ["POSS.3"]) and nw is not None and nw.pos == "VERB" and \
-                nw.form in ("finite", "cvb", "inf", "") and w is not ws[0] and w.lemma not in RESPECT:
+                nw.form in ("finite", "cvb", "inf", "") and w is not ws[0] and w.lemma not in RESPECT and \
+                not (by_i.get(w.i - 1) is not None and by_i[w.i - 1].text.lower() in ("ве", "да", "де", "я", "иле")):
             ok = False                      # джевап алып оламайлар, атеши ачалар, ярыкъ якъмайлар (27.11)
         if ok:
             exact = 1.5 if want in ("1SG", "2SG", "1PL", "2PL", "3PL") and pers == want else 0
