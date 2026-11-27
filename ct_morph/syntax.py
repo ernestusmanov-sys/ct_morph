@@ -266,8 +266,8 @@ def _modifier(w: Word, nxt: Word | None) -> bool:
     """Слово — определение к следующему (стоит перед определяемым, без падежа, или в родительном)."""
     if nxt is None or w.comma or not _nominal(nxt) or nxt.pos == "PRON" and nxt.lemma in PERSONAL:
         return False
-    if w.text.lower() in DEMONSTR and nxt.text.lower() in DEMONSTR:
-        return False                    # «о бу суальге»: о — «он», не «тот» (27.11)
+    if w.text.lower() in DEMONSTR and (nxt.text.lower() in DEMONSTR or nxt.pos == "PRON"):
+        return False                    # «о бу суальге», «о озюни»: о — «он», не «тот» (27.11)
     # голое имя перед прилагательным не определяет его: «бу джесюр къадын кучюк огълуны алып» — къадын подлежащее
     # (имя-материал перед прилагательным — алтын, демир — редкость; разбор 300 предложений, 27.11)
     if w.pos == "NOUN" and w.case is None and not w.glosses and nxt.pos == "ADJ":
