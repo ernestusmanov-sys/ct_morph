@@ -46,7 +46,7 @@ SUB_AFTER = {"сайын": ("вакъыт", "причастие + сайын"), 
 CLAUSE_START = {"санки": ("ошатув", "санки (главное первым)"), "гуя": ("ошатув", "гуя (главное первым)"),
                 "чюнки": ("себеп", "союз чюнки")}
 PARTICLES = {"да", "де", "биле", "тек", "ялынъыз", "даа", "иле", "энди", "мы", "ми", "ла", "дегиль", "къана"}
-FIXED_ADV = {"бая", "мытлакъкъа", "мытлакъа", "мытлакъ"}      # наречия, которые морфология даёт именем (27.11)
+FIXED_ADV = {"мытлакъкъа", "мытлакъа", "мытлакъ"}      # «обязательно» (словарь: мытлакъ; корпус мытлакъа 1386), не имя
 INTRO_COMMA = {"иште"}                  # вводное только между запятыми (иште — и «вот», и «на работе»)
 INTRO_KI = {"языкъ", "афсус", "табий", "эльбет", "хайыр"}     # «Языкъ ки, …» — вводное, не придаточное
 INTRO_PAIRS = {("умумен", "алгъанда"), ("бир", "сёзнен"), ("меним", "фикиримдже"), ("шубесиз", "ки"),
@@ -491,14 +491,18 @@ def _ki_type(c: Clause, nxt: Clause | None = None) -> tuple[str, str]:
 
 def _sub_type(c: Clause, nxt: Clause | None) -> None:
     ws = c.words
-    if c.kind == "таби" and c.link.endswith("ки") or "+ ки" in c.link or "… ки" in c.link or             c.link.startswith(("союз ки", "имя + ки", "местоимение-сказуемое + ки")):
-        if not any(w.form == "cond" for w in ws if w.i in c.predicate):
-            return                             # вид задан союзом ки (кроме -са да внутри: …ки, … язылмаса да,)
+    if c.kind == "таби" and (c.link.endswith("ки") or "+ ки" in c.link or "… ки" in c.link or
+                             c.link.startswith(("союз ки", "имя + ки", "местоимение-сказуемое + ки"))):
+        if not any(w.form == "cond" or getattr(w, "when", False) for w in ws if w.i in c.predicate):
+            return                             # вид задан союзом ки (кроме -са да / -ыр экен внутри)
+        c.ki_saved = (c.sub_type, c.link)      # type: ignore[attr-defined]  # перейдёт к следующей главной части
     first = ws[0].text.lower()
     pred = [w for w in ws if w.i in c.predicate]
     p = next((w for w in reversed(pred) if w.form != "aux"), None)
     last = ws[-1].text.lower()
-    if p is not None and re.fullmatch(r"\w+-\w+(маз|мез)", p.text.lower()) and nxt is not None:
+    if nxt is not None and any(getattr(w, "when", False) for w in ws if w.i in c.predicate):
+        c.kind, c.sub_type, c.link = "таби", "вакъыт", "-ыр экен(де) (пока)"
+    elif p is not None and re.fullmatch(r"\w+-\w+(маз|мез)", p.text.lower()) and nxt is not None:
         c.kind, c.sub_type, c.link = "таби", "вакъыт", "-ыр-…-маз (сразу после)"
     elif p is not None and p.form == "finite" and "Q" in p.glosses and nxt is not None and ws[-1].comma and             p.person in (None, "3", "3PL") and len(ws) > 1:
         c.kind, c.sub_type, c.link = "таби", "вакъыт", "частица -мы/-ми"
@@ -511,6 +515,8 @@ def _sub_type(c: Clause, nxt: Clause | None) -> None:
         c.predicate = [ws[-2].i]
     elif last == "ки" and nxt is not None:
         nxt.kind, nxt.sub_type, nxt.link = "таби", *_ki_type(c, nxt)
+        if nxt.sub_type == "хабер" and len(ws) > 1:
+            c.predicate = [ws[-2].i]           # меселе шунда ки: местоимение — сказуемое главного
     elif p is not None and p.form == "cond":
         conc = ws[-1].text.lower() in ("да", "де") or (len(ws) > 1 and ws[-1].text.lower() == "биле")
         c.kind = "таби"
@@ -846,6 +852,9 @@ def _fix_words(words: list[Word]) -> None:
                 nx.pos = "PRCL"
         elif low == "демек" and nx is not None and nx.text.lower() in ("мумкюн", "керек", "истейим", "истеймен"):
             w.pos, w.form, w.case = "VERB", "inf", None   # демек мумкюн — «можно сказать», не вводное
+        if low.startswith("экен") and low != "экен" and prev is not None and prev.pos == "VERB" and                 prev.form in ("finite", "ptcp") and any(g.startswith(("AOR", "PTCP")) for g in prev.glosses):
+            w.pos, w.form, w.case = "VERB", "aux", None
+            w.when = True                     # type: ignore[attr-defined]  # чалышыр экеним/экенде — «пока»
         # голая основа глагола внутри части (суву «остынь») при имени с принадлежностью (сув-у «его вода»)
         tok = getattr(w, "_tok", None)
         if (w.pos == "VERB" and w.a is not None and len(w.a.segments) == 1 and not w.comma and nx is not None
@@ -1089,6 +1098,12 @@ def _parse_one(text: str) -> Parse:
                 c.predicate.insert(0, cp.start)
     for k, c in enumerate(clauses):
         _sub_type(c, clauses[k + 1] if k + 1 < len(clauses) else None)
+    for k, c in enumerate(clauses):            # …шунда ки, [пока работал,] [словари перебрал] — ки-вид у этой части
+        saved = getattr(c, "ki_saved", None)
+        if saved and c.sub_type != saved[0]:
+            nx = next((x for x in clauses[k + 1:] if x.kind == "баш"), None)
+            if nx is not None:
+                nx.kind, (nx.sub_type, nx.link) = "таби", saved
     for c in clauses:
         _roles(c)
     _fix_shared_subject(clauses)
