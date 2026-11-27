@@ -51,7 +51,7 @@ def test_address_intro_and_one_member():
 
 
 def _real():
-    for line in open(EVAL / "syntax_real.tsv", encoding="utf-8"):
+    for line in [x for n in ("syntax_real.tsv", "syntax_real2.tsv") for x in open(EVAL / n, encoding="utf-8")]:
         if line.strip() and not line.startswith("#"):
             yield tuple(line.rstrip("\n").split("\t"))
 
