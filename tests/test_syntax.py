@@ -48,3 +48,17 @@ def test_address_intro_and_one_member():
     assert p.words[0].role == "кириш сёз"
     assert "белли шахыслы" in parse("Китап ве дефтерлерни алдым.").structure
     assert parse("Сен не вакъыт келеджексинъ?").purpose.startswith("суаль")
+
+
+def _real():
+    for line in open(EVAL / "syntax_real.tsv", encoding="utf-8"):
+        if line.strip() and not line.startswith("#"):
+            yield tuple(line.rstrip("\n").split("\t"))
+
+
+@pytest.mark.parametrize("text,struct,roles", list(_real()))
+def test_real_sentences_27_11(text, struct, roles):
+    # сложные предложения из книг и статей: прямая речь, однородные сказуемые, обособленные обороты, виды «ки»
+    from syntax_real import check as real_check
+    ok, _, _, bad, _ = real_check(text, struct, roles)
+    assert ok, bad

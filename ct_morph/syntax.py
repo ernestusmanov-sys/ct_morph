@@ -45,7 +45,13 @@ SUB_AFTER = {"сайын": ("вакъыт", "причастие + сайын"), 
              "тарзда": ("ал", "причастие + тарзда")}
 CLAUSE_START = {"санки": ("ошатув", "санки (главное первым)"), "гуя": ("ошатув", "гуя (главное первым)"),
                 "чюнки": ("себеп", "союз чюнки")}
-PARTICLES = {"да", "де", "биле", "тек", "ялынъыз", "даа", "иле", "энди", "мы", "ми", "ла", "дегиль"}
+PARTICLES = {"да", "де", "биле", "тек", "ялынъыз", "даа", "иле", "энди", "мы", "ми", "ла", "дегиль", "къана"}
+FIXED_ADV = {"бая", "мытлакъкъа", "мытлакъа", "мытлакъ"}      # наречия, которые морфология даёт именем (27.11)
+INTRO_COMMA = {"иште"}                  # вводное только между запятыми (иште — и «вот», и «на работе»)
+INTRO_KI = {"языкъ", "афсус", "табий", "эльбет", "хайыр"}     # «Языкъ ки, …» — вводное, не придаточное
+INTRO_PAIRS = {("умумен", "алгъанда"), ("бир", "сёзнен"), ("меним", "фикиримдже"), ("шубесиз", "ки")}
+TITLES = {"эфенди", "агъа", "ханым", "бей", "оджа", "къартана", "къартбаба", "апте", "эмдже", "даиси", "акъай"}
+SPEECH_VERB = r"(?:деп|деди|дедилер|дей|дейлер|деген|дегенде|дер|деймен|дейим|сорады|джевап берди)"
 INTRO = {"эбет", "бельки", "белки", "шубесиз", "акъикъатен", "демек", "хуляса", "гъалиба", "мейиль", "яни",
          "эльбет", "эльбетте", "махсус", "къысмен", "умумен", "биринджиден", "экинджиден", "нийает", "аслында"}
 PRED_WORDS = {"бар", "ёкъ", "керек", "дегиль", "мумкюн", "лязим", "вар"}
@@ -154,6 +160,9 @@ class Word:
 
 def _classify(w: Word, pair_ne: bool = False) -> None:
     a, low = w.a, w.text.lower()
+    if low in FIXED_ADV:
+        w.pos, w.case, w.ru_head = "ADV", None, ""
+        return
     if low == "не" and not pair_ne:
         w.pos, w.case = "PRON", None
         return
@@ -269,6 +278,7 @@ class Clause:
     predicate: list[int] = field(default_factory=list)
     subject: int | None = None
     notes: list[str] = field(default_factory=list)
+    speech: bool = False           # часть прямой речи (кочюрильме лаф)
 
     @property
     def text(self) -> str:
@@ -320,8 +330,8 @@ def _split(words: list[Word]) -> list[Clause]:
     def has_pred(ws: list[Word]) -> bool:
         if ws and ws[-1].form == "ptcp" and not ws[-1].case and not ws[-1].glosses[-1:] != ["PTCP.PST"]                 and ws[-1].comma:
             return True                 # баарь кельген, къырлар ешерген эди: -ген как сказуемое
-        return any(w.pos == "VERB" and w.form in ("finite", "cond", "aux") or w.person or w.lemma in PRED_WORDS
-                   for w in ws)
+        return any(w.pos == "VERB" and w.form in ("finite", "cond", "aux") or w.person or
+                   (w.lemma in PRED_WORDS and not (w.pos == "PRCL" and w.text.lower() == "дегиль")) for w in ws)
 
     def close(coord_next: str = ""):
         nonlocal cur, pending_coord
@@ -347,7 +357,7 @@ def _split(words: list[Word]) -> list[Clause]:
         cur.append(w)
         if nxt is None:
             break
-        if low == "ки":
+        if low == "ки" and w.pos != "INTRO":
             close()
             continue
         if low in SUB_AFTER and k and words[k - 1].form == "ptcp":
@@ -359,9 +369,12 @@ def _split(words: list[Word]) -> list[Clause]:
         sub_form = w.pos == "VERB" and (w.form == "cond" or (w.form == "ptcp" and w.case in SUB_BY_CASE and
                                                            (w.comma or nxt.pos == "POSTP")))
         own_subj = any(x.case is None and x.pos in ("NOUN", "PRON") and not x.glosses[-1:] == ["KI"]
-                       for x in cur[:-1]) and not clauses
+                       for x in cur[:-1])
         if w.form == "cvb" and w.comma and own_subj and nxt.pos != "CONJ":
-            close()
+            # Акъмоллаев § 49: оборот без своего подлежащего — простое обособление (не часть сложного);
+            # своё подлежащее у оборота есть, только если и у следующей части оно своё (27.11)
+            if _subject_ahead(words, k + 1) or (low == "деп" and k and words[k - 1].form == "finite"):
+                close()                        # «… келиширмиз деп,» — у части своё спрягаемое сказуемое
             continue
         if sub_form and nxt.text.lower() not in ("да", "де", "биле"):
             if nxt.pos == "POSTP":
@@ -372,10 +385,45 @@ def _split(words: list[Word]) -> list[Clause]:
             close()
         elif w.pos == "PRCL" and low in ("да", "де") and k and words[k - 1].form == "cond":
             close()                            # -са да: уступительное
+        elif w.comma and low == "дегиль" and any(x.text.lower() in ("факъат", "тек", "ялынъыз", "ялныз")
+                                                  for x in cur):
+            w.pos = "PRCL"                     # «факъат … дегиль, … де» — «не только …, но и» (однородные)
         elif w.comma and has_pred(cur) and nxt.pos != "CONJ":
             close("")
     close()
     return clauses
+
+
+def _subject_ahead(words: list[Word], start: int) -> bool:
+    """У следующей части своё подлежащее: её первое имя-«голова» (после определений, наречий, служебных) стоит в
+    именительном, не перед самым глаголом (там это неоформленное дополнение: мана ташый) и не определение изафета
+    (бурун астындан). Иначе подлежащее общее — оборот лишь обособлен (Акъмоллаев § 49)."""
+    for k in range(start, len(words)):
+        x = words[k]
+        nx = words[k + 1] if k + 1 < len(words) else None
+        low = x.text.lower()
+        if x.pos in ("INTRO", "CONJ", "PRCL") or low in DEMONSTR or x.pos in ("ADJ", "NUM", "ADV") or                 x.case == "GEN" or (x.pos == "VERB" and x.form == "ptcp" and not x.case):
+            if x.comma and x.pos not in ("INTRO", "CONJ", "PRCL"):
+                return False
+            continue
+        if x.case is None and x.pos in ("NOUN", "PRON") and not x.glosses[-1:] == ["KI"]:
+            if x.comma or nx is None:
+                return False
+            if x.pos == "PRON":
+                return True                    # мен келирим — местоимение в именительном всегда подлежащее
+            if nx.case and any(g.startswith("POSS") for g in nx.glosses):
+                continue                       # изафет: бурун астындан
+            if "PL" in x.glosses or any(g.startswith("POSS") for g in x.glosses):
+                return True                    # булутлар, суву: неоформленное дополнение — голое ед. число
+            if nx.pos == "VERB" and not nx.case and nx.form in ("finite", "cvb", "cond"):
+                return False                   # мана ташый — дополнение без падежа
+            if nx.text.lower() in ("ве", "я", "яхут", "иле"):
+                after = words[k + 2] if k + 2 < len(words) else None
+                if after is not None and after.case:
+                    return False               # чамур ве сазлыкъларгъа — однородные в падеже
+            return True
+        return False
+    return False
 
 
 CORREL_Q = {"ким", "не", "насыл", "къайда", "къайсы", "анги", "нереде", "къач"}
@@ -409,6 +457,25 @@ def _correlative(c: Clause, main: Clause | None) -> tuple[str, str] | None:
     return None
 
 
+def _ki_type(c: Clause) -> tuple[str, str]:
+    """Вид придаточного с «ки» по главному (Акъмоллаев § 48, kt_core/grammar/syntax.md 15.2): ойле (бир) — тарз-арекет,
+    о/шу къадар, шу дередже — микъдар-дередже, местоимение-сказуемое (шунда, шудыр) — хабер, «шусы да бар» — муптеда,
+    иначе — тамамлайыджы."""
+    lows = [w.text.lower() for w in c.words]
+    body = lows[:-1]                                   # без «ки»
+    for k, w in enumerate(body):
+        nx = body[k + 1] if k + 1 < len(body) else ""
+        if w in ("о", "шу", "бу") and nx in ("къадар", "дередже") or w in ("шу-къадар", "о-къадар"):
+            return "микъдар-дередже", "о къадар … ки"
+        if w in ("ойле", "шойле", "бойле"):
+            return "тарз-арекет", "ойле … ки"
+    if body and body[-1] in ("шунда", "шудыр", "бунда", "будыр", "шу", "шойле", "ошу"):
+        return "хабер", "местоимение-сказуемое + ки"
+    if "шусы" in body or "шусы-да" in body:
+        return "муптеда", "шусы да бар ки"
+    return "тамамлайыджы", "союз ки (главное первым)"
+
+
 def _sub_type(c: Clause, nxt: Clause | None) -> None:
     ws = c.words
     first = ws[0].text.lower()
@@ -427,7 +494,7 @@ def _sub_type(c: Clause, nxt: Clause | None) -> None:
         c.sub_type, c.link = SUB_AFTER[last]
         c.predicate = [ws[-2].i]
     elif last == "ки" and nxt is not None:
-        nxt.kind, nxt.sub_type, nxt.link = "таби", "тамамлайыджы", "союз ки (главное первым)"
+        nxt.kind, nxt.sub_type, nxt.link = "таби", *_ki_type(c)
     elif p is not None and p.form == "cond":
         conc = ws[-1].text.lower() in ("да", "де") or (len(ws) > 1 and ws[-1].text.lower() == "биле")
         c.kind = "таби"
@@ -492,8 +559,11 @@ def _roles(c: Clause) -> None:
     # именная часть составного сказуемого: гузель олгъан, яхшы олур, оджа эди
     for k, w in enumerate(ws[1:], 1):
         prev = ws[k - 1]
-        if w.role == "хабер" and w.a is not None and w.a.lemma == "олмакъ" and prev.role is None and                 prev.case is None and prev.pos in ("ADJ", "NOUN", "NUM") and not prev.comma:
-            prev.role = "хабер"
+        if w.role == "хабер" and w.a is not None and w.a.lemma in ("олмакъ", "этмек") and prev.role is None and                 prev.case is None and prev.pos in ("ADJ", "NOUN", "NUM") and not prev.comma and                 not (w.a.lemma == "этмек" and prev.pos != "NOUN") and not any(g.startswith("POSS") for g in prev.glosses):
+            prev.role = "хабер"            # гузель олгъан; къайд этмели, арекет эттим — составной глагол (27.11)
+            c.predicate.insert(0, prev.i)
+        elif w.role == "хабер" and w.lemma in ("мумкюн", "керек", "лязим") and prev.role is None and                 prev.form == "inf" and not prev.case and not prev.comma:
+            prev.role = "хабер"            # демек мумкюн, бармакъ керек — составное сказуемое
             c.predicate.insert(0, prev.i)
     # устойчивые обстоятельства времени: эр вакъыт, о заман, бир кунь, эр сене
     for k, w in enumerate(ws[:-1]):
@@ -508,13 +578,35 @@ def _roles(c: Clause) -> None:
             w.role, w.head = "айырыджы", ws[k + 1].i
             if w.case == "GEN":
                 w.detail = "иесининъ (кимнинъ? ненинъ?)"
+    for k, w in enumerate(ws[:-1]):
+        nx = ws[k + 1]
+        if w.role is None and w.text[:1].isupper() and nx.text[:1].isupper() and w.case is None and                 not w.glosses and nx.case and not w.comma and w.pos == "NOUN":
+            w.role, w.head = "айырыджы", nx.i   # Джума Джамиге: первая часть названия (27.11)
+    for k, w in enumerate(ws[:-2]):
+        b, d = ws[k + 1], ws[k + 2]
+        if w.role is None and w.pos == "VERB" and w.form == "ptcp" and not w.case and                 b.text.lower() in ("ве", "я", "яхут") and d.role == "айырыджы" and d.form == "ptcp":
+            w.role, w.head = "айырыджы", d.head  # окъугъан ве чалышкъан ерлерине — однородные определения
     # цепочка определений относится к последнему слову группы
     for w in reversed(ws):
         if w.role == "айырыджы" and w.head in by_i and by_i[w.head].role == "айырыджы":
             w.head = by_i[w.head].head
     # обращение: имя в начале/конце, отделённое запятой, при повелительном или 2-м лице
-    second = pred is not None and (pred.person in ("2SG", "2PL") or pred.form == "finite" and
-                                   any(g.startswith("IMP") for g in pred.glosses))
+    pl = by_i[c.predicate[-1]] if c.predicate else None          # «алып кель»: лицо — у последнего слова
+    second = pl is not None and (pl.person in ("2SG", "2PL") or pl.form == "finite" and
+                                 any(g.startswith("IMP") for g in pl.glosses))
+    if second:
+        for w in ws:
+            if w.role is None and w.text.lower() == "бар" and not w.glosses and w.i < pl.i:
+                w.role = "хабер"            # «бар … алып кель» — повелительное «иди», однородное сказуемое
+                c.predicate.insert(0, w.i)
+                break
+    if second:
+        for w in ws:
+            if w.pos == "PRCL" or w.role == "ярдымджы":
+                continue
+            if not (w.comma and w.case is None and w.pos == "NOUN" and w.role is None):
+                break
+            w.role = "хитап"                # обращения подряд в начале, каждое за запятой (27.11)
     for k, w in enumerate(ws):
         edge_comma = (k == 0 and w.comma) or (k == len(ws) - 1 and k and ws[k - 1].comma)
         if w.role is None and edge_comma and w.case is None and w.pos in ("NOUN", "PRON") and \
@@ -593,7 +685,7 @@ def _roles(c: Clause) -> None:
     if dashed is not None:
         nom = [dashed] + [w for w in nom if w is not dashed]
     for w in nom:
-        pers = PERSONAL.get(w.lemma) if w.pos == "PRON" else ("3PL" if "PL" in w.glosses else "3")
+        pers = PERSONAL.get(w.lemma, "3") if w.pos == "PRON" else ("3PL" if "PL" in w.glosses else "3")
         ok = want is None or pers == want or (want == "3" and pers in ("3", "3PL")) or \
             (want == "3PL" and pers in ("3", "3PL"))
         if ok:
@@ -615,6 +707,10 @@ def _roles(c: Clause) -> None:
     if subj is not None:
         subj.role = "муптеда"
         c.subject = subj.i
+        if any(w.text.lower() == "дегиль" and w.pos == "PRCL" for w in ws):
+            for w in nom:
+                if w is not subj and w.role is None:
+                    w.role = "муптеда"       # «не только …, но и …» — однородные подлежащие
     for w in nom:
         if w.role is None:
             # именительный без согласования перед глаголом — неоформленное дополнение (китап окъуйым)
@@ -622,6 +718,17 @@ def _roles(c: Clause) -> None:
                 w.role, w.detail, w.unsure = "тамамлайыджы", "вастасыз, шекилленмеген (не?)", True
             else:
                 w.role, w.unsure = "муптеда" if subj is None else "тамамлайыджы", True
+    for k, w in enumerate(ws[1:], 1):
+        prev = ws[k - 1]
+        title = w.text.lower() in TITLES and prev.text[:1].isupper()
+        name = w.text[:1].isupper() and w.case is None
+        if (title or name) and w.case is None and not prev.comma and prev.case is None and                 prev.pos == "NOUN" and prev.role in ("муптеда", "тамамлайыджы", "хитап") and                 (w.role is None or w.unsure or w.role == "муптеда" and prev.role == "муптеда"):
+            w.role, w.detail, w.unsure, w.head = prev.role, "иляве (приложение)", prev.unsure, prev.i
+    # подлежащее могло достаться приложению: «Ресуль эфенди» — имя главное, титул — приложение
+    if c.subject is not None:
+        sw = by_i.get(c.subject)
+        if sw is not None and sw.detail == "иляве (приложение)" and sw.head in by_i:
+            c.subject = sw.head
     # однородные: соседние слова одной роли через запятую или «ве»
     for k in range(len(ws) - 2):
         a, b, d = ws[k], ws[k + 1], ws[k + 2]
@@ -652,6 +759,38 @@ def _fix_imperative(c: Clause, exclam: bool) -> None:
             last.a = a
             _classify(last)
             return
+
+
+def _fix_words(words: list[Word]) -> None:
+    """Служебные сочетания и частые ошибки выбора разбора (27.11, разбор 20 предложений из книг и статей)."""
+    for k, w in enumerate(words):
+        low = w.text.lower()
+        prev = words[k - 1] if k else None
+        nx = words[k + 1] if k + 1 < len(words) else None
+        if k == 0 and low in INTRO_KI and nx is not None and nx.text.lower() == "ки":
+            w.pos = nx.pos = "INTRO"              # Языкъ ки, … — «к сожалению»
+        elif nx is not None and (low, nx.text.lower()) in INTRO_PAIRS:
+            w.pos = nx.pos = "INTRO"              # умумен алгъанда — «в целом»
+        elif low in INTRO_COMMA and w.comma and (prev is None or prev.comma):
+            w.pos = "INTRO"                       # бабам, иште, … — «вот»
+        elif low == "ич" and nx is not None and nx.text.lower() in ("те", "де", "да", "та", "бир"):
+            w.pos, w.case = "PRCL", None          # ич те — «вовсе»
+            if nx.text.lower() != "бир":
+                nx.pos = "PRCL"
+        elif low == "демек" and nx is not None and nx.text.lower() in ("мумкюн", "керек", "истейим", "истеймен"):
+            w.pos, w.form, w.case = "VERB", "inf", None   # демек мумкюн — «можно сказать», не вводное
+        # голая основа глагола внутри части (суву «остынь») при имени с принадлежностью (сув-у «его вода»)
+        tok = getattr(w, "_tok", None)
+        if (w.pos == "VERB" and w.a is not None and len(w.a.segments) == 1 and not w.comma and nx is not None
+                and tok is not None and k):
+            alt = next((a for a in tok.analyses if a.cat == "N" and len(a.segments) > 1 and
+                        any(s.gloss.startswith("POSS") for s in a.segments[1:])), None)
+            if alt is not None:
+                w.a = alt
+                w.form, w.person = "", None
+                _classify(w)
+        if low in POSTP and w.pos != "POSTP" and prev is not None and prev.pos == "VERB" and                 prev.form in ("ptcp", "inf", "vn"):
+            w.pos, w.case = "POSTP", None         # къуллангъаны себебинден — послелог после причастия
 
 
 CLAUSE_END_GLOSS = ("COND", "CVB.WITHOUT")
@@ -697,6 +836,40 @@ def _fix_shared_subject(clauses: list[Clause]) -> None:
         c.notes.append("муптеда общий с предыдущей частью")
 
 
+def _merge_homogeneous(clauses: list[Clause]) -> list[Clause]:
+    """«Фатиме … бурманы чыкъарды ве софрагъа къойып къапатты»: у следующей части нет своего подлежащего, сказуемое
+    того же лица — это однородные сказуемые одной основы (осложнённое простое, syntax.md 11а), а не тизме (27.11)."""
+    out: list[Clause] = []
+    for c in clauses:
+        prev = out[-1] if out else None
+        if prev is None or prev.kind != "баш" or c.kind != "баш" or not c.predicate or not prev.predicate or \
+                c.coord not in ("", "къошма"):
+            out.append(c)
+            continue
+        by = {w.i: w for w in prev.words + c.words}
+        pv, cv = by[prev.predicate[-1]], by[c.predicate[-1]]
+        if pv.form == "aux" and len(prev.predicate) > 1:
+            pv = by[prev.predicate[-2]]
+        if cv.form == "aux" and len(c.predicate) > 1:
+            cv = by[c.predicate[-2]]
+        subj = by.get(c.subject) if c.subject is not None else None
+        weak = subj is not None and subj.unsure and subj.text.lower() in ("о", "бу", "шу")
+        same = pv.pos == "VERB" and cv.pos == "VERB" and pv.form == cv.form == "finite" and \
+            (pv.person or "3") == (cv.person or "3")
+        own = any(w.case is None and w.pos in ("NOUN", "PRON") and w.role in ("муптеда", "тамамлайыджы") and
+                  w.text.lower() not in DEMONSTR and w.i < cv.i for w in c.words)   # «Кими ята, кими отура»
+        if not same or (subj is not None and not weak) or own:
+            out.append(c)
+            continue
+        if weak:                        # «шу тарзда»: указательное — определение, не подлежащее
+            nx = next((w for w in c.words if w.i == subj.i + 1), None)
+            subj.role, subj.unsure, subj.head = "айырыджы", False, (nx.i if nx else None)
+        prev.words += c.words
+        prev.predicate += c.predicate
+        prev.notes += c.notes + [f"сойдаш хаберлер (однородные сказуемые): {pv.text} … {cv.text}"]
+    return out
+
+
 def _fix_predicative(c: Clause) -> None:
     """«Мен оджам»: при личном местоимении и без глагола слово с принадлежностью того же лица в конце — сказуемое
     (краткая сказуемость: оджа-м «я — учитель»), а не «мой учитель»."""
@@ -740,10 +913,75 @@ def split_sentences(text: str) -> list[str]:
     return [x for x in re.split(r"(?<=[.!?…])\s+(?=[А-ЯЁ«—-])", text) if x.strip()]
 
 
+_D = r"[—–-]"
+SPEECH_PATTERNS = [   # (схема § 16, регулярное выражение): a — слова автора до речи, p — речь, a2 — после
+    ("А: «П» — а", re.compile(r"^(?P<a>[^«:]+?):\s*«(?P<p>[^»]+)»\s*[,.!?…]*\s*(?:" + _D + r"\s*(?P<a2>\S.*))?$")),
+    ("А: — П, — а", re.compile(r"^(?P<a>[^«:]+?):\s*" + _D + r"\s+(?P<p>.+?)(?:[,!?…]\s*" + _D +
+                                r"\s+(?P<a2>\S.*))?$")),
+    ("«П» — а", re.compile(r"^«(?P<p>[^»]+)»\s*[,!?…]*\s*" + _D + r"\s*(?P<a2>\S.*)$")),
+    ("— П, — а", re.compile(r"^" + _D + r"\s+(?P<p>.+?)[,!?…]\s*" + _D + r"\s+(?P<a2>" + SPEECH_VERB +
+                            r"\b.*)$")),
+    ("«П» деп", re.compile(r"^(?P<a>.*?)«(?P<p>[^»]+)»\s*[,!?…]*\s*(?P<a2>" + SPEECH_VERB + r"\b.*)$")),
+]
+
+
+def _speech_split(text: str) -> tuple[str, str, str] | None:
+    """Прямая речь (кочюрильме лаф, syntax.md § 16): (слова автора, речь, схема) или None."""
+    t = re.sub(r"[“„]", "«", text.strip()).replace("”", "»")
+    if t.count('"') % 2 == 0 and '"' in t:
+        parts = t.split('"')
+        t = "".join(x + ("«" if n % 2 == 0 else "»") if n < len(parts) - 1 else x for n, x in enumerate(parts))
+    for name, rx in SPEECH_PATTERNS:
+        m = rx.match(t)
+        if not m:
+            continue
+        a = (m.groupdict().get("a") or "").strip(" ,")
+        a2 = (m.groupdict().get("a2") or "").strip()
+        p = m.group("p").strip(" ,")
+        if len(re.findall(r"[а-яё]+", p.lower())) < 2 and not a2:
+            continue
+        author = (a + (", " if a and a2 else "") + a2).strip()
+        if not re.search(r"[а-яёА-ЯЁ]", author):
+            continue
+        if not author.endswith((".", "!", "?", "…")):
+            author += "."
+        if not p.endswith((".", "!", "?", "…")):
+            p += "."
+        return author, p, name
+    return None
+
+
+def _shift(p: "Parse", off: int, speech: bool) -> None:
+    for w in p.words:
+        w.i += off
+        if w.head is not None:
+            w.head += off
+    for c in p.clauses:
+        c.predicate = [i + off for i in c.predicate]
+        c.subject = c.subject + off if c.subject is not None else None
+        c.speech = speech
+
+
 def parse(text: str) -> Parse:
     """Одно предложение (если в тексте несколько — разбирается первое; для текста — parse_text)."""
-    sents = split_sentences(text)
+    sents = split_sentences(re.sub(r"\s+", " ", text.strip()))
     text = sents[0] if sents else text
+    sp = _speech_split(text)
+    if sp is not None:
+        author, speech, scheme = sp
+        pa, ps = _parse_one(author), _parse_one(speech)
+        _shift(pa, 0, False)
+        _shift(ps, len(pa.words), True)
+        p = Parse(text, pa.words + ps.words, pa.clauses + ps.clauses, purpose=pa.purpose)
+        p.structure = (f"кочюрильме лаф (прямая речь), схема «{scheme}». Сёзлер муэллифнинъ (слова автора): "
+                       f"{pa.structure}. Кочюрильме лаф: {ps.structure}")
+        p.schema = f"{pa.schema} + «{ps.schema}»"
+        p.notes = pa.notes + ps.notes
+        return p
+    return _parse_one(text)
+
+
+def _parse_one(text: str) -> Parse:
     text = re.sub(r"\([^)]*\)", " ", text)
     s = analyze_sentence(text)
     words: list[Word] = []
@@ -770,6 +1008,7 @@ def parse(text: str) -> Parse:
         if t.lower() == "кес" and words and words[-1].text.lower() == "эр":
             w.pos, w.form, w.person = "PRON", "", None      # эр кес — «каждый», не повелительное «режь»
         words.append(w)
+    _fix_words(words)
     _fix_clause_end(words)
     clauses = _split(words)
     for c in clauses:
@@ -784,6 +1023,7 @@ def parse(text: str) -> Parse:
     for c in clauses:
         _roles(c)
     _fix_shared_subject(clauses)
+    clauses = _merge_homogeneous(clauses)
     p = Parse(text, words, clauses)
     _describe(p)
     return p
