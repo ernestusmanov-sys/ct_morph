@@ -8,7 +8,7 @@ import argparse
 import json
 import sys
 
-from .analyzer import analyze
+from .analyzer import analyze, composition
 
 
 def main():
@@ -21,8 +21,13 @@ def main():
     words = a.words or [w.strip() for w in sys.stdin if w.strip()]
     for w in words:
         res = analyze(w, a.n)
+        comp = composition(w) if res else None
         if a.json:
-            print(json.dumps({"word": w, "analyses": [r.as_dict() for r in res]}, ensure_ascii=False))
+            d = {"word": w, "analyses": [r.as_dict() for r in res]}
+            if comp is not None:   # разбор по составу: корень, а не словарная основа (якъын + лаш + ты), 27.11
+                d["composition"] = {"root": comp.root, "root_gloss": comp.root_gloss,
+                                    "parts": [s.text for s in comp.segments]}
+            print(json.dumps(d, ensure_ascii=False))
             continue
         print(w)
         if not res:
@@ -31,6 +36,11 @@ def main():
             g = f" — {r.root_gloss[:60]}" if r.root_gloss else ""
             print(f"  {i}. {r.lemma or '?'}{g}")
             print(f"     {r.morphs}   {r.gloss}" + (f"   [{'; '.join(r.notes)}]" if r.notes else ""))
+            if i == 1 and comp is not None:
+                base = r.segments[0].text if r.segments else r.root
+                rg = f" «{comp.root_gloss[:40]}»" if comp.root_gloss else ""
+                print(f"     основа: {base}-   по составу: {' + '.join(s.text for s in comp.segments)}   "
+                      f"корень: {comp.root}{rg}")
 
 
 if __name__ == "__main__":

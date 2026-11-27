@@ -925,6 +925,33 @@ _PRODUCTIVE = {"der.ly", "der.syz", "der.lyq", "der.dzhy"}
 _NOT_DERIVED = {"урлукъ", "ярлы", "йарлы", "къайлы", "сувлыкъ"}
 
 
+# глаголы на -ла(ш/н/т), которые с созвучным именем не связаны (омонимия корня): агъламакъ «плакать» ≠ агъ «сеть»
+# основы-исключения (проверка 50 случайных длинных корней 27.11): къокъламакъ «нюхать» — от къокъу «запах», не от
+# къокъ «кизяк»; къазаланмакъ «пукнуть» ≠ къаза «несчастный случай»; кевделенмек «возникать» ≠ кевде «тело»
+_NOT_VERBALIZED = ("агъла", "къокъла", "къазала", "кевделен")
+# короткие корни (≤ 3 букв), у которых связь глагола на -ла с именем видна по переводам словаря (27.11, просмотр
+# всех 175 корней; спорные — агъ, ай, сал, та, бу, до, сай, ат, якъ, ая, яш, дем, кок — не раскладываются)
+_VBZ_SHORT = set("""ав ад аз акъ анъ ар ахт аш аша ашы баа бал баш бир бол бор боя був буз газ дал дым ем ер зор
+зыт из иза ири ич иш йыл йыр кир куе маз мая ме мум мых наз нал нем нур оба ой оке оп оф оя от пай пас пат пей
+пис пул пус рус рух саз сап сес сис сув сый сыр сюс таз тай там тар тез тер тик тиш тоз топ тор тот туз туш тыз
+тюз тюк удж улу ун урт ус утю фал хав хач хор хош чая чек чер чет чим чув чул чюй шек эв эйи эки эс юва юзь юк
+ягъ яра ёд ёкъ ёл ёт""".split())
+
+
+def _verbalized(b: "Analysis", a: "Analysis") -> bool:
+    """Глагол от имени на -ла и его залоговые -лаш/-лан/-лат (якъынлашмакъ = якъын + лаш, сакъламакъ = сакъ + ла):
+    словарная статья-глагол раскрывается до имени-корня со словарным переводом. 27.11"""
+    if a.cat != "V" or (a.lemma or "").startswith(_NOT_VERBALIZED) or len(b.segments) < 2 or b.segments[1].id != "der.la":
+        return False
+    rg = (b.root_gloss or "").lstrip()
+    if not rg or rg.startswith("=") or "незнаком" in rg or any(n.startswith(BAD_NOTE) for n in b.notes):
+        return False
+    # короткий корень (агъ «сеть» — агъламакъ «плакать», ай «луна» — айланмакъ, сал «плот» — салламакъ): только при
+    # перекличке переводов (хач «крест» — хачланмакъ «скреститься»); проверка 80 случайных: ошибки — на корнях ≤ 3 букв
+    surf = to_surface(b.root)
+    return len(surf) >= 4 or surf in _VBZ_SHORT or _ru_overlap(a.root_gloss or "", rg)
+
+
 def _productive(b: "Analysis", a: "Analysis") -> bool:
     """Продуктивные прозрачные суффиксы имён (-лы, -сыз, -лыкъ, -джы): словарное производное раскрываем и без
     созвучия переводов (эвли «семейный» = эв + ли, ишсиз = иш + сиз, заводджы = завод + джы). Корень — имя
@@ -956,12 +983,19 @@ def composition(word: str, an: "Analyzer | None" = None) -> Analysis | None:
     best = a
     for b in res[1:]:
         ord_num = b.lemma in NUMERALS and any(s.id == "der.ord" for s in b.segments)
-        if (len(b.root) < len(best.root) and a.root.startswith(b.root) and b.score > a.score - (20 if ord_num else 10)
+        vbz = _verbalized(b, a)
+        if (len(b.root) < len(best.root) and a.root.startswith(b.root)
+                and b.score > a.score - (20 if ord_num or vbz else 10)
                 and [(s.text, s.gloss) for s in split(b)] == tail and b.root_gloss
                 and (not a.root_gloss or _ru_overlap(a.root_gloss, b.root_gloss)
-                     or ord_num or _productive(b, a))):
+                     or ord_num or vbz or _productive(b, a))):
             best = b
     segs = list(best.segments)
+    # -лаш/-леш, -лан/-лен — один словообразовательный аффикс глагола от имени (школьная грамматика): якъын + лаш
+    if len(segs) > 2 and segs[1].id == "der.la" and segs[2].id in ("recip", "refl"):
+        kind = "становиться, взаимно (-лаш)" if segs[2].id == "recip" else "возвратно-страдательный (-лан)"
+        segs[1:3] = [Segment(segs[1].text + segs[2].text, "affix", "VBZ", f"глагол от имени: {kind}",
+                             "der.lash" if segs[2].id == "recip" else "der.lan")]
     notes = list(a.notes)
     r = segs[0]
     stem = r.text[:-1]

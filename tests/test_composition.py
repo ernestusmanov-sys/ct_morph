@@ -72,3 +72,14 @@ def test_oov_batch_27_11():
                      ("ниярнынъ", "нияр"), ("такъикъатнынъ", "такъикъат")]:
         a = an.analyze(w, 1)[0]
         assert a.lemma == lemma and is_known(a), (w, a.lemma, a.notes)
+
+
+def test_verbalized_root_27_11():
+    """Глагол от имени на -ла/-лаш/-лан раскладывается до корня-имени; омонимы (агъламакъ ≠ агъ «сеть») — нет."""
+    from ct_morph.analyzer import composition
+    for w, root, parts in [("якъынлашты", "якъын", "якъын+лаш+ты"), ("ишледи", "иш", "иш+ле+ди"),
+                           ("хачланмакъ", "хач", "хач+лан+макъ"), ("тамамлады", "тамам", "тамам+ла+ды"),
+                           ("агълады", "агъла", "агъла+ды"), ("айланды", "айлан", "айлан+ды"),
+                           ("къокъланды", "къокълан", "къокълан+ды")]:
+        c = composition(w)
+        assert c.root == root and "+".join(s.text for s in c.segments) == parts, (w, c.root, c.segments)
