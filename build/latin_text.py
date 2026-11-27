@@ -127,6 +127,14 @@ def main(dry: bool):
     for n, name, stat in report:
         print(f"{n:8d}  {name}  {stat}")
     print("куски:", total, " слов в кириллице:", words_out)
+    # результаты, у которых больше нет исходника (источник исключён: speak.tatar — казахский и т. п., 27.11),
+    # иначе они остаются в корпусе
+    if not dry:
+        names = {f.name for f in sources()}
+        for p in OUT.glob("*.txt"):
+            if p.name not in names:
+                p.unlink()
+                print("удалён устаревший:", p.name)
 
 
 if __name__ == "__main__":

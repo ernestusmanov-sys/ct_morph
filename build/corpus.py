@@ -117,8 +117,28 @@ def main(parsed: Path, blocks: Path, out: Path):
     kept = 0
     sentences = open(out.parent / "sentences.txt", "w", encoding="utf-8")   # для модели соседних слов
     n_main = len(lines)
+    # очистка (build/clean.py, 27.11): кодировка чинится; украинский, латиница, обрывки, строки с русским > 30 %
+    # и дубли — не берутся
+    sys.path.insert(0, str(ROOT / "build"))
+    from clean import Cleaner
+    try:
+        import pymorphy3
+        _ru = pymorphy3.MorphAnalyzer()
+        _ru_c: dict[str, bool] = {}
+
+        def russian(w):
+            if w not in _ru_c:
+                _ru_c[w] = (w not in lemmas and not any(c in w for c in ("гъ", "къ", "нъ", "дж"))
+                            and _ru.word_is_known(w) and _ru.parse(w)[0].score > 0.3)
+            return _ru_c[w]
+    except ImportError:
+        russian = None
+    cleaner = Cleaner(russian)
     for i, line in enumerate(lines + noisy):
         line = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", line)
+        line = cleaner(re.sub(r"\s+", " ", line).strip())
+        if line is None:
+            continue
         ws = [w for w in words(line) if len(w) > 1 or w in ("о", "а")]
         if not ws:
             continue
@@ -138,6 +158,7 @@ def main(parsed: Path, blocks: Path, out: Path):
     with open(out, "w", encoding="utf-8") as f:
         for w, c in counts.most_common():
             f.write(f"{w}\t{c}\n")
+    print("очистка:", dict(cleaner.stat.most_common()))
     print(f"строк всего {len(lines)}, крымскотатарских {kept}; слов {raw} (с весом шумных 0,3: {sum(counts.values())}), разных {len(counts)}")
 
 

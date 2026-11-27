@@ -230,6 +230,11 @@ COMPOUND_VERBS = {"чыкъмакъ": "до конца", "бермек": "для
                   "башламакъ": "начать"}
 
 
+COMPOUND_A = {"башламакъ": "начать", "бермек": "длительность, лёгкость", "турмакъ": "продолжать",
+              "кетмек": "постепенно, продолжать", "къалмакъ": "так и остаться", "отурмакъ": "долго, сидя",
+              "ятмакъ": "долго, лёжа", "кельмек": "постепенно, с давних пор"}
+
+
 def compounds(tokens: list[Token]) -> list[Compound]:
     out = []
     for i in range(len(tokens) - 1):
@@ -272,6 +277,12 @@ def compounds(tokens: list[Token]) -> list[Compound]:
             out.append(Compound(i, i + 1, f"{w} — форма возможности", "§ 39", "«уметь, мочь делать»", "abil"))
         elif b.lemma == "керек" and _ends(a, "inf"):
             out.append(Compound(i, i + 1, f"{w} — долженствование", "§ 49", "«нужно сделать»", "necess"))
+        elif _ends(a, "prs") and b.cat == "V" and b.lemma in COMPOUND_A and not (a.lemma or "").startswith("эт"):
+            # деепричастие на -а/-е/-й + башла-/бер-/тур-/кет-/къал-/отур-: тюше башладылар, джайдыра берип,
+            # корюнмей башлады (разбор 300 предложений, 27.11)
+            out.append(Compound(i, i + 1, f"{w} — составной глагол", "§ 35",
+                                f"смысл несёт первый глагол, второй добавляет оттенок: {COMPOUND_A[b.lemma]}",
+                                "*cvb.a+verb"))
         elif _ends(a, "cvb.ip") and b.cat == "V" and b.lemma in COMPOUND_VERBS:
             out.append(Compound(i, i + 1, f"{w} — составной глагол", "§ 35",
                                 f"смысл несёт первый глагол, второй добавляет оттенок: {COMPOUND_VERBS[b.lemma]}",

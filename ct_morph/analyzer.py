@@ -156,6 +156,10 @@ class Analyzer:
                 elif e["cat"] == "V" and root[-2:] in ("ма", "ме") and \
                         any(x["cat"] == "V" for x in self.lex.get(root[:-2], [])):
                     e["inflected"] = True
+                # глагол невозможности-статья (оламамакъ = ол-ама-макъ, барамамакъ), 27.11
+                elif e["cat"] == "V" and root[-3:] in ("ама", "еме") and \
+                        any(x["cat"] == "V" for x in self.lex.get(root[:-3], [])):
+                    e["inflected"] = True
 
     def _reduplication(self, word: str, top: int) -> list[Analysis]:
         """
@@ -287,7 +291,8 @@ class Analyzer:
             prefix, rest = w[:i], w[i:]
             for root_text, entry, pen, note in self._roots(prefix, rest):
                 start = "V0" if entry["cat"] == "V" else "N0"
-                base = self.lp_root(entry) + pen + (PENALTY["short_root"] if len(root_text) < 2 else 0)                     + (PENALTY["inflected_lemma"] if entry.get("inflected") else 0)
+                base = self.lp_root(entry) + pen + (PENALTY["short_root"] if len(root_text) < 2 else 0)                     + (PENALTY["inflected_lemma"] if entry.get("inflected") else 0)                     + (PENALTY["inflected_lemma"] * 2 if entry.get("inflected") and entry["cat"] == "V"
+                       and root_text.endswith(("ама", "еме")) else 0)   # оламамакъ: ол-ама-й (оламай 1683), 27.11
                 for path, score, notes in self._parse(rest, start, prefix, entry["back"], 0):
                     results.append(self._make(word, entry, prefix, path, base + score, [note] if note else [], notes))
         if not results:
@@ -370,6 +375,10 @@ class Analyzer:
                 a.score -= 6.0
             # «-ар/-ыр + -чюн» в корпусе не встречается; «-лар + -чюн» — да (къырымлыларчюн, статья 2012): балала-р-чюн
             # (глагол «балаламакъ») не должен перебивать бала-лар-чюн. 26.11
+            # невозможность + побудительная форма не сочетаются: япамайым — «не могу сделать» (-ама-й-ым), не «давай
+            # не смогу» (Арнаутова, Эмирамзаева 2023: аспект невозможности -ама/-еме). 27.11
+            if any(x == "impos" and y.startswith("hort") for x, y in zip(ids_, ids_[1:])):
+                a.score -= 4.0
             if any(x == "aor" and y == "postp.chun" for x, y in zip(ids_, ids_[1:])):
                 a.score -= 4.0
             if any(s.id in ("distr", "der.ord") for s in a.segments[1:]) and a.lemma not in NUMERALS:
@@ -930,12 +939,13 @@ _NOT_DERIVED = {"урлукъ", "ярлы", "йарлы", "къайлы", "су�
 # къокъ «кизяк»; къазаланмакъ «пукнуть» ≠ къаза «несчастный случай»; кевделенмек «возникать» ≠ кевде «тело»
 _NOT_VERBALIZED = ("агъла", "къокъла", "къазала", "кевделен")
 # короткие корни (≤ 3 букв), у которых связь глагола на -ла с именем видна по переводам словаря (27.11, просмотр
-# всех 175 корней; спорные — агъ, ай, сал, та, бу, до, сай, ат, якъ, ая, яш, дем, кок — не раскладываются)
+# всех 175 корней; спорные — агъ, ай, сал, та, бу, до, сай, ат, якъ, ая, яш, дем, кок — не раскладываются;
+# правила и источники — kt_core/grammar/morfemika.md)
 _VBZ_SHORT = set("""ав ад аз акъ анъ ар ахт аш аша ашы баа бал баш бир бол бор боя був буз газ дал дым ем ер зор
 зыт из иза ири ич иш йыл йыр кир куе маз мая ме мум мых наз нал нем нур оба ой оке оп оф оя от пай пас пат пей
 пис пул пус рус рух саз сап сес сис сув сый сыр сюс таз тай там тар тез тер тик тиш тоз топ тор тот туз туш тыз
 тюз тюк удж улу ун урт ус утю фал хав хач хор хош чая чек чер чет чим чув чул чюй шек эв эйи эки эс юва юзь юк
-ягъ яра ёд ёкъ ёл ёт""".split())
+ягъ яра ёд ёкъ ёл ёт таш уф ох инъ""".split())   # таш, уф, ох, инъ, эки — Османова, Ваапова 2020 (по Меметову 2006)
 
 
 def _verbalized(b: "Analysis", a: "Analysis") -> bool:

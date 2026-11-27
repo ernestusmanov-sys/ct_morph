@@ -62,3 +62,18 @@ def test_real_sentences_27_11(text, struct, roles):
     from syntax_real import check as real_check
     ok, _, _, bad, _ = real_check(text, struct, roles)
     assert ok, bad
+
+
+def test_fixes_27_11_aux_person_postp_modal():
+    """Лицо у связки (окъуй эдим → подлежащее мен), догъру после дательного — послелог, модальные слова — вводные,
+    наречие-признак — именное сказуемое (27.11)."""
+    from ct_morph.syntax import parse
+    cases = [("Мен китап окъуй эдим.", {"Мен": "муптеда", "китап": "тамамлайыджы"}),
+             ("Керчектен, мен бильмей эдим.", {"Керчектен": "кириш сёз", "мен": "муптеда"}),
+             ("О эвге догъру кетти.", {"догъру": "ярдымджы"}),
+             ("Бельким, о ярын келир.", {"Бельким": "кириш сёз", "о": "муптеда"}),
+             ("Догъру, бу иш къыйын.", {"Догъру": "кириш сёз", "иш": "муптеда", "къыйын": "хабер"})]
+    for text, want in cases:
+        got = {w.text: w.role for w in parse(text).words}
+        for k, v in want.items():
+            assert got[k] == v, (text, k, got[k], v)
