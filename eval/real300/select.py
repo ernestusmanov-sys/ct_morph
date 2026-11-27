@@ -86,16 +86,21 @@ def main():
             press += [(Path(f).stem, s) for s in ss[:4] if s not in {x for _, x in press}]
     rnd.shuffle(press)
     press = press[:100]
+    # эталоны (27.11, вторая редакция): примеры практикума Акъмоллаева (1989) — учебные предложения, подобранные
+    # филологом. Первая редакция брала примеры из статей (article_examples.tsv) — там обрывки по кавычкам, цитаты на
+    # турецком и других тюркских языках, заголовки; для эталона негодно. Советская тематика — отсев по словам.
+    import json as _json
+    IDEO = re.compile(r"револю|большевик|ленин|ильич|совет|партия|колхоз|совхоз|коммунис|комсомол|пролетар|"
+                      r"октябрь|сталин|социализм|фашист|фронт|ватанперверлик дженк", re.I)
     ex = []
-    for line in open("D:/Claude/kt_core/grammar/article_examples.tsv", encoding="utf-8"):
-        if line.startswith("#") or "\t" not in line:
-            continue
-        s, src = line.rstrip("\n").split("\t")[:2]
-        s = s.strip()
-        if not re.search(r"[.!?…]$", s):
-            s += "."
-        if good(s[0].upper() + s[1:]):
-            ex.append((Path(src).stem, s[0].upper() + s[1:]))
+    for line in open("D:/Claude/kt_core/sources/akmollaev/exercises.jsonl", encoding="utf-8"):
+        e = _json.loads(line)
+        for x in e.get("examples", []):
+            txt = re.sub(r"([а-яёъь])- ([а-яёъь])", r"", x.get("text", ""))   # переносы скана: ер- леринен
+            for s in re.split(r"(?<=[.!?…])\s+(?=[«—А-ЯЁ])", txt):
+                s = s.strip()
+                if good(s) and not IDEO.search(s):
+                    ex.append((f"akmollaev_{e.get('page', '')}", s))
     rnd.shuffle(ex)
     seen_src, gold = {}, []
     for src, s in ex:                      # не больше 4 примеров из одной статьи
