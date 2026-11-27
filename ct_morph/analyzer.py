@@ -465,7 +465,10 @@ class Analyzer:
                 # (твёрдые): это не нарушение гармонии. Учебник 6 кл. (Меметов): «-й сесинен биткен исимлерге
                 # мулькиет ялгъамалары къошулгъанда, созукъ сеслер йотлашкъан чешитлерине чевирилир». 24.11.
                 yot_front = prev_back is False and a.back and left.endswith("й") and t[:1] in "уо"
-                if prev_back is not None and a.back != prev_back and not yot_front:
+                # русские на -ь (январь, апрель): ряд аффикса колеблется — январьнинъ 331 / январьнынъ 5,
+                # январьда 28 / январьде 14 (корпус 27.11) — оба ряда без штрафа
+                soft = depth == 0 and left.endswith("ь")
+                if prev_back is not None and a.back != prev_back and not yot_front and not soft:
                     pen += PENALTY["harmony"]
                     notes.append(f"гармония: -{to_surface(t)}")
             if a.voiceless is not None and a.voiceless != ends_voiceless(left):
