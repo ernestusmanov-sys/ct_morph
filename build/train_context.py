@@ -30,17 +30,57 @@ def logsumexp(xs):
 
 
 def load(lex):
+    """Каждое разное слово разбирается один раз → таблица кандидатов (оценки, теги); отрезки предложений —
+    номера слов в плоском array('i') со смещениями. Раньше каждый отрезок хранил свои списки разборов — на
+    3 млн предложений не хватало памяти (пересборка 26.11 дважды падала на этом шаге)."""
+    from array import array
     an = default()
-    train, held = [], []
+    ids: dict[str, int] = {}
+    cands: list = []
+    tags: dict[str, str] = {}
+    data = {"train": (array("i"), array("q", [0])), "held": (array("i"), array("q", [0]))}
     for n, line in enumerate(open(ROOT / "data" / "sentences.txt", encoding="utf-8")):
         for seg in S.segments(line):
-            cands = [an.analyze(w, S.TOP) for w in seg]
-            cands = [c for c in cands if c]
-            if len(cands) < 2:
+            seq = []
+            for w in seg:
+                i = ids.get(w)
+                if i is None:
+                    c = an.analyze(w, S.TOP)
+                    if c:
+                        i = len(cands)
+                        cands.append((tuple(a.score for a in c),
+                                      tuple(tags.setdefault(t, t) for t in (S.tag(a, lex) for a in c))))
+                    else:
+                        i = -1
+                    ids[w] = i
+                if i >= 0:
+                    seq.append(i)
+            if len(seq) < 2:
                 continue
-            item = [([a.score for a in c], [S.tag(a, lex) for a in c]) for c in cands]
-            (held if n % 10 == 0 else train).append(item)
-    return train, held
+            flat, offs = data["held" if n % 10 == 0 else "train"]
+            flat.extend(seq)
+            offs.append(len(flat))
+        if n % 200000 == 0 and n:
+            an._analyze.cache_clear()          # кэш разборов анализатора не держим — таблица cands уже есть
+            print(f"  строк {n}, разных слов {len(ids)}", flush=True)
+    an._analyze.cache_clear()
+    del ids
+
+    def items(key):
+        flat, offs = data[key]
+        for k in range(len(offs) - 1):
+            yield [cands[i] for i in flat[offs[k]:offs[k + 1]]]
+
+    class Part:
+        def __init__(self, key):
+            self.key = key
+
+        def __iter__(self):
+            return items(self.key)
+
+        def __len__(self):
+            return len(data[self.key][1]) - 1
+    return Part("train"), Part("held")
 
 
 def lexical_words() -> list[str]:
