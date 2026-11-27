@@ -276,7 +276,7 @@ class Analyzer:
         if word in IRREGULAR:
             lemma, parts = IRREGULAR[word]
             meta = IRREGULAR_META.get(lemma, {"cat": "N", "pos": "PRON", "gloss": "местоимение",
-                                              "note": "неправильная форма местоимения"})
+                                              "note": "нерегулярная форма местоимения (основа с -н-: о → оны)"})
             prefix_id = "aux." if meta["pos"] == "AUX" else ""
             segs = [Segment(parts[0][0], "root", meta["pos"], meta["gloss"], "root")] + \
                 [Segment(t, "affix", g, ru, prefix_id + g.lower() if prefix_id else "irr") for t, g, ru in parts[1:]]
