@@ -35,6 +35,10 @@ ONLY_SEYRAN = os.environ.get("CT_MORPH_ONLY_SEYRAN") == "1"
 RU_ONLY = re.compile(r"(ться|ого|ему|ыми|ями|ость|ение|ание|ский|щий|ющ)$")
 
 
+def _case_like(word: str, like: str) -> str:
+    return word[:1].upper() + word[1:] if like[:1].isupper() else word
+
+
 def strings(x):
     if isinstance(x, str):
         yield x
@@ -135,7 +139,8 @@ def main(parsed: Path, blocks: Path, out: Path):
     counts: collections.Counter[str] = collections.Counter()
     counts_noisy: collections.Counter[str] = collections.Counter()
     kept = 0
-    sentences = open(out.parent / "sentences.txt", "w", encoding="utf-8")   # для модели соседних слов
+    sent_path = out.parent / "sentences.txt"
+    sentences = open(sent_path, "w", encoding="utf-8")   # для модели соседних слов
     n_main = len(lines)
     # очистка (build/clean.py, 27.11): кодировка чинится; украинский, латиница, обрывки, строки с русским > 30 %
     # и дубли — не берутся
@@ -174,6 +179,22 @@ def main(parsed: Path, blocks: Path, out: Path):
     raw = sum(counts.values()) + sum(counts_noisy.values())   # без веса: сколько слов реально в корпусе
     for w, c in counts_noisy.items():
         counts[w] += max(1, round(c * NOISY_WEIGHT))
+    # ошибки распознавания «н» как «в» перед ъ (28.11): в КТ «въ» не бывает — онывъ, оларнывъ, явъы. Заменяется,
+    # только если исправленное слово частое (≥ 20 и в ≥ 5 раз чаще); остальное (хавъяр, тувъган) не трогается.
+    ocr = {w: w.replace("въ", "нъ") for w, c in counts.items() if "въ" in w
+           and not re.search(r"(об|под|с|из|раз|сверх|меж)ъ", w)
+           and counts.get(w.replace("въ", "нъ"), 0) >= max(20, 5 * c)}
+    if ocr:
+        for w, fixed in ocr.items():
+            counts[fixed] += counts.pop(w)
+        tmp = sent_path.with_suffix(".tmp")
+        rx = re.compile(r"(?<![а-яёъь])(" + "|".join(map(re.escape, sorted(ocr, key=len, reverse=True))) + r")(?![а-яёъь])",
+                        re.I)
+        with open(sent_path, encoding="utf-8") as fi, open(tmp, "w", encoding="utf-8") as fo:
+            for line in fi:
+                fo.write(rx.sub(lambda m: _case_like(ocr.get(m.group(1).lower(), m.group(1)), m.group(1)), line))
+        tmp.replace(sent_path)
+        print(f"распознавание «въ» → «нъ»: исправлено слов {len(ocr)}")
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         for w, c in counts.most_common():
