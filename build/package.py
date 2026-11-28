@@ -22,7 +22,7 @@ if "--root" in sys.argv:          # модели из копии build/share_mod
 VER = re.search(r'version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8")).group(1)
 OUT = ROOT / "dist" / f"ct_morph-{VER}"
 MODULES = ["__init__", "__main__", "analyzer", "grammar", "sentence", "syntax", "generate", "orth", "cyrlat",
-           "latcyr", "irregular"]
+           "latcyr", "irregular", "server"]
 DATA = ["lexicon.json", "model.json", "context.json", "trigrams.json", "syncope.json", "rounding.json",
         "pos.json", "first_sense.json", "corpus.tsv", "nonstandard.tsv", "names.tsv", "toponyms.tsv",
         "extra_lemmas.tsv", "cyrlat_dict.tsv"]
