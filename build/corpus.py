@@ -28,6 +28,7 @@ DIRS = ["library", "lessons", "speech-culture", "phraseology"]
 NOISY_WEIGHT = 0.3   # вес слов «Йылдыза» в частотах корпуса
 CT_TEXT = Path("D:/Claude/ct_mt/sources/text")   # текстовый слой PDF Ана Юрт (второй заход)
 SEYRAN = Path("D:/Claude/ct_mt/sources/seyran_archive")   # архив Сейрана оджа, тексты (24.11)
+AKM = Path("D:/Claude/kt_core/sources/akmollaev")   # практикум Акъмоллаева 1989 (kt_core/build/akmollaev.py)
 # CT_MORPH_ONLY_SEYRAN=1 — корпус только из материалов Сейрана оджа (phase0, блоки уроков, «Сейран оджанынъ дерслери»,
 # архив документов): для пакета коллегам (решение владельца 26.11 — основной корпус наружу не отдаём).
 ONLY_SEYRAN = os.environ.get("CT_MORPH_ONLY_SEYRAN") == "1"
@@ -94,6 +95,24 @@ def main(parsed: Path, blocks: Path, out: Path):
                     seen_lines.add(key)
                     noisy.append(ln.strip())
         print(f"архив Сейрана оджа: уникальных строк {len(seen_lines)}")
+    # Практикум Акъмоллаева (решение владельца 28.11: «все примеры предложений в корпус», без отбора по тематике —
+    # «мы не политическую газету делаем, а лингвистический прорыв»): все 1094 примера упражнений — как чистый текст
+    # (подобраны филологом; явные ошибки распознавания исправлены в akmollaev.py, остаток отсеет clean.py);
+    # теория и задания (тоже КТ) — шумный источник.
+    if not ONLY_SEYRAN and (AKM / "exercises.jsonl").exists():
+        n0 = len(lines)
+        for ln in open(AKM / "exercises.jsonl", encoding="utf-8"):
+            e = json.loads(ln)
+            noisy.extend(re.split(r"(?<=[.!?])\s+", e.get("task") or ""))
+            for x in e.get("examples", []):
+                t = re.sub(r"([а-яёъь])- ([а-яёъь])", r"", x.get("text") or "")
+                t = re.sub(r"(?<=[а-яё])([ЪЬ])", lambda m: m.group(1).lower(), t)      # адамларнынЪ
+                t = re.sub(r"(?<=[а-яё,] )Ве(?= [а-яё])", "ве", t)
+                t = re.sub(r";\s*\d+[,.]\s*", " ", t)                                   # «…:;  2, Догъру» — склеенные номера
+                lines.extend(x for x in re.split(r"(?<=[.!?…])\s+(?=[«—А-ЯЁ])", t) if x.strip())
+        for ln in open(AKM / "sections.jsonl", encoding="utf-8"):
+            noisy.extend(re.split(r"(?<=[.!?])\s+", json.loads(ln).get("text") or ""))
+        print(f"практикум Акъмоллаева: примеров-предложений {len(lines) - n0}")
     if noisy:
         from ct_morph.analyzer import default, is_known
         an, ok_cache = default(), {}
