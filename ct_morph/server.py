@@ -14,7 +14,7 @@
   /cyr2lat?text=...  /lat2cyr?text=...   → перевод письма
 
 Доступ по ключу (необязательно): если задана переменная окружения CT_MORPH_API_KEY, все адреса, кроме /health,
-требуют заголовок X-API-Key: <ключ> (или параметр key=<ключ>). Порт берётся из --port или PORT (Render).
+требуют заголовок X-API-Key: <ключ> (в адресе ключ не принимается — адреса пишутся в журналы). Порт берётся из --port или PORT (Render).
 """
 from __future__ import annotations
 
@@ -106,10 +106,9 @@ class Handler(BaseHTTPRequestHandler):
     def _run(self, path: str, q: dict) -> None:
         key = os.environ.get("CT_MORPH_API_KEY")
         if key and path != "/health":
-            given = self.headers.get("X-API-Key") or q.pop("key", "")
+            given = self.headers.get("X-API-Key") or ""   # только заголовок: адрес попадает в журналы
             if not hmac.compare_digest(str(given).encode(), key.encode()):
                 return self._send(401, {"error": "нужен ключ доступа (X-API-Key)"})
-        q.pop("key", None)
         try:
             self._send(*handle(path, q))
         except Exception as e:          # ошибка разбора не должна ронять сервер
@@ -141,7 +140,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(204)
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-API-Key")
         self.end_headers()
 
     def log_message(self, format, *args):  # noqa: A002

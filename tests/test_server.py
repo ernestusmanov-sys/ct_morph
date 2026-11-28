@@ -80,7 +80,13 @@ def test_api_key(monkeypatch):
             urllib.request.urlopen(req)
         except urllib.error.HTTPError as e:
             assert e.code == 401          # заголовок в другой кодировке — не совпадает
-        ok = json.loads(urllib.request.urlopen(base + "/lemma?key=" + quote("секрет-тест") + "&w=" + quote("эвлерде")).read())
-        assert ok["lemma"] == "эв" and "key" not in ok
+        try:                              # ключ в адресе не принимается (адреса попадают в журналы)
+            urllib.request.urlopen(base + "/lemma?key=" + quote("секрет-тест") + "&w=" + quote("эвлерде"))
+            raise AssertionError("ключ в адресе должен отвергаться")
+        except urllib.error.HTTPError as e:
+            assert e.code == 401
+        monkeypatch.setenv("CT_MORPH_API_KEY", "secret-test")
+        req = urllib.request.Request(base + "/lemma?w=" + quote("эвлерде"), headers={"X-API-Key": "secret-test"})
+        assert json.loads(urllib.request.urlopen(req).read())["lemma"] == "эв"
     finally:
         srv.shutdown()
