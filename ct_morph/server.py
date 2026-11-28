@@ -12,11 +12,16 @@
   /sentence?text=...            → разбор каждого слова в предложении с учётом соседей
   /syntax?text=...              → синтаксический разбор: части предложения, вид придаточного, члены предложения
   /cyr2lat?text=...  /lat2cyr?text=...   → перевод письма
+
+Доступ по ключу (необязательно): если задана переменная окружения CT_MORPH_API_KEY, все адреса, кроме /health,
+требуют заголовок X-API-Key: <ключ> (или параметр key=<ключ>). Порт берётся из --port или PORT (Render).
 """
 from __future__ import annotations
 
 import argparse
+import hmac
 import json
+import os
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -99,6 +104,12 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def _run(self, path: str, q: dict) -> None:
+        key = os.environ.get("CT_MORPH_API_KEY")
+        if key and path != "/health":
+            given = self.headers.get("X-API-Key") or q.pop("key", "")
+            if not hmac.compare_digest(str(given).encode(), key.encode()):
+                return self._send(401, {"error": "нужен ключ доступа (X-API-Key)"})
+        q.pop("key", None)
         try:
             self._send(*handle(path, q))
         except Exception as e:          # ошибка разбора не должна ронять сервер
@@ -140,7 +151,7 @@ class Handler(BaseHTTPRequestHandler):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="HTTP API разборщика ct_morph")
     ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--port", type=int, default=int(os.environ.get("PORT") or 8765))
     a = ap.parse_args(argv)
     from .analyzer import default
     default()                           # загрузить словарь и модели до первого запроса

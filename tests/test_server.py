@@ -1,6 +1,7 @@
 """HTTP API разборщика (ct_morph/server.py, 28.11): маршруты без запуска сервера + один живой запрос."""
 import json
 import threading
+import urllib.error
 import urllib.request
 from urllib.parse import quote
 from http.server import ThreadingHTTPServer
@@ -58,5 +59,28 @@ def test_bad_post_rejected():
             assert c.getresponse().status == 400
             c.close()
         assert handle("/analyze", {"w": "кетем", "top": "x"})[0] == 400
+    finally:
+        srv.shutdown()
+
+
+def test_api_key(monkeypatch):
+    monkeypatch.setenv("CT_MORPH_API_KEY", "секрет-тест")
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        base = f"http://127.0.0.1:{srv.server_address[1]}"
+        assert json.loads(urllib.request.urlopen(base + "/health").read())["ok"]
+        try:
+            urllib.request.urlopen(base + "/lemma?w=" + quote("эвлерде"))
+            raise AssertionError("без ключа должен быть 401")
+        except urllib.error.HTTPError as e:
+            assert e.code == 401
+        req = urllib.request.Request(base + "/lemma?w=" + quote("эвлерде"), headers={"X-API-Key": quote("секрет-тест")})
+        try:
+            urllib.request.urlopen(req)
+        except urllib.error.HTTPError as e:
+            assert e.code == 401          # заголовок в другой кодировке — не совпадает
+        ok = json.loads(urllib.request.urlopen(base + "/lemma?key=" + quote("секрет-тест") + "&w=" + quote("эвлерде")).read())
+        assert ok["lemma"] == "эв" and "key" not in ok
     finally:
         srv.shutdown()
