@@ -41,3 +41,22 @@ def test_live_server():
         assert json.loads(urllib.request.urlopen(req).read())["sentences"]
     finally:
         srv.shutdown()
+
+
+def test_bad_post_rejected():
+    import http.client
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        port = srv.server_address[1]
+        for body, length in ((b"[1, 2]", None), (b"", "-5"), (b"", "abc")):
+            c = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+            c.putrequest("POST", "/syntax")
+            c.putheader("Content-Length", length or str(len(body)))
+            c.endheaders()
+            c.send(body)
+            assert c.getresponse().status == 400
+            c.close()
+        assert handle("/analyze", {"w": "кетем", "top": "x"})[0] == 400
+    finally:
+        srv.shutdown()

@@ -50,7 +50,10 @@ def handle(path: str, q: dict) -> tuple[int, dict]:
     if not text:
         return 400, {"error": "нужен параметр w или text"}
     if path == "/analyze":
-        top = max(1, min(int(q.get("top") or 5), 20))
+        try:
+            top = max(1, min(int(q.get("top") or 5), 20))
+        except ValueError:
+            return 400, {"error": "top — число"}
         return 200, {"word": text, "analyses": [a.as_dict() for a in default().analyze(text, top)]}
     if path == "/lemma":
         r = default().analyze(text, 1)
@@ -84,6 +87,8 @@ def handle(path: str, q: dict) -> tuple[int, dict]:
 
 
 class Handler(BaseHTTPRequestHandler):
+    timeout = 30                        # медленный клиент не держит поток бесконечно
+
     def _send(self, code: int, body: dict) -> None:
         data = json.dumps(body, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
@@ -105,13 +110,20 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
-        n = int(self.headers.get("Content-Length") or 0)
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            return self._send(400, {"error": "неверный Content-Length"})
+        if n < 0:
+            return self._send(400, {"error": "неверный Content-Length"})
         if n > MAX_TEXT * 4:
             return self._send(413, {"error": "слишком большой запрос"})
         try:
             q = json.loads(self.rfile.read(n) or b"{}")
         except ValueError:
             return self._send(400, {"error": "тело запроса — не JSON"})
+        if not isinstance(q, dict):
+            return self._send(400, {"error": "тело запроса — JSON-объект {\"text\": ...}"})
         self._run(u.path.rstrip("/"), {k: str(v) for k, v in q.items()})
 
     def do_OPTIONS(self):
