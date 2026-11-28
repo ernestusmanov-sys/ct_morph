@@ -69,7 +69,8 @@ def main(parsed: Path, blocks: Path, out: Path):
     files = sorted(books.glob("*.txt")) + sorted(books.glob("seyran_dersleri/*.txt")) + sorted(books.glob("yildiz/*.txt")) \
         + extra
     if ONLY_SEYRAN:   # пакет для коллег (build/package.py): только материалы Сейрана оджа
-        files = sorted(books.glob("seyran_dersleri/*.txt"))
+        # + корпус crh_open 5M, которым поделился коллега (build/crhopen_share.py, решение владельца 28.11)
+        files = sorted(books.glob("seyran_dersleri/*.txt")) + sorted(books.glob("latin/crhopen5m*.txt"))
     for f in files:
         t = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", open(f, encoding="utf-8", errors="replace").read())
         # старое распознавание путает ъ и ь: «кьуллан», «ялгьама» (в норме кь/гь перед буквой не пишутся)

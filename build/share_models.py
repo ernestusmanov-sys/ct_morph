@@ -4,7 +4,7 @@
 Делает отдельную копию проекта (git worktree D:/Claude/ct_morph_share, ветка share), чтобы не трогать рабочие
 модели, и в ней:
   1) словарь без статей только из словарей kirimakademiyasi (Керимов, Риза Фазыл);
-  2) корпус: phase0 (детская литература, уроки, культура речи, фразеология), блоки уроков курса,
+  2) корпус: crh_open 5M коллеги (build/crhopen_share.py, с 28.11), phase0 (детская литература, уроки, культура речи, фразеология), блоки уроков курса,
      «Сейран оджанынъ дерслери», архив документов Сейрана оджа (CT_MORPH_ONLY_SEYRAN=1 в build/corpus.py);
   3) переобучение: частоты разборов, выпадение гласного, тройки букв, соседние слова, огубление, части речи;
   4) проверки: pytest, eval/evaluate.py, eval/context_eval.py.
@@ -24,6 +24,7 @@ SHARE = Path("D:/Claude/ct_morph_share")
 PY = sys.executable
 PHASE0 = "D:/новая темка/phase0/parsed"
 DROP_SRC = {"kerimov", "rizafazyl"}
+CRH_OPEN = Path("D:/Claude/ct_mt/sources/crh_open/crh_open_5M.jsonl")
 
 
 def run(*args):
@@ -43,6 +44,9 @@ def main():
     shutil.copy(ROOT / "data" / "raw" / "content.lesson_blocks.sql", raw)
     shutil.copytree(ROOT / "data" / "raw" / "books" / "seyran_dersleri", raw / "books" / "seyran_dersleri",
                     dirs_exist_ok=True)
+    # корпус crh_open 5M коллеги (латиница → кириллица; модели пакета учатся и на нём — решение владельца 28.11)
+    subprocess.run([PY, "build/crhopen_share.py", str(CRH_OPEN), str(raw / "books" / "latin" / "crhopen5m.txt")],
+                   cwd=SHARE, env=dict(os.environ, PYTHONIOENCODING="utf-8"), check=True)
     lex_p = SHARE / "data" / "lexicon.json"
     lex = json.load(open(lex_p, encoding="utf-8"))
     kept = [e for e in lex if not (set(e.get("src") or ()) and set(e.get("src")) <= DROP_SRC)]
